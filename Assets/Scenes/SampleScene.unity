@@ -470,6 +470,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1232087276, guid: 253d0b4109b10d6489683a6459cd019e, type: 3}
+      propertyPath: speed
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 7809492108683266090, guid: 253d0b4109b10d6489683a6459cd019e, type: 3}
       propertyPath: m_Name
       value: Player

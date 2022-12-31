@@ -14,7 +14,7 @@ public class PlayerAttack : MonoBehaviour
 
     void Start()
     {
-        weapon.transform.position = controller.Middle();
+        weapon.transform.position = controller.Shoulder();
     }
 
     // Update is called once per frame
@@ -23,9 +23,15 @@ public class PlayerAttack : MonoBehaviour
         CorrectArmsTargets();
     }
 
-    public void SetWeaponRotation(float angle)
+    public void SetWeaponRotation(Vector2 mousePosition)
     {
-        weapon.transform.eulerAngles = new Vector3(0, 0, angle);
+        Vector2 direction = (mousePosition - controller.Shoulder()).normalized;
+        weapon.transform.eulerAngles = new Vector3(0, 0, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
+    }
+
+    public void FlipWeapon(bool toRight)
+    {
+        weapon.transform.localScale = new Vector3(1, toRight ? 1 : -1, 1);
     }
 
     private void CorrectArmsTargets()

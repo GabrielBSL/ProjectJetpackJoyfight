@@ -422,27 +422,27 @@ ScriptedImporter:
     spriteBone:
     - name: Left_Foot
       guid: 4ed358ae54ea1e641bb39363d6168383
-      position: {x: 219.52216, y: -0.000622293, z: 0}
-      rotation: {x: 0, y: 0, z: 0.7037371, w: 0.71046066}
-      length: 56.502525
+      position: {x: 219.52219, y: 0.00021978022, z: 0}
+      rotation: {x: 0, y: 0, z: 0.7037384, w: 0.71045923}
+      length: 56.502514
       parentId: 1
       color:
         serializedVersion: 2
         rgba: 4294902015
     - name: Left_Leg_2
       guid: b888fb5e82b101e4c8f02906b4fc618e
-      position: {x: 192.37834, y: 0.000021317708, z: 0}
-      rotation: {x: 0, y: 0, z: -0.009116934, w: 0.9999585}
-      length: 219.5222
+      position: {x: 195.18843, y: -0.00017222481, z: 0}
+      rotation: {x: 0, y: 0, z: -0.009312008, w: 0.9999567}
+      length: 219.52219
       parentId: 2
       color:
         serializedVersion: 2
         rgba: 4294901760
     - name: Left_Leg_1
       guid: 5ba2136c4d50b674aa9163dddb6f1d3c
-      position: {x: 118.31802, y: 438.64487, z: 0}
-      rotation: {x: 0, y: 0, z: 0.77485245, w: -0.6321421}
-      length: 192.37831
+      position: {x: 118.80875, y: 441.4128, z: 0}
+      rotation: {x: 0, y: 0, z: 0.7747303, w: -0.6322918}
+      length: 195.18843
       parentId: -1
       color:
         serializedVersion: 2
@@ -819,8 +819,8 @@ ScriptedImporter:
     - name: Right_Arm_1
       guid: ca9b40c9cb83a954e99304197b044b82
       position: {x: 376.55823, y: 18.305054, z: 0}
-      rotation: {x: 0, y: 0, z: 0.0070919637, w: 0.99997485}
-      length: 165.06601
+      rotation: {x: 0, y: 0, z: 0.0070922165, w: 0.99997485}
+      length: 165.06613
       parentId: -1
       color:
         serializedVersion: 2
@@ -1448,8 +1448,8 @@ ScriptedImporter:
     spriteBone:
     - name: Right_Arm_2
       guid: 46c45dccefc14324eb47003d4b91be15
-      position: {x: 165.06615, y: 0.000024508607, z: 0}
-      rotation: {x: 0, y: 0, z: -0.010909101, w: 0.9999406}
+      position: {x: 165.0662, y: -0.0000028891877, z: 0}
+      rotation: {x: 0, y: 0, z: -0.010909353, w: 0.9999406}
       length: 153.34694
       parentId: 1
       color:
@@ -1458,8 +1458,8 @@ ScriptedImporter:
     - name: Right_Arm_1
       guid: ca9b40c9cb83a954e99304197b044b82
       position: {x: 23.558228, y: 18.305054, z: 0}
-      rotation: {x: 0, y: 0, z: 0.0070919637, w: 0.99997485}
-      length: 165.06601
+      rotation: {x: 0, y: 0, z: 0.0070922165, w: 0.99997485}
+      length: 165.06613
       parentId: -1
       color:
         serializedVersion: 2
@@ -1579,7 +1579,7 @@ ScriptedImporter:
     - position: {x: 193.345, y: 41}
       boneWeight:
         weight0: 0.7081542
-        weight1: 0.29184583
+        weight1: 0.2918458
         weight2: 0
         weight3: 0
         boneIndex0: 0
@@ -1762,27 +1762,27 @@ ScriptedImporter:
     spriteBone:
     - name: Right_Foot
       guid: 989663ece34670f48849b83f75d4e02b
-      position: {x: 211.80174, y: -0.000103816485, z: 0}
-      rotation: {x: 0, y: 0, z: 0.70723873, w: 0.7069749}
-      length: 55.34466
+      position: {x: 211.80171, y: 0.0004254617, z: 0}
+      rotation: {x: 0, y: 0, z: 0.7072395, w: 0.706974}
+      length: 55.344666
       parentId: 1
       color:
         serializedVersion: 2
         rgba: 4286643968
     - name: Right_Leg_2
       guid: 0318093d499a3864cba8f97043700803
-      position: {x: 192.86157, y: -0.000021244325, z: 0}
-      rotation: {x: 0, y: 0, z: 0.010139949, w: 0.9999486}
-      length: 211.80171
+      position: {x: 195.59807, y: 0.000016738632, z: 0}
+      rotation: {x: 0, y: 0, z: -0.006786575, w: 0.99997705}
+      length: 211.80176
       parentId: 2
       color:
         serializedVersion: 2
         rgba: 4278255488
     - name: Right_Leg_1
       guid: 52112222c7aa06a44abc869fcaf65124
-      position: {x: 40.535095, y: 424.64352, z: 0}
-      rotation: {x: 0, y: 0, z: -0.62752223, w: 0.77859867}
-      length: 192.8616
+      position: {x: 33.508728, y: 425.80167, z: 0}
+      rotation: {x: 0, y: 0, z: -0.61425483, w: 0.78910774}
+      length: 195.59814
       parentId: -1
       color:
         serializedVersion: 2
@@ -2178,26 +2178,26 @@ ScriptedImporter:
         rgba: 4278255360
     - name: Left_Leg_1
       guid: 5ba2136c4d50b674aa9163dddb6f1d3c
-      position: {x: -1.1149949, y: 8.201149, z: 0}
-      rotation: {x: 0, y: -0, z: 0.99456036, w: 0.10416184}
-      length: 192.37834
+      position: {x: 1.6496832, y: 7.692347, z: 0}
+      rotation: {x: 0, y: -0, z: 0.99458045, w: 0.10396977}
+      length: 195.18843
       parentId: 0
       color:
         serializedVersion: 2
         rgba: 4294967040
     - name: Left_Leg_2
       guid: b888fb5e82b101e4c8f02906b4fc618e
-      position: {x: 192.37834, y: 0.0000039296515, z: 0}
-      rotation: {x: 0, y: 0, z: -0.009116944, w: 0.99995846}
-      length: 219.52223
+      position: {x: 195.1884, y: -0.00012919513, z: 0}
+      rotation: {x: 0, y: 0, z: -0.009311983, w: 0.9999567}
+      length: 219.5222
       parentId: 3
       color:
         serializedVersion: 2
         rgba: 4294901760
     - name: Left_Foot
       guid: 4ed358ae54ea1e641bb39363d6168383
-      position: {x: 219.52222, y: -0.00062694855, z: 0}
-      rotation: {x: 0, y: 0, z: 0.703737, w: 0.7104606}
+      position: {x: 219.52223, y: 0.00018631268, z: 0}
+      rotation: {x: 0, y: 0, z: 0.7037384, w: 0.71045923}
       length: 56.502533
       parentId: 4
       color:
@@ -2205,26 +2205,26 @@ ScriptedImporter:
         rgba: 4294902015
     - name: Right_Leg_1
       guid: 52112222c7aa06a44abc869fcaf65124
-      position: {x: -1.2157855, y: -7.0155587, z: 0}
-      rotation: {x: 0, y: -0, z: -0.9946214, w: 0.10357767}
-      length: 192.86159
+      position: {x: -0.011748778, y: 0.003089561, z: 0}
+      rotation: {x: 0, y: -0, z: -0.9927259, w: 0.12039645}
+      length: 195.59811
       parentId: 0
       color:
         serializedVersion: 2
         rgba: 4278223103
     - name: Right_Leg_2
       guid: 0318093d499a3864cba8f97043700803
-      position: {x: 192.86159, y: -0.000028417107, z: 0}
-      rotation: {x: 0, y: 0, z: 0.010139923, w: 0.9999486}
-      length: 211.80167
+      position: {x: 195.59813, y: 0.000017724064, z: 0}
+      rotation: {x: 0, y: 0, z: -0.006786584, w: 0.99997705}
+      length: 211.80173
       parentId: 6
       color:
         serializedVersion: 2
         rgba: 4278255488
     - name: Right_Foot
       guid: 989663ece34670f48849b83f75d4e02b
-      position: {x: 211.80168, y: -0.00014649486, z: 0}
-      rotation: {x: 0, y: 0, z: 0.7072387, w: 0.7069749}
+      position: {x: 211.8017, y: 0.00043573393, z: 0}
+      rotation: {x: 0, y: 0, z: 0.7072395, w: 0.706974}
       length: 55.34467
       parentId: 7
       color:
@@ -2251,16 +2251,16 @@ ScriptedImporter:
     - name: Right_Arm_1
       guid: ca9b40c9cb83a954e99304197b044b82
       position: {x: 119.29465, y: -15.996917, z: 0}
-      rotation: {x: 0, y: 0, z: -0.7043974, w: 0.70980585}
-      length: 165.066
+      rotation: {x: 0, y: 0, z: -0.7043972, w: 0.709806}
+      length: 165.06612
       parentId: 1
       color:
         serializedVersion: 2
         rgba: 4286578943
     - name: Right_Arm_2
       guid: 46c45dccefc14324eb47003d4b91be15
-      position: {x: 165.06604, y: 0.000008356272, z: 0}
-      rotation: {x: 0, y: 0, z: -0.0109091, w: 0.9999405}
+      position: {x: 165.06615, y: 0.00000021305186, z: 0}
+      rotation: {x: 0, y: 0, z: -0.010909352, w: 0.9999405}
       length: 153.34694
       parentId: 11
       color:
