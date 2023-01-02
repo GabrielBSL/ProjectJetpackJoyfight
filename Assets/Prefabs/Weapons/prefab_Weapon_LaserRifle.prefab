@@ -41,7 +41,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1892922965642139887}
   - component: {fileID: 3753912393497017859}
-  - component: {fileID: 7015745206626573912}
+  - component: {fileID: 3542053341997300075}
   m_Layer: 0
   m_Name: prefab_Weapon_LaserRifle
   m_TagString: Untagged
@@ -63,6 +63,7 @@ Transform:
   m_Children:
   - {fileID: 4781430380405503424}
   - {fileID: 6908473661951022766}
+  - {fileID: 7333232418197094343}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -118,7 +119,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 1
---- !u!114 &7015745206626573912
+--- !u!114 &3542053341997300075
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -127,11 +128,48 @@ MonoBehaviour:
   m_GameObject: {fileID: 2539385450552031270}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6375a9dbe1030bb49b531dba7ec990f2, type: 3}
+  m_Script: {fileID: 11500000, guid: 117e25a8c7479cb4f8d05029c5be8b1b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  bullet: {fileID: 6286817542949759371, guid: 8dea5475b02b62b4498d89884726dc8c, type: 3}
+  bulletLifetime: 2
+  bulletSpeed: 50
+  bulletDamage: 5
   leftGrip: {fileID: 4781430380405503424}
   rightGrip: {fileID: 6908473661951022766}
+  bulletSpawnPoint: {fileID: 7333232418197094343}
+  shootInterval: 0.2
+--- !u!1 &2589905087365492160
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7333232418197094343}
+  m_Layer: 0
+  m_Name: BulletSpawnPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7333232418197094343
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2589905087365492160}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.885, y: 0.05, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1892922965642139887}
+  m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6377529815472934324
 GameObject:
   m_ObjectHideFlags: 0

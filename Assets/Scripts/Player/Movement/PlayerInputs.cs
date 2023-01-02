@@ -35,6 +35,24 @@ public partial class @PlayerInputs : IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""Vertical_Movement"",
+                    ""type"": ""Button"",
+                    ""id"": ""bf675a4d-3c4e-47f4-ada7-102765373ec9"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Weapon_Shoot"",
+                    ""type"": ""Button"",
+                    ""id"": ""eac0ba29-fde3-4b22-a68c-c08677300a6d"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -70,6 +88,28 @@ public partial class @PlayerInputs : IInputActionCollection2, IDisposable
                     ""action"": ""Horizontal_Movement"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""6b6a8613-703d-457b-ab13-f54fdc21fc53"",
+                    ""path"": ""<Keyboard>/space"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Vertical_Movement"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""f9d7725d-3a73-4465-892e-bc5360e64423"",
+                    ""path"": ""<Mouse>/leftButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Weapon_Shoot"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -79,6 +119,8 @@ public partial class @PlayerInputs : IInputActionCollection2, IDisposable
         // Character
         m_Character = asset.FindActionMap("Character", throwIfNotFound: true);
         m_Character_Horizontal_Movement = m_Character.FindAction("Horizontal_Movement", throwIfNotFound: true);
+        m_Character_Vertical_Movement = m_Character.FindAction("Vertical_Movement", throwIfNotFound: true);
+        m_Character_Weapon_Shoot = m_Character.FindAction("Weapon_Shoot", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -139,11 +181,15 @@ public partial class @PlayerInputs : IInputActionCollection2, IDisposable
     private readonly InputActionMap m_Character;
     private ICharacterActions m_CharacterActionsCallbackInterface;
     private readonly InputAction m_Character_Horizontal_Movement;
+    private readonly InputAction m_Character_Vertical_Movement;
+    private readonly InputAction m_Character_Weapon_Shoot;
     public struct CharacterActions
     {
         private @PlayerInputs m_Wrapper;
         public CharacterActions(@PlayerInputs wrapper) { m_Wrapper = wrapper; }
         public InputAction @Horizontal_Movement => m_Wrapper.m_Character_Horizontal_Movement;
+        public InputAction @Vertical_Movement => m_Wrapper.m_Character_Vertical_Movement;
+        public InputAction @Weapon_Shoot => m_Wrapper.m_Character_Weapon_Shoot;
         public InputActionMap Get() { return m_Wrapper.m_Character; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -156,6 +202,12 @@ public partial class @PlayerInputs : IInputActionCollection2, IDisposable
                 @Horizontal_Movement.started -= m_Wrapper.m_CharacterActionsCallbackInterface.OnHorizontal_Movement;
                 @Horizontal_Movement.performed -= m_Wrapper.m_CharacterActionsCallbackInterface.OnHorizontal_Movement;
                 @Horizontal_Movement.canceled -= m_Wrapper.m_CharacterActionsCallbackInterface.OnHorizontal_Movement;
+                @Vertical_Movement.started -= m_Wrapper.m_CharacterActionsCallbackInterface.OnVertical_Movement;
+                @Vertical_Movement.performed -= m_Wrapper.m_CharacterActionsCallbackInterface.OnVertical_Movement;
+                @Vertical_Movement.canceled -= m_Wrapper.m_CharacterActionsCallbackInterface.OnVertical_Movement;
+                @Weapon_Shoot.started -= m_Wrapper.m_CharacterActionsCallbackInterface.OnWeapon_Shoot;
+                @Weapon_Shoot.performed -= m_Wrapper.m_CharacterActionsCallbackInterface.OnWeapon_Shoot;
+                @Weapon_Shoot.canceled -= m_Wrapper.m_CharacterActionsCallbackInterface.OnWeapon_Shoot;
             }
             m_Wrapper.m_CharacterActionsCallbackInterface = instance;
             if (instance != null)
@@ -163,6 +215,12 @@ public partial class @PlayerInputs : IInputActionCollection2, IDisposable
                 @Horizontal_Movement.started += instance.OnHorizontal_Movement;
                 @Horizontal_Movement.performed += instance.OnHorizontal_Movement;
                 @Horizontal_Movement.canceled += instance.OnHorizontal_Movement;
+                @Vertical_Movement.started += instance.OnVertical_Movement;
+                @Vertical_Movement.performed += instance.OnVertical_Movement;
+                @Vertical_Movement.canceled += instance.OnVertical_Movement;
+                @Weapon_Shoot.started += instance.OnWeapon_Shoot;
+                @Weapon_Shoot.performed += instance.OnWeapon_Shoot;
+                @Weapon_Shoot.canceled += instance.OnWeapon_Shoot;
             }
         }
     }
@@ -170,5 +228,7 @@ public partial class @PlayerInputs : IInputActionCollection2, IDisposable
     public interface ICharacterActions
     {
         void OnHorizontal_Movement(InputAction.CallbackContext context);
+        void OnVertical_Movement(InputAction.CallbackContext context);
+        void OnWeapon_Shoot(InputAction.CallbackContext context);
     }
 }

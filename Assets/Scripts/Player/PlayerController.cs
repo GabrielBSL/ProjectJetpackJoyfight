@@ -19,6 +19,7 @@ public class PlayerController : MonoBehaviour
     private Camera _mainCam;
     private Vector2 _mousePosition;
 
+    private Rigidbody2D _rigidbody2D;
     public float mousePointerAngle { get; private set; }
 
     [HideInInspector] public bool FacingRight = true;
@@ -31,6 +32,9 @@ public class PlayerController : MonoBehaviour
         inputActions.Character.Horizontal_Movement.performed += ctx => ReceiveHorizontalInput(ctx.ReadValue<float>());
         inputActions.Character.Horizontal_Movement.canceled += _ => ReceiveHorizontalInput(0);
 
+        inputActions.Character.Weapon_Shoot.performed += _ => ReceiveWeaponShootInput(true);
+        inputActions.Character.Weapon_Shoot.canceled += _ => ReceiveWeaponShootInput(false);
+
         _mainCam = Camera.main;
 
         TryGetComponent(out playerAttack);
@@ -40,6 +44,8 @@ public class PlayerController : MonoBehaviour
         playerAnimation.controller = this;
         playerAttack.controller = this;
         playerMovement.controller = this;
+
+        TryGetComponent(out _rigidbody2D);
     }
 
     private void OnEnable()
@@ -57,6 +63,10 @@ public class PlayerController : MonoBehaviour
     {
         playerMovement.TranslateHorizontalInput(value);
         playerAnimation.TranslateHorizontalInput(value);
+    }
+    private void ReceiveWeaponShootInput(bool context)
+    {
+        playerAttack.InterpretWeaponShoot(context);
     }
 
     void Update()
@@ -95,9 +105,12 @@ public class PlayerController : MonoBehaviour
     {
         return shouderPoint.position;
     }
-
     public Vector2 Middle()
     {
         return middlePoint.position;
+    }
+    public Rigidbody2D Rigidbody2D()
+    {
+        return _rigidbody2D;
     }
 }
