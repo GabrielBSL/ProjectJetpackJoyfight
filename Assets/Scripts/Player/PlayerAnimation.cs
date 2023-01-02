@@ -31,6 +31,11 @@ public class PlayerAnimation : MonoBehaviour
         SetBonesAnglesAndCharRotation();
     }
 
+    private void FixedUpdate()
+    {
+        animator.SetFloat("vertical", controller.Rigidbody2D().velocity.y);
+    }
+
     private void SetBonesAnglesAndCharRotation()
     {
         float lerpAngle = 0;
@@ -104,7 +109,7 @@ public class PlayerAnimation : MonoBehaviour
         var isWalkingBackwards = value != 0 && (controller.FacingRight == value > 0);
 
         animator.SetFloat("animSpeed", isWalkingBackwards? 1:-1);
-        animator.SetBool("walking", value != 0);
+        animator.SetFloat("horizontal", Mathf.Abs(value));
     }
 
     public void RevertAnimation()

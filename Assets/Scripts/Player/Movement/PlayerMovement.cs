@@ -10,16 +10,9 @@ public class PlayerMovement : MonoBehaviour
 
     private float currentSpeed;
 
-    private Rigidbody2D rigidbody2D;
-
-    private void Awake()
-    {
-        TryGetComponent(out rigidbody2D);
-    }
-
     private void FixedUpdate()
     {
-        rigidbody2D.velocity = new Vector2(currentSpeed, rigidbody2D.velocity.y);
+        controller.Rigidbody2D().velocity = new Vector2(currentSpeed, controller.Rigidbody2D().velocity.y);
     }
 
     public void TranslateHorizontalInput(float value)

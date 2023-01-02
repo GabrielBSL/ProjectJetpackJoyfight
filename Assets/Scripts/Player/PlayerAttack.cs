@@ -23,6 +23,11 @@ public class PlayerAttack : MonoBehaviour
         CorrectArmsTargets();
     }
 
+    public void InterpretWeaponShoot(bool context)
+    {
+        weapon.SetWeaponActivation(context);
+    }
+
     public void SetWeaponRotation(Vector2 mousePosition)
     {
         Vector2 direction = (mousePosition - controller.Shoulder()).normalized;
