@@ -1,6 +1,3 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -15,6 +12,7 @@ public class PlayerController : MonoBehaviour
     private PlayerAttack playerAttack;
     private PlayerAnimation playerAnimation;
     private PlayerMovement playerMovement;
+    private PlayerCollision playerCollision;
 
     private Camera _mainCam;
     private Vector2 _mousePosition;
@@ -22,8 +20,8 @@ public class PlayerController : MonoBehaviour
     private Rigidbody2D _rigidbody2D;
     public float mousePointerAngle { get; private set; }
 
-    [HideInInspector] public bool FacingRight = true;
-    [HideInInspector] public bool OnGround = true;
+    public bool FacingRight { get; set; } = true;
+    public bool OnGround { get; set; } = true;
 
     private void Awake()
     {
@@ -31,6 +29,9 @@ public class PlayerController : MonoBehaviour
 
         inputActions.Character.Horizontal_Movement.performed += ctx => ReceiveHorizontalInput(ctx.ReadValue<float>());
         inputActions.Character.Horizontal_Movement.canceled += _ => ReceiveHorizontalInput(0);
+
+        inputActions.Character.Vertical_Movement.performed += _ => ReceiveVerticalInput(true);
+        inputActions.Character.Vertical_Movement.canceled += _ => ReceiveVerticalInput(false);
 
         inputActions.Character.Weapon_Shoot.performed += _ => ReceiveWeaponShootInput(true);
         inputActions.Character.Weapon_Shoot.canceled += _ => ReceiveWeaponShootInput(false);
@@ -40,10 +41,12 @@ public class PlayerController : MonoBehaviour
         TryGetComponent(out playerAttack);
         TryGetComponent(out playerAnimation);
         TryGetComponent(out playerMovement);
+        TryGetComponent(out playerCollision);
 
         playerAnimation.controller = this;
         playerAttack.controller = this;
         playerMovement.controller = this;
+        playerCollision.controller = this;
 
         TryGetComponent(out _rigidbody2D);
     }
@@ -64,6 +67,12 @@ public class PlayerController : MonoBehaviour
         playerMovement.TranslateHorizontalInput(value);
         playerAnimation.TranslateHorizontalInput(value);
     }
+
+    private void ReceiveVerticalInput(bool context)
+    {
+        playerMovement.TranslateVerticalInput(context);
+    }
+
     private void ReceiveWeaponShootInput(bool context)
     {
         playerAttack.InterpretWeaponShoot(context);
@@ -79,11 +88,7 @@ public class PlayerController : MonoBehaviour
     {
         FacingRight = isRight;
         playerAttack.FlipWeapon(isRight);
-
-        if(Mathf.Abs(playerMovement.CurrentSpeed()) > .1f && OnGround)
-        {
-            playerAnimation.RevertAnimation();
-        }
+        playerAnimation.RevertAnimation();
     }
 
     private void SetMousePointerAngle()
