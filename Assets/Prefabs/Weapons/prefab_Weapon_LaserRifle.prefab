@@ -132,13 +132,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bullet: {fileID: 6286817542949759371, guid: 8dea5475b02b62b4498d89884726dc8c, type: 3}
-  bulletLifetime: 2
-  bulletSpeed: 50
-  bulletDamage: 5
+  bulletLifetime: 1.5
+  bulletSpeed: 60
+  bulletDamage: 4
+  bulletSpread: 3
   leftGrip: {fileID: 4781430380405503424}
   rightGrip: {fileID: 6908473661951022766}
   bulletSpawnPoint: {fileID: 7333232418197094343}
-  shootInterval: 0.2
+  shootInterval: 0.15
 --- !u!1 &2589905087365492160
 GameObject:
   m_ObjectHideFlags: 0

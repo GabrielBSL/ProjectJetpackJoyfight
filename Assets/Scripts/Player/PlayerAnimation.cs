@@ -1,10 +1,9 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerAnimation : MonoBehaviour
 {
+    [HideInInspector] public PlayerController controller;
+
     [Header("Bones")]
     [SerializeField] private Transform spine1;
     [SerializeField] private Transform spine2;
@@ -15,8 +14,6 @@ public class PlayerAnimation : MonoBehaviour
     [SerializeField] private Vector2 spine2AngleOpening;
     [SerializeField] private Vector2 headAngleOpening;
     [SerializeField] private Vector2 angleActivation;
-
-    [HideInInspector] public PlayerController controller;
 
     private Animator animator;
 
@@ -38,7 +35,7 @@ public class PlayerAnimation : MonoBehaviour
 
     private void SetBonesAnglesAndCharRotation()
     {
-        float lerpAngle = 0;
+        float lerpAngle;
 
         if (controller.FacingRight)
         {
@@ -102,6 +99,9 @@ public class PlayerAnimation : MonoBehaviour
     {
         controller.NotifyFlip(isRight);
         transform.eulerAngles = new Vector3(0, 180 - (isRight ? 180 : 0), 0);
+
+        var currentVelocityHorizontal = controller.Rigidbody2D().velocity.x;
+        animator.SetBool("backwards", currentVelocityHorizontal != 0 && (controller.FacingRight == currentVelocityHorizontal > 0));
     }
 
     public void TranslateHorizontalInput(float value)
@@ -110,6 +110,7 @@ public class PlayerAnimation : MonoBehaviour
 
         animator.SetFloat("animSpeed", isWalkingBackwards? 1:-1);
         animator.SetFloat("horizontal", Mathf.Abs(value));
+        animator.SetBool("backwards", isWalkingBackwards);
     }
 
     public void RevertAnimation()

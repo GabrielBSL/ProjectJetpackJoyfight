@@ -1,16 +1,13 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerAttack : MonoBehaviour
 {
+    [HideInInspector] public PlayerController controller;
+
     [SerializeField] private Transform leftHandTarget;
     [SerializeField] private Transform rightHandTarget;
 
     [SerializeField] private Weapon weapon;
-
-    [HideInInspector] public PlayerController controller;
 
     void Start()
     {

@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -9,6 +8,7 @@ public class Weapon : MonoBehaviour
     [SerializeField] private float bulletLifetime;
     [SerializeField] private float bulletSpeed;
     [SerializeField] private float bulletDamage;
+    [SerializeField] [Range(0, 180)] private float bulletSpread;
 
     [Header("Points")]
     [SerializeField] private Transform leftGrip;
@@ -35,34 +35,30 @@ public class Weapon : MonoBehaviour
 
     protected virtual void Shoot()
     {
+        Bullet bulletToShot;
+
         if(bulletPoll.Peek().isActiveAndEnabled)
         {
-            var newBullet = Instantiate(bullet);
-            newBullet.Lifetime = bulletLifetime;
-            newBullet.StartLifetimeTimer();
-            bulletPoll.Enqueue(newBullet);
-
-            newBullet.transform.eulerAngles = transform.eulerAngles - new Vector3(0, 0, 90);
-            newBullet.transform.position = bulletSpawnPoint.position;
-
-            newBullet.TryGetComponent(out Rigidbody2D bulletRigidbody);
-            bulletRigidbody.velocity = transform.right * bulletSpeed;
+            bulletToShot = Instantiate(bullet);
+            bulletToShot.Lifetime = bulletLifetime;
         }
 
         else
         {
-            var bulletToShot = bulletPoll.Dequeue();
+            bulletToShot = bulletPoll.Dequeue();
             bulletToShot.gameObject.SetActive(true);
-            bulletToShot.StartLifetimeTimer();
-
-            bulletToShot.transform.eulerAngles = transform.eulerAngles - new Vector3(0, 0, 90);
-            bulletToShot.transform.position = bulletSpawnPoint.position;
-
-            bulletToShot.TryGetComponent(out Rigidbody2D bulletRigidbody);
-            bulletRigidbody.velocity = transform.right * bulletSpeed;
-
-            bulletPoll.Enqueue(bulletToShot);
         }
+
+        bulletToShot.StartLifetimeTimer();
+        var spead = Random.Range(-bulletSpread, bulletSpread);
+
+        bulletToShot.transform.eulerAngles = transform.eulerAngles - new Vector3(0, 0, 90 + spead);
+        bulletToShot.transform.position = bulletSpawnPoint.position;
+
+        bulletToShot.TryGetComponent(out Rigidbody2D bulletRigidbody);
+        bulletRigidbody.velocity = bulletToShot.transform.up * bulletSpeed;
+
+        bulletPoll.Enqueue(bulletToShot);
     }
 
     public Vector3 LeftGrip() { return leftGrip.position; }

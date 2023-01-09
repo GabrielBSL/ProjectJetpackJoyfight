@@ -1,27 +1,94 @@
-using System.Collections;
-using System.Collections.Generic;
+using System;
 using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
 {
     [HideInInspector] public PlayerController controller;
 
-    [SerializeField] private float speed;
+    [Header("Horizontal")]
+    [SerializeField] private float maxHorizontalSpeed;
+    [SerializeField] private float horizontalAccelerationSpeed;
+    [SerializeField] private float horizontalDeaccelerationSpeed;
 
-    private float currentSpeed;
+    [Header("Vertical")]
+    [SerializeField] private float initialVerticalImpulse;
+    [SerializeField] private float maxUpperSpeed;
+    [SerializeField] private float floatingAcceleration;
+    [SerializeField] private float maxFallSpeed;
+    [SerializeField] private float gravitationForceOnFloatingEnd;
+    [SerializeField] private float gravitationForceOnFalling;
+
+    [Header("Dash")]
+    [SerializeField] private float dashForce;
+    [SerializeField] private float doubleTapDelay;
+    [SerializeField] private float dashDelay;
+
+    private float _initialGravityScale;
+    private float _horizontalDirection = 0;
+
+    public bool IsFloating { get; private set; }
+
+    private void Start()
+    {
+        _initialGravityScale = controller.Rigidbody2D().gravityScale;
+    }
 
     private void FixedUpdate()
     {
-        controller.Rigidbody2D().velocity = new Vector2(currentSpeed, controller.Rigidbody2D().velocity.y);
+        SetDesiredHorizontalVelocity();
+        SetDesiredVerticalVelocity();
+    }
+
+    private void SetDesiredHorizontalVelocity()
+    {
+        //Recebe o valor do direcional da esquerda e da direita, traduzindo-os em velocidade horizontal para o personagem em forma de força
+        //Verifica a diferença entre a velocidade desejada e a velocidade atual e multiplica o resultado na aplicação da força.
+        //Quandto mais perto da velocidade máxima, menor é a força aplicada e quando mais longe, maior é a força
+
+        //O resultado disso é um movimento mais natural do personagem
+        float directionReference = _horizontalDirection;
+
+        float targetSpeed = directionReference * maxHorizontalSpeed;
+        float speedDifference = targetSpeed - controller.Rigidbody2D().velocity.x;
+        float accelerationRate = Mathf.Sign(controller.Rigidbody2D().velocity.x) == MathF.Sign(targetSpeed) && targetSpeed != 0
+            ? horizontalAccelerationSpeed
+            : horizontalDeaccelerationSpeed;
+
+        controller.Rigidbody2D().AddForce(Vector2.right * (accelerationRate * speedDifference));
+    }
+
+    private void SetDesiredVerticalVelocity()
+    {
+        if (IsFloating)
+        {
+            float targetSpeed = maxUpperSpeed;
+            float speedDifference = targetSpeed - controller.Rigidbody2D().velocity.y;
+
+            controller.Rigidbody2D().AddForce(Vector2.up * (floatingAcceleration * speedDifference));
+        }
+
+        else if(!controller.OnGround)
+        {
+            var gravityMultiplier = controller.Rigidbody2D().velocity.y > 0 ? gravitationForceOnFloatingEnd : gravitationForceOnFalling;
+            controller.Rigidbody2D().gravityScale = _initialGravityScale * gravityMultiplier;
+
+            var fallVelocityClamp = Mathf.Max(controller.Rigidbody2D().velocity.y, -maxFallSpeed);
+            controller.Rigidbody2D().velocity = new Vector2(controller.Rigidbody2D().velocity.x, fallVelocityClamp);
+        }
     }
 
     public void TranslateHorizontalInput(float value)
     {
-        currentSpeed = speed * value;
+        _horizontalDirection = value;
     }
 
-    public float CurrentSpeed() 
-    { 
-        return currentSpeed; 
+    public void TranslateVerticalInput(bool context)
+    {
+        IsFloating = context;
+
+        if(controller.OnGround && context)
+        {
+            controller.Rigidbody2D().AddForce(Vector2.up * initialVerticalImpulse, ForceMode2D.Impulse);
+        }
     }
 }
