@@ -4,6 +4,7 @@ using UnityEngine;
 public class Bullet : MonoBehaviour
 {
     public float Lifetime { get; set; }
+    public float Damage { get; set; }
 
     public void StartLifetimeTimer()
     {

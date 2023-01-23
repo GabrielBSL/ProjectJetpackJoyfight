@@ -1024,6 +1024,37 @@ Transform:
   m_Father: {fileID: 4522727837083214568}
   m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &4102647571695923537
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3662027616168004209}
+  m_Layer: 0
+  m_Name: CameraFocusPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3662027616168004209
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4102647571695923537}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8982704775246319689}
+  m_RootOrder: 9
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4594012127531382897
 GameObject:
   m_ObjectHideFlags: 0
@@ -1385,6 +1416,7 @@ GameObject:
   - component: {fileID: 1232087276}
   - component: {fileID: 1232087278}
   - component: {fileID: 1232087279}
+  - component: {fileID: 3312666939408014540}
   - component: {fileID: 3071782545764941031}
   m_Layer: 0
   m_Name: Player
@@ -1414,6 +1446,7 @@ Transform:
   - {fileID: 5940504418262093825}
   - {fileID: 1578213170}
   - {fileID: 67756113}
+  - {fileID: 3662027616168004209}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1526,6 +1559,9 @@ MonoBehaviour:
   shouderPoint: {fileID: 5861769428798085681}
   middlePoint: {fileID: 67756113}
   minimalDistanceFromShouderPoint: 0.3
+  cameraFocusPoint: {fileID: 3662027616168004209}
+  focusMaxDistance: 5
+  mouseMaxDistanceReference: 20
 --- !u!114 &1232087276
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1588,6 +1624,20 @@ MonoBehaviour:
   spine2AngleOpening: {x: -35, y: 10}
   headAngleOpening: {x: -35, y: 10}
   angleActivation: {x: -100, y: 100}
+--- !u!114 &3312666939408014540
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7809492108683266090}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4218e92a6e41d644fb181db0a79846c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxHealth: 0
+  controller: {fileID: 0}
 --- !u!114 &3071782545764941031
 MonoBehaviour:
   m_ObjectHideFlags: 0

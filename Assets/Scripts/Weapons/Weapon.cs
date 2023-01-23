@@ -23,6 +23,7 @@ public class Weapon : MonoBehaviour
     {
         var newBullet = Instantiate(bullet);
         newBullet.Lifetime = bulletLifetime;
+        newBullet.Damage = bulletDamage;
         newBullet.gameObject.SetActive(false);
 
         bulletPoll.Enqueue(newBullet);
@@ -41,6 +42,7 @@ public class Weapon : MonoBehaviour
         {
             bulletToShot = Instantiate(bullet);
             bulletToShot.Lifetime = bulletLifetime;
+            bulletToShot.Damage = bulletDamage;
         }
 
         else

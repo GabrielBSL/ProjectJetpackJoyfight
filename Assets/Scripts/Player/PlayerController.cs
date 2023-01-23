@@ -5,14 +5,21 @@ public class PlayerController : MonoBehaviour
 {
     private PlayerInputs inputActions;
 
+    [Header("Shouder")]
     [SerializeField] private Transform shouderPoint;
     [SerializeField] private Transform middlePoint;
     [SerializeField] private float minimalDistanceFromShouderPoint = .2f;
+
+    [Header("Camera")]
+    [SerializeField] private Transform cameraFocusPoint;
+    [SerializeField] private float focusMaxDistance;
+    [SerializeField] private float mouseMaxDistanceReference;
 
     private PlayerAttack playerAttack;
     private PlayerAnimation playerAnimation;
     private PlayerMovement playerMovement;
     private PlayerCollision playerCollision;
+    private PlayerHealth playerHealth;
 
     private Camera _mainCam;
     private Vector2 _mousePosition;
@@ -42,11 +49,13 @@ public class PlayerController : MonoBehaviour
         TryGetComponent(out playerAnimation);
         TryGetComponent(out playerMovement);
         TryGetComponent(out playerCollision);
+        TryGetComponent(out playerHealth);
 
-        playerAnimation.controller = this;
         playerAttack.controller = this;
+        playerAnimation.controller = this;
         playerMovement.controller = this;
         playerCollision.controller = this;
+        playerHealth.controller = this;
 
         TryGetComponent(out _rigidbody2D);
     }
@@ -80,7 +89,7 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        SetMousePointerAngle();
+        SetMouseReferenceValues();
         playerAttack.SetWeaponRotation(_mousePosition);
     }
 
@@ -91,10 +100,16 @@ public class PlayerController : MonoBehaviour
         playerAnimation.RevertAnimation();
     }
 
-    private void SetMousePointerAngle()
+    private void SetMouseReferenceValues()
     {
         _mousePosition = _mainCam.ScreenToWorldPoint(Mouse.current.position.ReadValue());
 
+        GetMouseAngle();
+        SetCameraFocusPointPosition();
+    }
+
+    private void GetMouseAngle()
+    {
         if ((_mousePosition - (Vector2)middlePoint.position).sqrMagnitude < Mathf.Pow(minimalDistanceFromShouderPoint, 2))
         {
             return;
@@ -102,6 +117,15 @@ public class PlayerController : MonoBehaviour
 
         Vector2 direction = (_mousePosition - (Vector2)middlePoint.position).normalized;
         mousePointerAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+    }
+
+    private void SetCameraFocusPointPosition()
+    {
+        float mouseDistanceFromMiddlePoint = (_mousePosition - (Vector2)middlePoint.position).sqrMagnitude;
+        float focusDistance = Mathf.Lerp(0, focusMaxDistance, mouseDistanceFromMiddlePoint / (mouseMaxDistanceReference * mouseMaxDistanceReference));
+
+        Vector2 focusPointNewPosition = (_mousePosition - (Vector2)middlePoint.position).normalized * focusDistance;
+        cameraFocusPoint.position = (Vector2)middlePoint.position + focusPointNewPosition;
     }
 
 
