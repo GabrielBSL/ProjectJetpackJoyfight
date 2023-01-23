@@ -1548,9 +1548,10 @@ MonoBehaviour:
   maxFallSpeed: 20
   gravitationForceOnFloatingEnd: 0.8
   gravitationForceOnFalling: 1.5
-  dashForce: 0
-  doubleTapDelay: 0.4
-  dashDelay: 1
+  dashForce: 20
+  horizontalInputOverride: 0.15
+  doubleTapDelay: 0.2
+  dashDelay: 1.5
 --- !u!114 &1232087278
 MonoBehaviour:
   m_ObjectHideFlags: 0
