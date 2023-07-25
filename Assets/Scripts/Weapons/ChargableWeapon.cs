@@ -1,18 +1,9 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
-public class ChargableWeapon : MonoBehaviour
+namespace AG.Weapons
 {
-    // Start is called before the first frame update
-    void Start()
+    public class ChargableWeapon : MonoBehaviour
     {
-        
-    }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 }

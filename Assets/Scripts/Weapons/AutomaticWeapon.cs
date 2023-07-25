@@ -1,34 +1,38 @@
 using UnityEngine;
 
-public class AutomaticWeapon : Weapon
+namespace AG.Weapons 
 {
-    [SerializeField] private float shootInterval;
-
-    private float weaponCadenceTimer;
-
-    private void Update()
+    public class AutomaticWeapon : Weapon
     {
-        weaponCadenceTimer = Mathf.Min(shootInterval, weaponCadenceTimer + Time.deltaTime);
+        [Header("Automatic Specifics")]
+        [SerializeField] private float shootInterval;
 
-        if (!isActivated)
+        private float weaponCadenceTimer;
+
+        private void Update()
         {
-            return;
+            weaponCadenceTimer = Mathf.Min(shootInterval, weaponCadenceTimer + Time.deltaTime);
+
+            if (!Activated())
+            {
+                return;
+            }
+
+            if (weaponCadenceTimer >= shootInterval)
+            {
+                Shoot();
+                weaponCadenceTimer -= shootInterval;
+            }
         }
 
-        if(weaponCadenceTimer >= shootInterval)
+        public override void SetWeaponActivation(bool newState)
         {
-            Shoot();
-            weaponCadenceTimer -= shootInterval;
+            base.SetWeaponActivation(newState);
         }
-    }
 
-    public override void SetWeaponActivation(bool newState)
-    {
-        base.SetWeaponActivation(newState);
-    }
-
-    protected override void Shoot()
-    {
-        base.Shoot();
+        protected override void Shoot()
+        {
+            base.Shoot();
+        }
     }
 }
