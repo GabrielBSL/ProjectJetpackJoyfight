@@ -1,18 +1,31 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
-public class EnemyHealth : MonoBehaviour
+namespace AG.Enemy
 {
-    // Start is called before the first frame update
-    void Start()
+    public class EnemyHealth : Health
     {
-        
-    }
+        private EnemyController _controller;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+        private void Awake()
+        {
+            TryGetComponent(out _controller);
+        }
+
+        public override bool ReceiveDamage(float damage)
+        {
+            if (base.ReceiveDamage(damage))
+            {
+                _controller.onReceiveHit?.Invoke(CurrentHealth() / MaxHealth());
+                return true;
+            }
+
+            return false;
+        }
+
+        protected override void StartDeathSequence()
+        {
+            base.StartDeathSequence();
+            _controller.onDeath?.Invoke();
+        }
     }
 }

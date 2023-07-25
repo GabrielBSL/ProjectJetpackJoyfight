@@ -1,68 +1,79 @@
-using System.Collections.Generic;
+using AG.Player;
+using AG.Scenario;
 using UnityEngine;
+using Utils.Objects;
+using Utils.Tween;
 
-public class Weapon : MonoBehaviour
+namespace AG.Weapons
 {
-    [Header("Bullet")]
-    [SerializeField] private Bullet bullet;
-    [SerializeField] private float bulletLifetime;
-    [SerializeField] private float bulletSpeed;
-    [SerializeField] private float bulletDamage;
-    [SerializeField] [Range(0, 180)] private float bulletSpread;
-
-    [Header("Points")]
-    [SerializeField] private Transform leftGrip;
-    [SerializeField] private Transform rightGrip;
-    [SerializeField] private Transform bulletSpawnPoint;
-
-    protected bool isActivated;
-
-    private Queue<Bullet> bulletPoll = new Queue<Bullet>();
-
-    private void Awake()
+    public class Weapon : MonoBehaviour
     {
-        var newBullet = Instantiate(bullet);
-        newBullet.Lifetime = bulletLifetime;
-        newBullet.Damage = bulletDamage;
-        newBullet.gameObject.SetActive(false);
+        [Header("Graphics")]
+        [SerializeField] private Transform weaponGraphics;
 
-        bulletPoll.Enqueue(newBullet);
-    }
+        [Header("Bullet")]
+        [SerializeField] private Bullet bullet;
+        [SerializeField] private float bulletLifetime;
+        [SerializeField] private float bulletSpeed;
+        [SerializeField] private float bulletDamage;
+        [SerializeField] private float bulletEnergy;
+        [SerializeField] [Range(0, 180)] private float bulletSpread;
 
-    public virtual void SetWeaponActivation(bool newState)
-    {
-        isActivated = newState;
-    }
+        [Header("Points")]
+        [SerializeField] private Transform leftGrip;
+        [SerializeField] private Transform rightGrip;
+        [SerializeField] private Transform bulletSpawnPoint;
 
-    protected virtual void Shoot()
-    {
-        Bullet bulletToShot;
+        [Header("Recoil")]
+        [SerializeField] private float recoilAmount = 3;
+        [SerializeField] private float recoilDuration = .2f;
 
-        if(bulletPoll.Peek().isActiveAndEnabled)
+        private bool _isActivated;
+        private int _RecoilTween;
+        private PlayerAttack _playerAttack;
+
+        public virtual void SetWeaponActivation(bool newState)
         {
-            bulletToShot = Instantiate(bullet);
+            _isActivated = newState;
+        }
+        public void SetPlayerAttack(PlayerAttack playerAttack)
+        {
+            _playerAttack = playerAttack;
+        }
+
+        protected virtual void Shoot()
+        {
+            if(!_playerAttack.AddEnergy(bulletEnergy * -1))
+            {
+                return;
+            }
+            Bullet bulletToShot = PoolingHandler.Queue<Bullet>(this, bullet.gameObject, bulletSpawnPoint.position);
+
+            var spead = Random.Range(-bulletSpread, bulletSpread);
+            bulletToShot.transform.eulerAngles = transform.eulerAngles - new Vector3(0, 0, 90 + spead);
+
             bulletToShot.Lifetime = bulletLifetime;
             bulletToShot.Damage = bulletDamage;
-        }
-
-        else
-        {
-            bulletToShot = bulletPoll.Dequeue();
             bulletToShot.gameObject.SetActive(true);
+
+            bulletToShot.TryGetComponent(out Rigidbody2D bulletRigidbody);
+            bulletRigidbody.velocity = bulletToShot.transform.up * bulletSpeed;
+
+            TweenHandler.StopTween(_RecoilTween);
+
+            _RecoilTween = TweenHandler.TweenFloat(recoilAmount, 0, recoilDuration,
+            onUpdate: (float value) =>
+            {
+                weaponGraphics.localPosition = transform.right * -1 * transform.localScale.y * value;
+            });
         }
 
-        bulletToShot.StartLifetimeTimer();
-        var spead = Random.Range(-bulletSpread, bulletSpread);
+        protected bool Activated() 
+        {
+            return _isActivated;
+        }
 
-        bulletToShot.transform.eulerAngles = transform.eulerAngles - new Vector3(0, 0, 90 + spead);
-        bulletToShot.transform.position = bulletSpawnPoint.position;
-
-        bulletToShot.TryGetComponent(out Rigidbody2D bulletRigidbody);
-        bulletRigidbody.velocity = bulletToShot.transform.up * bulletSpeed;
-
-        bulletPoll.Enqueue(bulletToShot);
+        public Vector3 LeftGrip() { return leftGrip.position; }
+        public Vector3 RightGrip() { return rightGrip.position; }
     }
-
-    public Vector3 LeftGrip() { return leftGrip.position; }
-    public Vector3 RightGrip() { return rightGrip.position; }
 }

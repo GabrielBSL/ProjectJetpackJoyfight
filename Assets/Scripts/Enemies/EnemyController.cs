@@ -1,26 +1,35 @@
-using System.Collections;
-using System.Collections.Generic;
+using System;
 using UnityEngine;
 
-public class EnemyController : MonoBehaviour
+namespace AG.Enemy
 {
-    private EnemyAttack _enemyAttack;
-    private EnemyMovement _enemyMovement;
-    private EnemyHealth _enemyHealth;
-    private EnemyAnimation _enemyAnimation;
-
-    // Start is called before the first frame update
-    void Awake()
+    public class EnemyController : MonoBehaviour
     {
-        TryGetComponent(out _enemyAttack);
-        TryGetComponent(out _enemyMovement);
-        TryGetComponent(out _enemyHealth);
-        TryGetComponent(out _enemyAnimation);
-    }
+        //General Actions
+        [HideInInspector] public Action<bool> LockMovement;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+        //Health Actions
+        [HideInInspector] public Action<float> onReceiveHit;
+        [HideInInspector] public Action onDeath;
+
+        //Animation Actions
+        [HideInInspector] public Action<string> PlayAnimation;
+        [HideInInspector] public Action<int> attackAnimationCallback;
+        [HideInInspector] public Action<int> commonAnimationCallback;
+
+        private void OnEnable()
+        {
+            onDeath += StartDeathSequence;
+        }
+
+        private void OnDisable()
+        {
+            onDeath -= StartDeathSequence;
+        }
+
+        private void StartDeathSequence()
+        {
+            gameObject.SetActive(false);
+        }
     }
 }

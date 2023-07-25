@@ -1,0 +1,1603 @@
+fileFormatVersion: 2
+guid: ad6665eab8e939e44a0cb6b50ccf8923
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 11
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 256
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Server
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_25
+      rect:
+        serializedVersion: 2
+        x: 1281
+        y: 4414
+        width: 252
+        height: 97
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b1d4b72a20029a4ea4e9c56c4b1328b
+      internalID: 204809966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_26
+      rect:
+        serializedVersion: 2
+        x: 1539
+        y: 4426
+        width: 252
+        height: 68
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93afb1a592b9ebe42803be71fe9acb11
+      internalID: 90776105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_27
+      rect:
+        serializedVersion: 2
+        x: 1816
+        y: 4434
+        width: 170
+        height: 67
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de79b2eb6927f0d488407310cdd8a653
+      internalID: 543175043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_28
+      rect:
+        serializedVersion: 2
+        x: 2054
+        y: 4431
+        width: 235
+        height: 65
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc47d33d7dccf194dae3e013db110551
+      internalID: 1512224172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_29
+      rect:
+        serializedVersion: 2
+        x: 2314
+        y: 4409
+        width: 236
+        height: 92
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ed8b909cd97fba47a24873f84dc5215
+      internalID: 2052388751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_30
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 4184
+        width: 248
+        height: 59
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fa23921964ef7b4493c4c09c0fb6fde
+      internalID: 485965977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_31
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 4166
+        width: 240
+        height: 83
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e51b7cd9bc51634b92419f3968209ed
+      internalID: 440733680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_32
+      rect:
+        serializedVersion: 2
+        x: 516
+        y: 4164
+        width: 230
+        height: 75
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c312173539f37f49956a4d2019c30e1
+      internalID: 385085140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_33
+      rect:
+        serializedVersion: 2
+        x: 769
+        y: 4171
+        width: 250
+        height: 65
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b42d8dc350e9024a905b08a95aa0945
+      internalID: 735319813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_34
+      rect:
+        serializedVersion: 2
+        x: 1031
+        y: 4149
+        width: 240
+        height: 90
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3848824a79c4ad488d9d5bc68c42c62
+      internalID: 1870892869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_35
+      rect:
+        serializedVersion: 2
+        x: 1286
+        y: 4146
+        width: 248
+        height: 78
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b42d1569d714f02458ef86cc1b9e08c4
+      internalID: -1303628558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_36
+      rect:
+        serializedVersion: 2
+        x: 1539
+        y: 4149
+        width: 245
+        height: 77
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2d9e78bc4fd35d4388847037ee06893
+      internalID: 429623670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_37
+      rect:
+        serializedVersion: 2
+        x: 1796
+        y: 4151
+        width: 248
+        height: 88
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fce1cb3a18de25d4f980b5e6cae5214f
+      internalID: 895176813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_38
+      rect:
+        serializedVersion: 2
+        x: 2054
+        y: 4166
+        width: 249
+        height: 65
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcde0a5c654ab864b87cac38305d97f3
+      internalID: -181946507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_39
+      rect:
+        serializedVersion: 2
+        x: 2309
+        y: 4141
+        width: 247
+        height: 95
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b90c730202d4555449c73db0d303a7ff
+      internalID: 775109766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3914
+        width: 259
+        height: 67
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e16a9fa09dfde84cae57485fee58f7f
+      internalID: 1207502536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_41
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 3901
+        width: 242
+        height: 88
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72b7b70da2275c94c96b735654703a0e
+      internalID: -1346872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_42
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 3886
+        width: 250
+        height: 100
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2238900c6fff4634cbba181f4eb2e47e
+      internalID: -1417566972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_43
+      rect:
+        serializedVersion: 2
+        x: 769
+        y: 3886
+        width: 247
+        height: 110
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4da5c4d91732f804097b443f5b7dcec6
+      internalID: -2056985960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_44
+      rect:
+        serializedVersion: 2
+        x: 1026
+        y: 3909
+        width: 248
+        height: 100
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b672bb2cd91756d4a83d992a8e41b543
+      internalID: 1042054568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_45
+      rect:
+        serializedVersion: 2
+        x: 1286
+        y: 3906
+        width: 220
+        height: 78
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16daf284c0da9454887eac0a25dc4769
+      internalID: -1890094221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_46
+      rect:
+        serializedVersion: 2
+        x: 1541
+        y: 3914
+        width: 250
+        height: 90
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0d19487517a11c4daff73f933ab6fbb
+      internalID: 165116736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_47
+      rect:
+        serializedVersion: 2
+        x: 1796
+        y: 3916
+        width: 230
+        height: 80
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c6c0476e3de87a468d9ecae288fa3d2
+      internalID: 1656547897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_49
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 3926
+        width: 256
+        height: 55
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2595d51d739b214a971bea896f02cda
+      internalID: 785166168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_50
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 3639
+        width: 237
+        height: 95
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0df05d6dcea28d45914b98d53c4a3a9
+      internalID: 1394358968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_51
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 3654
+        width: 230
+        height: 67
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1fb6e25b623f8344fb3f1807f0a0ac69
+      internalID: 1882728815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_52
+      rect:
+        serializedVersion: 2
+        x: 531
+        y: 3644
+        width: 188
+        height: 72
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42385d3bf8b5e7d4a9c6dae5866c5c47
+      internalID: -2074259927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_53
+      rect:
+        serializedVersion: 2
+        x: 769
+        y: 3639
+        width: 247
+        height: 85
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f870b7f9e11d694e84319cb18c1bc74
+      internalID: -2123557623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_54
+      rect:
+        serializedVersion: 2
+        x: 1029
+        y: 3639
+        width: 242
+        height: 80
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fdaddd461c3b6884fab470d11ae34d88
+      internalID: 1261624736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_55
+      rect:
+        serializedVersion: 2
+        x: 1284
+        y: 3634
+        width: 220
+        height: 75
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48ec4fbd3eeaca1478c1163d9895d5b9
+      internalID: 345896181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_56
+      rect:
+        serializedVersion: 2
+        x: 1541
+        y: 3594
+        width: 235
+        height: 115
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 153260f795b613b40ace5c18d435736d
+      internalID: 1908456201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_57
+      rect:
+        serializedVersion: 2
+        x: 1789
+        y: 3626
+        width: 262
+        height: 83
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb446846d22461b4a85eafe6cfbff3b5
+      internalID: 1595610208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_58
+      rect:
+        serializedVersion: 2
+        x: 2049
+        y: 3636
+        width: 227
+        height: 73
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da1bbfb04c5b4a9408834c4482e60b72
+      internalID: -1646531651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_59
+      rect:
+        serializedVersion: 2
+        x: 2309
+        y: 3619
+        width: 242
+        height: 87
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca52adb84f2c5f34a9e577bbeaec197c
+      internalID: -1431334620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_60
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 3424
+        width: 232
+        height: 55
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b0625fa98f2ba348aa3c7e485fdef47
+      internalID: 743566852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_61
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 3406
+        width: 230
+        height: 78
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3631b4a6d1826343a890713e5866162
+      internalID: 674887203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_62
+      rect:
+        serializedVersion: 2
+        x: 521
+        y: 3416
+        width: 238
+        height: 68
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1439cf3c40ef5df4793236340a148b33
+      internalID: 319877658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_63
+      rect:
+        serializedVersion: 2
+        x: 771
+        y: 3416
+        width: 240
+        height: 68
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6accd3fb05ca5b64cbb20aa241cead1e
+      internalID: -1789443898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_64
+      rect:
+        serializedVersion: 2
+        x: 1026
+        y: 3371
+        width: 240
+        height: 118
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e56d410b74a9bf14680971c5550706b5
+      internalID: 967580890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_65
+      rect:
+        serializedVersion: 2
+        x: 1289
+        y: 3379
+        width: 245
+        height: 82
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db4eb07d471321345a86847e94638543
+      internalID: -1405806091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_66
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 3394
+        width: 244
+        height: 97
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c871bcea746adc4699f0a4af185a61c
+      internalID: 1180273621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_67
+      rect:
+        serializedVersion: 2
+        x: 1794
+        y: 3389
+        width: 242
+        height: 105
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1497ad13932b0034984c1a391fbfaef7
+      internalID: -1525386376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_68
+      rect:
+        serializedVersion: 2
+        x: 2049
+        y: 3406
+        width: 242
+        height: 73
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 226bb8392117438499cb09dee43fe193
+      internalID: 19346963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_69
+      rect:
+        serializedVersion: 2
+        x: 2311
+        y: 3416
+        width: 238
+        height: 65
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38ff752172a43c34eac7801ee9a8bea8
+      internalID: -1051439288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_70
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 3156
+        width: 250
+        height: 88
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3da82b2d62a23c54d86733c4f6f10ed0
+      internalID: 1674490623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_71
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 3176
+        width: 242
+        height: 58
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4caa2cd285f5fb45a75f322d40d932f
+      internalID: -427306481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_72
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 3161
+        width: 220
+        height: 63
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 249872d7c1f1d124891d352fe14ff0f0
+      internalID: -1039635712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_73
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 3149
+        width: 232
+        height: 77
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94ddc20de25f8804192616d5f66f2726
+      internalID: -1786214247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_74
+      rect:
+        serializedVersion: 2
+        x: 1031
+        y: 3131
+        width: 248
+        height: 63
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b8a8d7da9c4f24429996e0fb65827df
+      internalID: -1006686287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_75
+      rect:
+        serializedVersion: 2
+        x: 1289
+        y: 3134
+        width: 227
+        height: 72
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58a061d5363a53b4aa44d0a997554672
+      internalID: -701509975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_76
+      rect:
+        serializedVersion: 2
+        x: 1541
+        y: 3134
+        width: 238
+        height: 85
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 501de02469a60fe41a455d76eeaba65f
+      internalID: -2063679444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_77
+      rect:
+        serializedVersion: 2
+        x: 1801
+        y: 3146
+        width: 243
+        height: 80
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6cbbc49cb65224f49a0c28df17cd7a2c
+      internalID: -542917863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_78
+      rect:
+        serializedVersion: 2
+        x: 2054
+        y: 3127
+        width: 235
+        height: 104
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ea698248b0819d409468d104138c73f
+      internalID: 401951580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_87
+      rect:
+        serializedVersion: 2
+        x: 1794
+        y: 2824
+        width: 250
+        height: 85
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3aba3f10cd0b5294b8128560571865fc
+      internalID: 449058353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_88
+      rect:
+        serializedVersion: 2
+        x: 2064
+        y: 2824
+        width: 205
+        height: 85
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fea39bde88b4dc74481267c87ef171e1
+      internalID: -1750243000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_89
+      rect:
+        serializedVersion: 2
+        x: 2309
+        y: 2839
+        width: 245
+        height: 60
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 624aa81b57ca48b44bbf7f09c44a13c7
+      internalID: -835408605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_90
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 2569
+        width: 245
+        height: 102
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0036cd614b2baf545a0c98ac6e7071bb
+      internalID: 2072098795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_91
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 2566
+        width: 230
+        height: 103
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4128a09b8abb55e4cb0eb3db45d18740
+      internalID: 1742006612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_92
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 2591
+        width: 195
+        height: 85
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aad75e834d6b78148bb5a3ba37968585
+      internalID: 2126677757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_93
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 2591
+        width: 203
+        height: 75
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8b2d0deadce4f84b86969aa23c94095
+      internalID: 875479737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_165
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 31
+        width: 8
+        height: 8
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23febcd8c5918db40aaae1d05b4b5f39
+      internalID: 1417212371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlchemiaMagicae_Sci-FiGuns01 256x256_166
+      rect:
+        serializedVersion: 2
+        x: 1209
+        y: 0
+        width: 7
+        height: 6
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a20e7cd3083ea3448eaa69fb4098a4e
+      internalID: -1049019348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      AlchemiaMagicae_Sci-FiGuns01 256x256_95: 1840249528
+      AlchemiaMagicae_Sci-FiGuns01 256x256_165: 1417212371
+      AlchemiaMagicae_Sci-FiGuns01 256x256_135: 40333842
+      AlchemiaMagicae_Sci-FiGuns01 256x256_15: 850801666
+      AlchemiaMagicae_Sci-FiGuns01 256x256_43: -2056985960
+      AlchemiaMagicae_Sci-FiGuns01 256x256_44: 1042054568
+      AlchemiaMagicae_Sci-FiGuns01 256x256_36: 429623670
+      AlchemiaMagicae_Sci-FiGuns01 256x256_113: 1050560534
+      AlchemiaMagicae_Sci-FiGuns01 256x256_40: 1207502536
+      AlchemiaMagicae_Sci-FiGuns01 256x256_54: 1261624736
+      AlchemiaMagicae_Sci-FiGuns01 256x256_98: -932097467
+      AlchemiaMagicae_Sci-FiGuns01 256x256_138: -1773030413
+      AlchemiaMagicae_Sci-FiGuns01 256x256_112: 929065435
+      AlchemiaMagicae_Sci-FiGuns01 256x256_80: 20945579
+      AlchemiaMagicae_Sci-FiGuns01 256x256_128: 2017280666
+      AlchemiaMagicae_Sci-FiGuns01 256x256_145: 958677107
+      AlchemiaMagicae_Sci-FiGuns01 256x256_96: -1873735327
+      AlchemiaMagicae_Sci-FiGuns01 256x256_3: 1383692067
+      AlchemiaMagicae_Sci-FiGuns01 256x256_156: 727546716
+      AlchemiaMagicae_Sci-FiGuns01 256x256_137: 1429747148
+      AlchemiaMagicae_Sci-FiGuns01 256x256_161: 1070600920
+      AlchemiaMagicae_Sci-FiGuns01 256x256_55: 345896181
+      AlchemiaMagicae_Sci-FiGuns01 256x256_119: 1422106014
+      AlchemiaMagicae_Sci-FiGuns01 256x256_7: -74250600
+      AlchemiaMagicae_Sci-FiGuns01 256x256_30: 485965977
+      AlchemiaMagicae_Sci-FiGuns01 256x256_85: 379975676
+      AlchemiaMagicae_Sci-FiGuns01 256x256_110: -1823649623
+      AlchemiaMagicae_Sci-FiGuns01 256x256_141: 1187556046
+      AlchemiaMagicae_Sci-FiGuns01 256x256_118: -61296834
+      AlchemiaMagicae_Sci-FiGuns01 256x256_84: 1021516118
+      AlchemiaMagicae_Sci-FiGuns01 256x256_29: 2052388751
+      AlchemiaMagicae_Sci-FiGuns01 256x256_6: -101577431
+      AlchemiaMagicae_Sci-FiGuns01 256x256_71: -427306481
+      AlchemiaMagicae_Sci-FiGuns01 256x256_2: 426920625
+      AlchemiaMagicae_Sci-FiGuns01 256x256_47: 1656547897
+      AlchemiaMagicae_Sci-FiGuns01 256x256_154: -1226276045
+      AlchemiaMagicae_Sci-FiGuns01 256x256_61: 674887203
+      AlchemiaMagicae_Sci-FiGuns01 256x256_79: 354008271
+      AlchemiaMagicae_Sci-FiGuns01 256x256_20: 1516937305
+      AlchemiaMagicae_Sci-FiGuns01 256x256_160: -1155823870
+      AlchemiaMagicae_Sci-FiGuns01 256x256_26: 90776105
+      AlchemiaMagicae_Sci-FiGuns01 256x256_58: -1646531651
+      AlchemiaMagicae_Sci-FiGuns01 256x256_72: -1039635712
+      AlchemiaMagicae_Sci-FiGuns01 256x256_65: -1405806091
+      AlchemiaMagicae_Sci-FiGuns01 256x256_151: 689750227
+      AlchemiaMagicae_Sci-FiGuns01 256x256_106: 1345128480
+      AlchemiaMagicae_Sci-FiGuns01 256x256_89: -835408605
+      AlchemiaMagicae_Sci-FiGuns01 256x256_142: 1733838223
+      AlchemiaMagicae_Sci-FiGuns01 256x256_22: 687770564
+      AlchemiaMagicae_Sci-FiGuns01 256x256_28: 1512224172
+      AlchemiaMagicae_Sci-FiGuns01 256x256_35: -1303628558
+      AlchemiaMagicae_Sci-FiGuns01 256x256_127: -761071087
+      AlchemiaMagicae_Sci-FiGuns01 256x256_130: -2003599856
+      AlchemiaMagicae_Sci-FiGuns01 256x256_102: -1030831748
+      AlchemiaMagicae_Sci-FiGuns01 256x256_125: -855951129
+      AlchemiaMagicae_Sci-FiGuns01 256x256_9: -117385020
+      AlchemiaMagicae_Sci-FiGuns01 256x256_152: 319176802
+      AlchemiaMagicae_Sci-FiGuns01 256x256_14: -1754945579
+      AlchemiaMagicae_Sci-FiGuns01 256x256_146: 1611860752
+      AlchemiaMagicae_Sci-FiGuns01 256x256_51: 1882728815
+      AlchemiaMagicae_Sci-FiGuns01 256x256_4: -930799082
+      AlchemiaMagicae_Sci-FiGuns01 256x256_68: 19346963
+      AlchemiaMagicae_Sci-FiGuns01 256x256_16: 620804212
+      AlchemiaMagicae_Sci-FiGuns01 256x256_13: 291504122
+      AlchemiaMagicae_Sci-FiGuns01 256x256_163: 1989720504
+      AlchemiaMagicae_Sci-FiGuns01 256x256_66: 1180273621
+      AlchemiaMagicae_Sci-FiGuns01 256x256_59: -1431334620
+      AlchemiaMagicae_Sci-FiGuns01 256x256_164: 1054132098
+      AlchemiaMagicae_Sci-FiGuns01 256x256_147: 1713106988
+      AlchemiaMagicae_Sci-FiGuns01 256x256_5: -1850390091
+      AlchemiaMagicae_Sci-FiGuns01 256x256_64: 967580890
+      AlchemiaMagicae_Sci-FiGuns01 256x256_77: -542917863
+      AlchemiaMagicae_Sci-FiGuns01 256x256_97: 2129511716
+      AlchemiaMagicae_Sci-FiGuns01 256x256_82: 2096978030
+      AlchemiaMagicae_Sci-FiGuns01 256x256_45: -1890094221
+      AlchemiaMagicae_Sci-FiGuns01 256x256_87: 449058353
+      AlchemiaMagicae_Sci-FiGuns01 256x256_42: -1417566972
+      AlchemiaMagicae_Sci-FiGuns01 256x256_48: 1307539148
+      AlchemiaMagicae_Sci-FiGuns01 256x256_19: 1864928314
+      AlchemiaMagicae_Sci-FiGuns01 256x256_109: -116764892
+      AlchemiaMagicae_Sci-FiGuns01 256x256_123: -1768489635
+      AlchemiaMagicae_Sci-FiGuns01 256x256_70: 1674490623
+      AlchemiaMagicae_Sci-FiGuns01 256x256_86: 255522731
+      AlchemiaMagicae_Sci-FiGuns01 256x256_157: 1087249644
+      AlchemiaMagicae_Sci-FiGuns01 256x256_132: -1029526091
+      AlchemiaMagicae_Sci-FiGuns01 256x256_27: 543175043
+      AlchemiaMagicae_Sci-FiGuns01 256x256_57: 1595610208
+      AlchemiaMagicae_Sci-FiGuns01 256x256_1: 681373374
+      AlchemiaMagicae_Sci-FiGuns01 256x256_8: 1709561940
+      AlchemiaMagicae_Sci-FiGuns01 256x256_134: -2018108917
+      AlchemiaMagicae_Sci-FiGuns01 256x256_39: 775109766
+      AlchemiaMagicae_Sci-FiGuns01 256x256_75: -701509975
+      AlchemiaMagicae_Sci-FiGuns01 256x256_116: -1549133560
+      AlchemiaMagicae_Sci-FiGuns01 256x256_38: -181946507
+      AlchemiaMagicae_Sci-FiGuns01 256x256_121: -1040437908
+      AlchemiaMagicae_Sci-FiGuns01 256x256_31: 440733680
+      AlchemiaMagicae_Sci-FiGuns01 256x256_52: -2074259927
+      AlchemiaMagicae_Sci-FiGuns01 256x256_150: -1526182928
+      AlchemiaMagicae_Sci-FiGuns01 256x256_155: 1323108444
+      AlchemiaMagicae_Sci-FiGuns01 256x256_90: 2072098795
+      AlchemiaMagicae_Sci-FiGuns01 256x256_100: 1413880731
+      AlchemiaMagicae_Sci-FiGuns01 256x256_103: -1423458095
+      AlchemiaMagicae_Sci-FiGuns01 256x256_53: -2123557623
+      AlchemiaMagicae_Sci-FiGuns01 256x256_115: 907202818
+      AlchemiaMagicae_Sci-FiGuns01 256x256_88: -1750243000
+      AlchemiaMagicae_Sci-FiGuns01 256x256_56: 1908456201
+      AlchemiaMagicae_Sci-FiGuns01 256x256_93: 875479737
+      AlchemiaMagicae_Sci-FiGuns01 256x256_120: -1657149991
+      AlchemiaMagicae_Sci-FiGuns01 256x256_32: 385085140
+      AlchemiaMagicae_Sci-FiGuns01 256x256_33: 735319813
+      AlchemiaMagicae_Sci-FiGuns01 256x256_111: -862123297
+      AlchemiaMagicae_Sci-FiGuns01 256x256_133: 330951456
+      AlchemiaMagicae_Sci-FiGuns01 256x256_91: 1742006612
+      AlchemiaMagicae_Sci-FiGuns01 256x256_107: -780293266
+      AlchemiaMagicae_Sci-FiGuns01 256x256_139: -77740887
+      AlchemiaMagicae_Sci-FiGuns01 256x256_126: 1293711734
+      AlchemiaMagicae_Sci-FiGuns01 256x256_25: 204809966
+      AlchemiaMagicae_Sci-FiGuns01 256x256_67: -1525386376
+      AlchemiaMagicae_Sci-FiGuns01 256x256_162: 1246566455
+      AlchemiaMagicae_Sci-FiGuns01 256x256_73: -1786214247
+      AlchemiaMagicae_Sci-FiGuns01 256x256_41: -1346872
+      AlchemiaMagicae_Sci-FiGuns01 256x256_17: -1237666820
+      AlchemiaMagicae_Sci-FiGuns01 256x256_92: 2126677757
+      AlchemiaMagicae_Sci-FiGuns01 256x256_149: 485626036
+      AlchemiaMagicae_Sci-FiGuns01 256x256_78: 401951580
+      AlchemiaMagicae_Sci-FiGuns01 256x256_83: -1114536008
+      AlchemiaMagicae_Sci-FiGuns01 256x256_153: 409409735
+      AlchemiaMagicae_Sci-FiGuns01 256x256_62: 319877658
+      AlchemiaMagicae_Sci-FiGuns01 256x256_94: 2034382515
+      AlchemiaMagicae_Sci-FiGuns01 256x256_24: -999634412
+      AlchemiaMagicae_Sci-FiGuns01 256x256_108: 1642696870
+      AlchemiaMagicae_Sci-FiGuns01 256x256_12: 1981560039
+      AlchemiaMagicae_Sci-FiGuns01 256x256_11: 1034858005
+      AlchemiaMagicae_Sci-FiGuns01 256x256_158: -927553898
+      AlchemiaMagicae_Sci-FiGuns01 256x256_74: -1006686287
+      AlchemiaMagicae_Sci-FiGuns01 256x256_50: 1394358968
+      AlchemiaMagicae_Sci-FiGuns01 256x256_117: 1873703995
+      AlchemiaMagicae_Sci-FiGuns01 256x256_122: 982099661
+      AlchemiaMagicae_Sci-FiGuns01 256x256_136: -1955794121
+      AlchemiaMagicae_Sci-FiGuns01 256x256_10: -694396543
+      AlchemiaMagicae_Sci-FiGuns01 256x256_131: 1371959899
+      AlchemiaMagicae_Sci-FiGuns01 256x256_140: 1905160636
+      AlchemiaMagicae_Sci-FiGuns01 256x256_143: -1123185758
+      AlchemiaMagicae_Sci-FiGuns01 256x256_144: -1712242066
+      AlchemiaMagicae_Sci-FiGuns01 256x256_101: 1345866331
+      AlchemiaMagicae_Sci-FiGuns01 256x256_104: -1140262748
+      AlchemiaMagicae_Sci-FiGuns01 256x256_49: 785166168
+      AlchemiaMagicae_Sci-FiGuns01 256x256_114: 134695227
+      AlchemiaMagicae_Sci-FiGuns01 256x256_129: -1060877632
+      AlchemiaMagicae_Sci-FiGuns01 256x256_166: -1049019348
+      AlchemiaMagicae_Sci-FiGuns01 256x256_60: 743566852
+      AlchemiaMagicae_Sci-FiGuns01 256x256_81: 138117151
+      AlchemiaMagicae_Sci-FiGuns01 256x256_63: -1789443898
+      AlchemiaMagicae_Sci-FiGuns01 256x256_0: -570824710
+      AlchemiaMagicae_Sci-FiGuns01 256x256_46: 165116736
+      AlchemiaMagicae_Sci-FiGuns01 256x256_69: -1051439288
+      AlchemiaMagicae_Sci-FiGuns01 256x256_37: 895176813
+      AlchemiaMagicae_Sci-FiGuns01 256x256_99: -904010936
+      AlchemiaMagicae_Sci-FiGuns01 256x256_105: -2023615082
+      AlchemiaMagicae_Sci-FiGuns01 256x256_76: -2063679444
+      AlchemiaMagicae_Sci-FiGuns01 256x256_34: 1870892869
+      AlchemiaMagicae_Sci-FiGuns01 256x256_148: 707501000
+      AlchemiaMagicae_Sci-FiGuns01 256x256_159: 510755459
+      AlchemiaMagicae_Sci-FiGuns01 256x256_124: -1248828087
+      AlchemiaMagicae_Sci-FiGuns01 256x256_23: -708500166
+      AlchemiaMagicae_Sci-FiGuns01 256x256_21: 1591883536
+      AlchemiaMagicae_Sci-FiGuns01 256x256_18: 921759969
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
