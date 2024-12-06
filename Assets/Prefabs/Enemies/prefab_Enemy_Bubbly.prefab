@@ -528,14 +528,14 @@ PrefabInstance:
       addedObject: {fileID: 5709167273477577897}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 897717629275553717, guid: a1b7dd786ad66d8498e8ebcea594ec67, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 6660207883587204100}
-    - targetCorrespondingSourceObject: {fileID: 897717629275553717, guid: a1b7dd786ad66d8498e8ebcea594ec67, type: 3}
-      insertIndex: -1
+      insertIndex: 4
       addedObject: {fileID: 1442466914606400193}
     - targetCorrespondingSourceObject: {fileID: 897717629275553717, guid: a1b7dd786ad66d8498e8ebcea594ec67, type: 3}
-      insertIndex: -1
+      insertIndex: 5
       addedObject: {fileID: 7588441702923491624}
+    - targetCorrespondingSourceObject: {fileID: 897717629275553717, guid: a1b7dd786ad66d8498e8ebcea594ec67, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6660207883587204100}
   m_SourcePrefab: {fileID: 100100000, guid: a1b7dd786ad66d8498e8ebcea594ec67, type: 3}
 --- !u!4 &3241570043210978066 stripped
 Transform:
@@ -547,6 +547,51 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 897717629275553717, guid: a1b7dd786ad66d8498e8ebcea594ec67, type: 3}
   m_PrefabInstance: {fileID: 4841434113727303068}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1442466914606400193
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5712094579688190505}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ff628fa64536484992e3497e4e348de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  speed: 4
+  initialMoveAngle: 45
+  distanceFromColliderCenter: 0.525
+  overlapBoxSize: 0.05
+  collisionLayerMask:
+    serializedVersion: 2
+    m_Bits: 8
+  showGizmos: 1
+  lineColor: {r: 0, g: 1, b: 0, a: 1}
+  colliionCheckColor: {r: 1, g: 0, b: 0, a: 1}
+--- !u!114 &7588441702923491624
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5712094579688190505}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d68358a0072609478fe6083d51e3104, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  referenceAngle: 0
+  attackAnimationName: attack
+  bullet: {fileID: 2562227272114102597, guid: 48d192bf715646f439f72867506a9ecf, type: 3}
+  bulletSpeed: 10
+  bulletDamage: 10
+  spawnDistanceFromCenter: 1.25
+  angleToAddPerBurst: 0
+  amountPerBurst: 4
+  delayBetweenAttacks: 3
+  showGizmos: 1
+  lineColor: {r: 0, g: 0.55049276, b: 1, a: 1}
 --- !u!61 &6660207883587204100
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -592,48 +637,3 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &1442466914606400193
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5712094579688190505}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4ff628fa64536484992e3497e4e348de, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  speed: 4
-  initialMoveAngle: 45
-  distanceFromColliderCenter: 0.525
-  overlapBoxSize: 0.05
-  collisionLayerMask:
-    serializedVersion: 2
-    m_Bits: 8
-  showGizmos: 1
-  lineColor: {r: 0, g: 1, b: 0, a: 1}
-  colliionCheckColor: {r: 1, g: 0, b: 0, a: 1}
---- !u!114 &7588441702923491624
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5712094579688190505}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9d68358a0072609478fe6083d51e3104, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  referenceAngle: 0
-  attackAnimationName: attack
-  bullet: {fileID: 2562227272114102597, guid: 48d192bf715646f439f72867506a9ecf, type: 3}
-  bulletSpeed: 10
-  bulletDamage: 1
-  spawnDistanceFromCenter: 1.25
-  angleToAddPerBurst: 0
-  amountPerBurst: 4
-  delayBetweenAttacks: 3
-  showGizmos: 1
-  lineColor: {r: 0, g: 0.55049276, b: 1, a: 1}

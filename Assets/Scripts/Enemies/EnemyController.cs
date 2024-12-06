@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace AG.Enemy
+namespace Main.Enemy
 {
     public class EnemyController : MonoBehaviour
     {

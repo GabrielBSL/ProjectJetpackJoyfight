@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace AG.Enemy.Movement
+namespace Main.Enemy.Movement
 {
     [RequireComponent(typeof(EnemyController), typeof(Rigidbody2D))]
     public class EnemyMovement : MonoBehaviour

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace AG.UI
+namespace Main.UI
 {
     public class UIPanel : MonoBehaviour
     {

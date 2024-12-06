@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9dc4eaeda28427949a5df3ebad4a9989, type: 3}
+  m_Name: SO_Map_DungeonGraph
+  m_EditorClassIdentifier: 
+  roomNodes:
+  - {fileID: 11400000, guid: 8cb3fd16fa083f14ba0191601435187f, type: 2}
+  - {fileID: 11400000, guid: 1d400174efc015a499988f43e8fb3936, type: 2}
+  - {fileID: 11400000, guid: 1d400174efc015a499988f43e8fb3936, type: 2}
+  - {fileID: 11400000, guid: 1d400174efc015a499988f43e8fb3936, type: 2}
+  - {fileID: 11400000, guid: 1d400174efc015a499988f43e8fb3936, type: 2}
+  - {fileID: 11400000, guid: 1d400174efc015a499988f43e8fb3936, type: 2}
+  - {fileID: 11400000, guid: 1d400174efc015a499988f43e8fb3936, type: 2}
+  - {fileID: 11400000, guid: 1d400174efc015a499988f43e8fb3936, type: 2}
+  - {fileID: 11400000, guid: e65082adf3cf67541982a581435a4f6a, type: 2}
+  corridorPack: {fileID: 11400000, guid: 815c24ad7db37654b87ee97144e1df03, type: 2}
+  connections:
+  - {x: 0, y: 1}
+  - {x: 0, y: 2}
+  - {x: 1, y: 3}
+  - {x: 2, y: 4}
+  - {x: 3, y: 4}
+  - {x: 4, y: 5}
+  - {x: 4, y: 6}
+  - {x: 5, y: 7}
+  - {x: 6, y: 7}
+  - {x: 7, y: 8}

@@ -1,7 +1,7 @@
 using UnityEngine;
 using Utils.Graphics;
 
-namespace AG.Player
+namespace Main.Player
 {
     public class PlayerCollision : MonoBehaviour
     {
@@ -17,7 +17,7 @@ namespace AG.Player
         [Header("Ground")]
         [SerializeField] private Vector2 detectionBoxSize;
 
-        private Vector2 _detectioBoxCenter;
+        private Vector2 _detectionBoxCenter;
         private Vector2 _detectionBoxYOffset;
 
         private void Awake()
@@ -36,10 +36,26 @@ namespace AG.Player
 
         private void DetectGround()
         {
-            _detectioBoxCenter = (Vector2)_boxCollider.bounds.center - _detectionBoxYOffset;
-            bool groundDetected = Drawer2D.OverlapBox(_detectioBoxCenter, detectionBoxSize, groundLayer, notDetectedColor, detectedColor);
+            _detectionBoxCenter = (Vector2)_boxCollider.bounds.center - _detectionBoxYOffset;
+            bool groundDetected = Drawer2D.OverlapBox(_detectionBoxCenter, detectionBoxSize, groundLayer, notDetectedColor, detectedColor);
 
             _controller.onGround?.Invoke(groundDetected);
+        }
+
+        private void OnDrawGizmos()
+        {
+            if (Application.isPlaying)
+            {
+                return;
+            }
+
+            TryGetComponent(out _boxCollider);
+
+            _detectionBoxYOffset = new Vector2(0, _boxCollider.bounds.extents.y + (detectionBoxSize.y / 2));
+            _detectionBoxCenter = (Vector2)_boxCollider.bounds.center - _detectionBoxYOffset;
+
+            Gizmos.color = notDetectedColor;
+            Gizmos.DrawWireCube(_detectionBoxCenter, detectionBoxSize);
         }
     }
 }

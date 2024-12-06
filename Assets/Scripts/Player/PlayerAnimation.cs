@@ -1,36 +1,23 @@
 using UnityEngine;
+using System.Collections;
+using Main.Scenario.VFX;
+using Utils.Objects;
+
+
+
 
 #if UNITY_EDITOR
 using UnityEditor;
 #endif 
 
-namespace AG.Player
+namespace Main.Player
 {
-    [CustomEditor(typeof(PlayerAnimation))]
-    public class PlayerAnimatorEditor : Editor
-    {
-        public override void OnInspectorGUI()
-        {
-            PlayerAnimation playerAnimator = (PlayerAnimation)target;
-
-            var playerCamera = playerAnimator.GetComponent<PlayerFocus>();
-
-            // Check if the desired component is enabled
-            if (!playerCamera.enabled)
-            {
-                // Show a warning message box
-                EditorGUILayout.HelpBox("PlayerAnimation uses PlayerCamera events to calculate bone angles, setting it disabled is not recommended", MessageType.Warning);
-            }
-
-            // Draw the rest of the Inspector normally
-            DrawDefaultInspector();
-        }
-    }
-
-    [RequireComponent(typeof(PlayerFocus))]
     public class PlayerAnimation : MonoBehaviour
     {
         private PlayerController _controller;
+
+        [Header("Rendering")]
+        [SerializeField] private GameObject renderParent;
 
         [Header("Bones")]
         [SerializeField] private Transform spine1;
@@ -43,11 +30,19 @@ namespace AG.Player
         [SerializeField] private Vector2 headAngleOpening;
         [SerializeField] private Vector2 angleActivation;
 
+        [Header("Damage")]
+        [SerializeField] private float flickeringPerSecondFirstHalf = .05f;
+        [SerializeField] private float flickeringPerSecondSecondHalf = .025f;
+
+        [Header("VFX")]
+        [SerializeField] private SingleParticleEffect damageVFX;
+
         private Animator _animator;
         private Rigidbody2D _rb2d;
 
         private bool _facingRight = true;
-        private float _mousePointerAngle;
+        private float _targetPointerAngle;
+        private float _walkMaxSpeedReference;
 
         private void Awake()
         {
@@ -58,13 +53,19 @@ namespace AG.Player
 
         private void OnEnable()
         {
+            _controller.onDamageTaken.AddListener(ReceiveDamageTaken);
             _controller.onHorizontalMovement.AddListener(TranslateHorizontalInput);
-            _controller.onMouseAngleUpdate.AddListener(ReceiveMousePointerAngle);
+            _controller.onFocusPointUpdate.AddListener(ReceiveFocusPointAngle);
+            _controller.onMaxSpeedUpdate.AddListener(ReceiveMaxSpeedUpdate);
+            _controller.onGround.AddListener(ReceiveOnGroundUpdate);
         }
         private void OnDisable()
         {
+            _controller.onDamageTaken.RemoveListener(ReceiveDamageTaken);
             _controller.onHorizontalMovement.RemoveListener(TranslateHorizontalInput);
-            _controller.onMouseAngleUpdate.RemoveListener(ReceiveMousePointerAngle);
+            _controller.onFocusPointUpdate.RemoveListener(ReceiveFocusPointAngle);
+            _controller.onMaxSpeedUpdate.RemoveListener(ReceiveMaxSpeedUpdate);
+            _controller.onGround.RemoveListener(ReceiveOnGroundUpdate);
         }
 
         // Update is called once per frame
@@ -84,7 +85,7 @@ namespace AG.Player
 
             if (_facingRight)
             {
-                if (_mousePointerAngle < angleActivation.x || _mousePointerAngle > angleActivation.y)
+                if (_targetPointerAngle < angleActivation.x || _targetPointerAngle > angleActivation.y)
                 {
                     FlipPlayer(false);
                 }
@@ -92,7 +93,7 @@ namespace AG.Player
 
             else
             {
-                if (_mousePointerAngle < 90 - (angleActivation.y - 90) && _mousePointerAngle > -90 + (-90 - angleActivation.x))
+                if (_targetPointerAngle < 90 - (angleActivation.y - 90) && _targetPointerAngle > -90 + (-90 - angleActivation.x))
                 {
                     FlipPlayer(true);
                 }
@@ -100,7 +101,7 @@ namespace AG.Player
 
             if (_facingRight)
             {
-                lerpAngle = (_mousePointerAngle - angleActivation.x) / (angleActivation.y - angleActivation.x);
+                lerpAngle = (_targetPointerAngle - angleActivation.x) / (angleActivation.y - angleActivation.x);
 
                 spine1.localEulerAngles = new Vector3(0, 0, Mathf.Lerp(90 + spine1AngleOpening.x, 90 + spine1AngleOpening.y, lerpAngle));
                 spine2.localEulerAngles = new Vector3(0, 0, Mathf.Lerp(spine2AngleOpening.x, spine2AngleOpening.y, lerpAngle));
@@ -115,9 +116,9 @@ namespace AG.Player
                 float spine2Angle;
                 float headAngle;
 
-                if (_mousePointerAngle > 0)
+                if (_targetPointerAngle > 0)
                 {
-                    lerpAngle = (180 - _mousePointerAngle) / (180 - maxAngleUpward);
+                    lerpAngle = (180 - _targetPointerAngle) / (180 - maxAngleUpward);
 
                     spine1Angle = Mathf.Lerp(90 + (spine1AngleOpening.y + spine1AngleOpening.x) / 2, 90 + spine1AngleOpening.y, lerpAngle);
                     spine2Angle = Mathf.Lerp((spine2AngleOpening.y + spine2AngleOpening.x) / 2, spine2AngleOpening.y, lerpAngle);
@@ -126,7 +127,7 @@ namespace AG.Player
 
                 else
                 {
-                    lerpAngle = (180 + _mousePointerAngle) / (maxAngleDownward + 180);
+                    lerpAngle = (180 + _targetPointerAngle) / (maxAngleDownward + 180);
 
                     spine1Angle = Mathf.Lerp(90 + spine1AngleOpening.x, 90 + (spine1AngleOpening.y + spine1AngleOpening.x) / 2, 1 - lerpAngle);
                     spine2Angle = Mathf.Lerp(spine2AngleOpening.x, (spine2AngleOpening.y + spine2AngleOpening.x) / 2, 1 - lerpAngle);
@@ -148,26 +149,83 @@ namespace AG.Player
             transform.eulerAngles = new Vector3(0, 180 - (isRight ? 180 : 0), 0);
 
             var currentVelocityHorizontal = _rb2d.velocity.x;
-            _animator.SetBool("backwards", currentVelocityHorizontal != 0 && (_facingRight == currentVelocityHorizontal > 0));
+            _animator.SetBool("forwards", currentVelocityHorizontal != 0 && (_facingRight == currentVelocityHorizontal > 0));
         }
 
         private void TranslateHorizontalInput(float value)
         {
-            var isWalkingBackwards = value != 0 && (_facingRight == value > 0);
+            var isWalkingForwards = value != 0 && (_facingRight == value > 0);
+            float absValue = Mathf.Abs(value);
+            float newWalkAnimSpeed = _walkMaxSpeedReference * absValue / _walkMaxSpeedReference;
 
-            _animator.SetFloat("animSpeed", isWalkingBackwards ? 1 : -1);
-            _animator.SetFloat("horizontal", Mathf.Abs(value));
-            _animator.SetBool("backwards", isWalkingBackwards);
+            newWalkAnimSpeed *= isWalkingForwards ? 1 : -1;
+            if(newWalkAnimSpeed == 0)
+            {
+                newWalkAnimSpeed = 1;
+            }
+
+            _animator.SetFloat("walkSpeed", newWalkAnimSpeed);
+            _animator.SetFloat("horizontal", absValue);
+            _animator.SetBool("forwards", isWalkingForwards);
         }
 
-        private void ReceiveMousePointerAngle(float angle)
+        private void ReceiveDamageTaken(float invincibilityDuration, Vector2 contactPoint)
         {
-            _mousePointerAngle = angle;
+            var damageVFXObject = PoolingHandler.Queue<SingleParticleEffect>(this, damageVFX.gameObject, contactPoint);
+            damageVFXObject.Play();
+
+            StartCoroutine(FlickeringCoroutine(invincibilityDuration));
+        }
+
+        private IEnumerator FlickeringCoroutine(float invincibilityDuration)
+        {
+            float timePassed = 0;
+            float halfDuration = invincibilityDuration / 2;
+            bool renderStatus = true;
+
+            while (timePassed < halfDuration)
+            {
+                renderStatus = !renderStatus;
+                renderParent.SetActive(renderStatus);
+                _controller.onPlayerRenderUpdate?.Invoke(renderStatus);
+
+                yield return new WaitForSeconds(flickeringPerSecondFirstHalf);
+                timePassed += flickeringPerSecondFirstHalf;
+            }
+
+            while (timePassed < invincibilityDuration)
+            {
+                renderStatus = !renderStatus;
+
+                renderParent.SetActive(renderStatus);
+                _controller.onPlayerRenderUpdate?.Invoke(renderStatus);
+
+                yield return new WaitForSeconds(flickeringPerSecondSecondHalf);
+                timePassed += flickeringPerSecondSecondHalf;
+            }
+
+            renderParent.SetActive(true);
+            _controller.onPlayerRenderUpdate?.Invoke(true);
+        }
+
+        private void ReceiveFocusPointAngle(float angle)
+        {
+            _targetPointerAngle = angle;
+        }
+
+        private void ReceiveMaxSpeedUpdate(float newMaxSpeed)
+        {
+            _walkMaxSpeedReference = newMaxSpeed;
+        }
+
+        private void ReceiveOnGroundUpdate(bool isOnGround)
+        {
+            _animator.SetBool("onGround", isOnGround);
         }
 
         private void RevertAnimation()
         {
-            _animator.SetFloat("animSpeed", _animator.GetFloat("animSpeed") * -1);
+            _animator.SetFloat("walkSpeed", _animator.GetFloat("walkSpeed") * -1);
         }
     }
 

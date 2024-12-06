@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace AG.Enemy
+namespace Main.Enemy
 {
     [RequireComponent(typeof(EnemyController))]
     public class EnemyAttack : MonoBehaviour

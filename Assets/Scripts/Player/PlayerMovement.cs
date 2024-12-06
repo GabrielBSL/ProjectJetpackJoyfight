@@ -1,8 +1,10 @@
+using Main.Events;
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace AG.Player
+namespace Main.Player
 {
     public class PlayerMovement : MonoBehaviour
     {
@@ -14,16 +16,24 @@ namespace AG.Player
 
         [Header("Horizontal")]
         [SerializeField] private float maxHorizontalSpeed = 8;
+        [SerializeField, Range(0f, 1f)] private float minHorizontalInput = .25f;
         [SerializeField] private float horizontalAccelerationSpeed = 8;
         [SerializeField] private float horizontalDeaccelerationSpeed = 12;
 
-        [Header("Vertical")]
+        [Header("Floating movement")]
         [SerializeField] private float initialVerticalImpulse = 15;
         [SerializeField] private float maxUpperSpeed = 8;
         [SerializeField] private float floatingAcceleration = 12;
         [SerializeField] private float maxFallSpeed = 20;
         [SerializeField] private float gravitationForceOnFloatingEnd = .8f;
         [SerializeField] private float gravitationForceOnFalling =1.5f;
+
+        [Header("Jetpack")]
+        [SerializeField] private float jetpackFuelSize = 100;
+        [SerializeField] private float jetpackWastePerSec = 20;
+        [SerializeField] private float jetpackReplenishmentOnAir = 50;
+        [SerializeField] private float jetpackReplenishmentOnGround = 250;
+        [SerializeField] private float jetpackReplenishmentDelayAfterUse = .33f;
 
         [Header("Dash")]
         [SerializeField] private float dashForce = 20;
@@ -40,12 +50,17 @@ namespace AG.Player
         private float _doubleTapDelayTimer = 0;
         private float _dashDelayTimer = 0;
         private float _horizontalInputOverrideTimer;
+        private float _jetpackDelayTimer;
 
         private float _currentDashDirection;
+        private float _currentJetpackFuel;
 
         private bool _isFloating;
         private bool _isOnGround;
+        private bool _onJetpackReplenishmentDelay;
         private bool _horizontalInputReading = true;
+
+        private Coroutine _jetpackDelayCoroutine;
 
         private void Awake()
         {
@@ -57,6 +72,8 @@ namespace AG.Player
 
             verticalInput.performed += _ => TranslateVerticalInput(true);
             verticalInput.canceled += _ => TranslateVerticalInput(false);
+
+            _currentJetpackFuel = jetpackFuelSize;
         }
 
         private void OnEnable()
@@ -64,6 +81,8 @@ namespace AG.Player
             horizontalInput.Enable();
             verticalInput.Enable();
             _controller.onGround.AddListener(ReceiveGroundFeedback);
+            GameEvents.onStickMovement += TranslateScreenJoystickInput;
+            GameEvents.onImpulseButtonStatus += TranslateVerticalInput;
         }
 
         private void OnDisable()
@@ -71,11 +90,16 @@ namespace AG.Player
             horizontalInput.Disable();
             verticalInput.Disable();
             _controller.onGround.RemoveListener(ReceiveGroundFeedback);
+            GameEvents.onStickMovement -= TranslateScreenJoystickInput;
+            GameEvents.onImpulseButtonStatus -= TranslateVerticalInput;
         }
 
         private void Start()
         {
             _initialGravityScale = rb2d.gravityScale;
+
+            _controller.onMaxSpeedUpdate?.Invoke(maxHorizontalSpeed);
+            _controller.onJetpackMaxTankUpdate?.Invoke(jetpackFuelSize);
         }
 
         private void Update()
@@ -88,6 +112,7 @@ namespace AG.Player
             _doubleTapDelayTimer = Mathf.Max(0, _doubleTapDelayTimer - Time.deltaTime);
             _dashDelayTimer = Mathf.Max(0, _dashDelayTimer - Time.deltaTime);
             _horizontalInputOverrideTimer = Mathf.Max(0, _horizontalInputOverrideTimer - Time.deltaTime);
+            _jetpackDelayTimer = Mathf.Max(0, _jetpackDelayTimer - Time.deltaTime);
         }
 
         private void FixedUpdate()
@@ -129,25 +154,57 @@ namespace AG.Player
         {
             if (_isFloating)
             {
-                float targetSpeed = maxUpperSpeed;
-                float speedDifference = targetSpeed - rb2d.velocity.y;
+                if(_currentJetpackFuel == 0)
+                {
+                    _isFloating = false;
+                }
+                else
+                {
+                    _currentJetpackFuel = Mathf.Max(_currentJetpackFuel - (jetpackWastePerSec * Time.fixedDeltaTime), 0); 
 
-                rb2d.AddForce(Vector2.up * (floatingAcceleration * speedDifference));
+                    float targetSpeed = maxUpperSpeed;
+                    float speedDifference = targetSpeed - rb2d.velocity.y;
+
+                    rb2d.AddForce(Vector2.up * (floatingAcceleration * speedDifference));
+                }
             }
 
             else if (_isOnGround)
             {
+                _currentJetpackFuel = Mathf.Min(_currentJetpackFuel + (jetpackReplenishmentOnGround * Time.fixedDeltaTime), jetpackFuelSize);
+
                 var gravityMultiplier = rb2d.velocity.y > 0 ? gravitationForceOnFloatingEnd : gravitationForceOnFalling;
                 rb2d.gravityScale = _initialGravityScale * gravityMultiplier;
 
                 var fallVelocityClamp = Mathf.Max(rb2d.velocity.y, -maxFallSpeed);
                 rb2d.velocity = new Vector2(rb2d.velocity.x, fallVelocityClamp);
             }
+
+            //Special case when the player is on air but not using jetpack
+            else
+            {
+                if (_jetpackDelayTimer == 0)
+                {
+                    _currentJetpackFuel = Mathf.Min(_currentJetpackFuel + (jetpackReplenishmentOnAir * Time.fixedDeltaTime), jetpackFuelSize);
+                }
+            }
+            
+            _controller.onJetpackCurrentTankUpdate?.Invoke(_currentJetpackFuel);
+        }
+
+        private void TranslateScreenJoystickInput(Vector2 direction) 
+        {
+            TranslateHorizontalInput(Mathf.Clamp(direction.x, -1, 1));
         }
 
         //Input readers
         private void TranslateHorizontalInput(float value)
         {
+            if(MathF.Abs(value) < minHorizontalInput)
+            {
+                value = 0;
+            }
+
             if (_horizontalDirection == 0)
             {
                 if (_doubleTapDelayTimer > 0 && Mathf.Sign(value) == Mathf.Sign(_currentDashDirection) && _dashDelayTimer == 0)
@@ -170,9 +227,19 @@ namespace AG.Player
 
         private void TranslateVerticalInput(bool context)
         {
+            if(_currentJetpackFuel == 0)
+            {
+                return;
+            }
+
             _isFloating = context;
 
-            if (_isOnGround && context)
+            if (!_isFloating)
+            {
+                _jetpackDelayTimer = jetpackReplenishmentDelayAfterUse;
+            } 
+
+            if (_isOnGround && _isFloating)
             {
                 rb2d.AddForce(Vector2.up * initialVerticalImpulse, ForceMode2D.Impulse);
             }

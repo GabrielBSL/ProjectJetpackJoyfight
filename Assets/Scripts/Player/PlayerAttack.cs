@@ -1,114 +1,263 @@
-using AG.Events;
-using AG.Weapons;
+using Main.Events;
+using Main.Weapons;
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace AG.Player
+namespace Main.Player
 {
+    [RequireComponent(typeof(PlayerController))]
     public class PlayerAttack : MonoBehaviour
     {
         private PlayerController _controller;
-
-        [Header("Inputs")]
-        [SerializeField] private InputAction shootInput;
-
-        [Header("Energy")]
-        [SerializeField] private float maxEnergy;
-        [SerializeField] private float energyRefil;
 
         [Header("Transform Targets")]
         [SerializeField] private Transform shouderPoint;
         [SerializeField] private Transform leftHandTarget;
         [SerializeField] private Transform rightHandTarget;
 
-        [Header("Weapon")]
-        [SerializeField] private Weapon weapon;
+        [Header("Detection")]
+        [SerializeField] private float detectionRadius;
+        [SerializeField] private LayerMask enemyLayerMask;
+        [SerializeField] private LayerMask obstacleLayerMask;
 
-        private float _currentEnergy;
-        private float _lastFrameEnergy;
+        [Header("Focus")]
+        [SerializeField] private Transform cameraFocusPoint;
+        [SerializeField] private float focusMaxDistance;
+        [SerializeField] private float playerFocusRotationVelocity;
+
+        [Header("Weapon")]
+        [SerializeField] private List<Weapon> weapons;
+        [SerializeField] private int weaponCapacity = 3;
+        [SerializeField] private float enemyDetectionWeaponDelay;
+
+        private Vector2 _cameraFocusPointDestination;
+        private float _lastFocusAngle;
+        private float _focusPointAngle;
+        private float _walkingDirection = 1;
+        private float _weaponActivationTimer;
+        private int _currentWeaponIndex = 0;
+        private bool _enemyDetected;
+        private bool _facingRight = true;
 
         public bool CanShoot { get; private set; }
 
         private void Awake()
         {
-            shootInput.performed += _ => InterpretWeaponShoot(true);
-            shootInput.canceled += _ => InterpretWeaponShoot(false);
-
-            _currentEnergy = maxEnergy;
-
             TryGetComponent(out _controller);
-            weapon.transform.position = shouderPoint.position;
-            weapon.SetPlayerAttack(this);
+
+            foreach (var weapon in weapons)
+            {
+                weapon.transform.position = shouderPoint.position;
+                weapon.SetPlayerAttack(this);
+                weapon.gameObject.SetActive(false);
+            }
+
+            weapons[0].gameObject.SetActive(true);
         }
 
         private void OnEnable()
         {
-            shootInput.Enable();
+            _controller.onPlayerRenderUpdate.AddListener(ReceivePlayerRenderUpdate);
             _controller.onCharacterFlip.AddListener(FlipWeapon);
-            _controller.onMousePositionUpdate.AddListener(SetWeaponRotation);
+            _controller.onHorizontalMovement.AddListener(ReceivePlayerWalkingDirection);
+            GameEvents.onWeaponSwitchCommand += ChangeWeapon;
         }
 
         private void OnDisable()
         {
-            shootInput.Disable();
+            _controller.onPlayerRenderUpdate.RemoveListener(ReceivePlayerRenderUpdate);
             _controller.onCharacterFlip.RemoveListener(FlipWeapon);
-            _controller.onMousePositionUpdate.RemoveListener(SetWeaponRotation);
+            _controller.onHorizontalMovement.RemoveListener(ReceivePlayerWalkingDirection);
+            GameEvents.onWeaponSwitchCommand -= ChangeWeapon;
         }
 
         private void Start()
         {
-            weapon.transform.position = shouderPoint.position;
+            GameEvents.onCameraFollowUpdate?.Invoke(cameraFocusPoint);
+            GameEvents.onWeaponSwitchUpdate?.Invoke(weapons[0].Sprite().sprite);
         }
 
         private void Update()
         {
             CorrectArmsTargets();
-            _currentEnergy = Mathf.Min(maxEnergy, _currentEnergy + (Time.deltaTime * energyRefil));
-
-            if(_currentEnergy != _lastFrameEnergy)
-            {
-                Debug.Log("test");
-                GameEvents.onWeaponEnergyUpdate?.Invoke(maxEnergy, _currentEnergy);
-            }
         }
 
-        private void LateUpdate()
+        private void FixedUpdate()
         {
-            _lastFrameEnergy = _currentEnergy;
+            Transform closestEnemy = FindClosestEnemy();
+            _enemyDetected = closestEnemy != null;
+
+            float smoothAngle;
+            SetCameraFocusPointDestination(_enemyDetected ? closestEnemy.position : shouderPoint.position);
+            MoveCameraFocusPoint();
+
+            if (!_enemyDetected) 
+            {
+                smoothAngle = GetSmoothAngle((Vector2)shouderPoint.position + Vector2.right * (_facingRight ? 1 : -1));
+                _weaponActivationTimer = 0;
+                weapons[_currentWeaponIndex].SetWeaponActivation(false);
+
+                GameEvents.onClosestEnemyPosition?.Invoke(false, Vector2.zero);
+            }
+            else
+            {
+                smoothAngle = GetSmoothAngle(closestEnemy.position);
+                GameEvents.onClosestEnemyPosition?.Invoke(true, closestEnemy.position);
+
+                if(_walkingDirection == 0) 
+                {
+                    _facingRight = Mathf.Abs(smoothAngle) < 90;
+                }
+
+                _weaponActivationTimer += Time.fixedDeltaTime;
+                if(_weaponActivationTimer > enemyDetectionWeaponDelay) 
+                {
+                    weapons[_currentWeaponIndex].SetWeaponActivation(true);
+                }
+            }
+
+            SetWeaponRotation(smoothAngle);
+            InvokeFocusAngleToController(smoothAngle);
+        }
+
+        private void MoveCameraFocusPoint()
+        {
+            cameraFocusPoint.position = Vector2.Lerp(cameraFocusPoint.position, _cameraFocusPointDestination, .1f);
+        }
+
+        private Transform FindClosestEnemy() 
+        {
+            Collider2D[] enemies = Physics2D.OverlapCircleAll(shouderPoint.position, detectionRadius, enemyLayerMask);
+
+            Transform closestEnemy = null;
+            float closestDistance = float.MaxValue;
+
+            foreach (var enemy in enemies)
+            {
+                Vector2 direction = (enemy.transform.position - shouderPoint.position).normalized;
+                float distance = Vector2.Distance(shouderPoint.position, enemy.transform.position);
+
+                RaycastHit2D hit = Physics2D.Raycast(shouderPoint.position, direction, distance, obstacleLayerMask);
+                Debug.DrawLine(shouderPoint.position, enemy.transform.position, hit ? Color.red : Color.green);
+
+                if (hit) 
+                {
+                    continue;
+                }
+
+                float distanceFromEnemy = (enemy.transform.position - shouderPoint.position).sqrMagnitude;
+                if(distanceFromEnemy > closestDistance) 
+                {
+                    continue;
+                }
+
+                closestDistance = distanceFromEnemy;
+                closestEnemy = enemy.transform;
+            }
+
+            return closestEnemy;
         }
 
         private void InterpretWeaponShoot(bool context)
         {
-            weapon.SetWeaponActivation(context);
+            weapons[_currentWeaponIndex].SetWeaponActivation(context);
         }
 
-        private void SetWeaponRotation(Vector2 mousePosition)
+        private float GetSmoothAngle(Vector2 focusPoint) 
         {
-            Vector2 direction = (mousePosition - (Vector2)shouderPoint.position).normalized;
-            weapon.transform.eulerAngles = new Vector3(0, 0, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
+            Vector2 direction = (focusPoint - (Vector2)shouderPoint.position).normalized;
+            _focusPointAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+
+            if (Mathf.Abs(_focusPointAngle - _lastFocusAngle) > 180)
+            {
+                _lastFocusAngle *= -1;
+            }
+
+            _lastFocusAngle = Mathf.Lerp(_lastFocusAngle, _focusPointAngle, .25f);
+            return _lastFocusAngle;
+        }
+
+        private void SetWeaponRotation(float angle)
+        {
+            weapons[_currentWeaponIndex].transform.eulerAngles = new Vector3(0, 0, angle);
+        }
+
+        public void ChangeWeapon()
+        {
+            if (weapons[_currentWeaponIndex].IsReloading)
+            {
+                weapons[_currentWeaponIndex].SetWeaponEnergy(0);
+            }
+
+            weapons[_currentWeaponIndex].gameObject.SetActive(false);
+            _currentWeaponIndex++;
+
+            if(_currentWeaponIndex >= weapons.Count || _currentWeaponIndex >= weaponCapacity)
+            {
+                _currentWeaponIndex = 0;
+            }
+
+            weapons[_currentWeaponIndex].gameObject.SetActive(true);
+            GameEvents.onWeaponSwitchUpdate?.Invoke(weapons[_currentWeaponIndex].Sprite().sprite);
+        }
+
+        private void InvokeFocusAngleToController(float angle) 
+        {
+            _controller.onFocusPointUpdate?.Invoke(angle);
+        }
+
+        private void SetCameraFocusPointDestination(Vector2 focusPoint)
+        {
+            Vector2 shouder2dPos = (Vector2)shouderPoint.position;
+            if(focusPoint == shouder2dPos) 
+            {
+                _cameraFocusPointDestination = shouder2dPos;
+                return;
+            }
+
+            float enemyDistanceFromShouder = (focusPoint - shouder2dPos).sqrMagnitude;
+            float focusDistance = Mathf.Lerp(0, focusMaxDistance, enemyDistanceFromShouder / (detectionRadius * detectionRadius));
+
+            Vector2 focusPointNewPosition = (focusPoint - shouder2dPos).normalized * focusDistance;
+            _cameraFocusPointDestination = shouder2dPos + focusPointNewPosition;
+        }
+
+        private void ReceivePlayerWalkingDirection(float walkingDirection) 
+        {
+            _walkingDirection = walkingDirection;
+
+            if (_facingRight && walkingDirection < 0) 
+            {
+                _facingRight = false;
+            }
+            else if(!_facingRight && walkingDirection > 0) 
+            {
+                _facingRight = true;
+            }
         }
 
         private void FlipWeapon(bool toRight)
         {
-            weapon.transform.localScale = new Vector3(1, toRight ? 1 : -1, 1);
+            weapons[_currentWeaponIndex].transform.localScale = new Vector3(1, toRight ? 1 : -1, 1);
         }
 
         private void CorrectArmsTargets()
         {
-            leftHandTarget.position = weapon.LeftGrip();
-            rightHandTarget.position = weapon.RightGrip();
+            leftHandTarget.position = weapons[_currentWeaponIndex].LeftGrip();
+            rightHandTarget.position = weapons[_currentWeaponIndex].RightGrip();
         }
 
-        public bool AddEnergy(float energyToApply)
+        private void ReceivePlayerRenderUpdate(bool renderStatus)
         {
-            if(_currentEnergy + energyToApply < 0)
-            {
-                return false;
-            }
+            weapons[_currentWeaponIndex].Sprite().enabled = renderStatus;
+        }
 
-            _currentEnergy = Mathf.Min(maxEnergy, _currentEnergy + energyToApply);
-            return true;
+        private void OnDrawGizmos()
+        {
+            Gizmos.color = _enemyDetected ? Color.red : Color.green;
+            Gizmos.DrawWireSphere(shouderPoint.position, detectionRadius);
         }
     }
 }

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace AG
+namespace Main
 {
     public class AnimationCallback : MonoBehaviour
     {

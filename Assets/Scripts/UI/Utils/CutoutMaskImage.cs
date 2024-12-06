@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.UI;
 
-namespace AG.UI.Utils
+namespace Main.UI.Utils
 {
     public class CutoutMaskImage : Image
     {

@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace AG
+namespace Main
 {
     public enum TagsEnum
     {

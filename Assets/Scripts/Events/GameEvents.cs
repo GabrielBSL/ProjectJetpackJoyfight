@@ -1,15 +1,54 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
-namespace AG.Events
+namespace Main.Events
 {
     public static class GameEvents
     {
+
         /// <summary>
-        /// (max energy, current energy)
+        /// Informs the current main camera
+        /// (Main Camera component)
         /// </summary>
-        public static Action<float, float> onWeaponEnergyUpdate;
+        public static Action<Camera> onMainCameraUpdate;
+
+        /// <summary>
+        /// Informs the transform for the camera to follow
+        /// (tranform to follow)
+        /// </summary>
+        public static Action<Transform> onCameraFollowUpdate;
+
+        /// <summary>
+        /// Informs the current energy state
+        /// (is reloading, max energy, current energy)
+        /// </summary>
+        public static Action<bool, float, float> onWeaponEnergyUpdate;
+
+        /// <summary>
+        /// Informs when the player pressed the "switch weapon" button
+        /// </summary>
+        public static Action onWeaponSwitchCommand;
+
+        /// <summary>
+        /// Passes the sprite of the current weapon
+        /// (Weapon sprite)
+        /// </summary>
+        public static Action<Sprite> onWeaponSwitchUpdate;
+
+        /// <summary>
+        /// (if any enemy was detected, enemy transform.position)
+        /// If no enemy detected, Vector2.negativeInfinity is passed
+        /// </summary>
+        public static Action<bool, Vector2> onClosestEnemyPosition;
+
+        /// <summary>
+        /// (current direction)
+        /// </summary>
+        public static Action<Vector2> onStickMovement;
+
+        /// <summary>
+        /// (Current impulse button action)
+        /// </summary>
+        public static Action<bool> onImpulseButtonStatus;
     }
 }

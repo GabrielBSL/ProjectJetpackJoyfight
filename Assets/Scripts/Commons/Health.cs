@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace AG
+namespace Main
 {
     public class Health : MonoBehaviour
     {
@@ -15,7 +15,7 @@ namespace AG
             _currentHealth = maxHealth;
         }
 
-        public virtual bool ReceiveDamage(float damage)
+        public virtual bool ReceiveDamage(float damage, Vector2 contact)
         {
             if (!CanTakeDamage)
             {

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace AG.Weapons
+namespace Main.Weapons
 {
     public class ChargableWeapon : MonoBehaviour
     {

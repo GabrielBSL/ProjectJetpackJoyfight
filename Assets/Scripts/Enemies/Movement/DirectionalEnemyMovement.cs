@@ -1,7 +1,7 @@
 using UnityEngine;
 using Utils.References;
 
-namespace AG.Enemy.Movement
+namespace Main.Enemy.Movement
 {
     [RequireComponent(typeof(BoxCollider2D))]
     public class DirectionalEnemyMovement : EnemyMovement

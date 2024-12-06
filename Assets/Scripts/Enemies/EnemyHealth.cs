@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace AG.Enemy
+namespace Main.Enemy
 {
     public class EnemyHealth : Health
     {
@@ -11,9 +11,9 @@ namespace AG.Enemy
             TryGetComponent(out _controller);
         }
 
-        public override bool ReceiveDamage(float damage)
+        public override bool ReceiveDamage(float damage, Vector2 contact)
         {
-            if (base.ReceiveDamage(damage))
+            if (base.ReceiveDamage(damage, contact))
             {
                 _controller.onReceiveHit?.Invoke(CurrentHealth() / MaxHealth());
                 return true;

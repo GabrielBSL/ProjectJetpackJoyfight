@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 using Utils.Tween;
 
-namespace AG.Scenario
+namespace Main.Scenario
 {
     [RequireComponent(typeof(Rigidbody2D))]
     public class Bullet : MonoBehaviour
@@ -22,10 +22,10 @@ namespace AG.Scenario
 
         private void OnEnable()
         {
-            _lifetimeTween = TweenHandler.CallbackReceiver(Lifetime, () => { gameObject.SetActive(false); });
+            _lifetimeTween = TweenHandler.Callback(Lifetime, () => { gameObject.SetActive(false); });
         }
 
-        private void OnTriggerEnter2D(Collider2D collision)
+        protected virtual void OnTriggerEnter2D(Collider2D collision)
         {
             bool isValidTarget = targetLayers == (targetLayers | (1 << collision.gameObject.layer));
 
@@ -33,7 +33,7 @@ namespace AG.Scenario
             {
                 TweenHandler.StopTween(_lifetimeTween);
                 collision.TryGetComponent(out Health detectedHealth);
-                detectedHealth?.ReceiveDamage(Damage);
+                detectedHealth?.ReceiveDamage(Damage, transform.position);
 
                 gameObject.SetActive(false);
             }

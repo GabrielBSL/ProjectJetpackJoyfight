@@ -1,11 +1,12 @@
+using Main.Events;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace AG.Player
+namespace Main.Player
 {
     public class PlayerFocus : MonoBehaviour
     {
-        private PlayerController _ontroller;
+        private PlayerController _controller;
 
         [Header("Middle Point")]
         [SerializeField] private Transform middlePoint;
@@ -15,7 +16,7 @@ namespace AG.Player
         [SerializeField] private float horizontalRatio = .9f;
         [SerializeField] private float verticalRatio = 1.3f;
 
-        [Header("Camera")]
+        [Header("Detection")]
         [SerializeField] private Transform cameraFocusPoint;
         [SerializeField] private float focusMaxDistance = 5;
         [SerializeField] private float mouseMaxDistanceReference = 15;
@@ -25,7 +26,7 @@ namespace AG.Player
         private void Awake()
         {
             _mainCam = Camera.main;
-            TryGetComponent(out _ontroller);
+            TryGetComponent(out _controller);
         }
 
         private void Update()
@@ -36,7 +37,6 @@ namespace AG.Player
         private void SetMouseReferenceValues()
         {
             var mousePosition = _mainCam.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-            _ontroller.onMousePositionUpdate?.Invoke(mousePosition);
 
             GetMouseAngle(mousePosition);
             SetCameraFocusPointPosition(mousePosition);
@@ -52,7 +52,7 @@ namespace AG.Player
             Vector2 direction = (mousePosition - (Vector2)middlePoint.position).normalized;
             var mousePointerAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
 
-            _ontroller.onMouseAngleUpdate?.Invoke(mousePointerAngle);
+            _controller.onFocusPointUpdate?.Invoke(mousePointerAngle);
         }
 
         private void SetCameraFocusPointPosition(Vector2 mousePosition)
@@ -63,6 +63,10 @@ namespace AG.Player
             Vector2 focusPointNewPosition = (mousePosition - (Vector2)middlePoint.position).normalized * focusDistance;
             cameraFocusPoint.position = (Vector2)middlePoint.position + focusPointNewPosition;
         }
-    }
 
+        public Transform CameraFocusTranform() 
+        {
+            return cameraFocusPoint;
+        }
+    }
 }

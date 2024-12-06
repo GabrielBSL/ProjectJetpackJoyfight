@@ -1,10 +1,11 @@
 using UnityEngine;
 
-namespace AG.Scenario.VFX
+namespace Main.Scenario.VFX
 {
     public class SingleParticleEffect : MonoBehaviour
     {
         [SerializeField] private ParticleSystem _particleSystem;
+        public ParticleSystem ParticleSystem { get { return _particleSystem; } }
 
         private void Awake()
         {
@@ -15,5 +16,6 @@ namespace AG.Scenario.VFX
         {
             _particleSystem.Play();
         }
+
     }
 }

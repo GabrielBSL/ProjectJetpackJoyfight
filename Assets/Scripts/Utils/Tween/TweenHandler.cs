@@ -15,7 +15,7 @@ namespace Utils.Tween
         }
 
         //Receive a timer and trigger a callback when timer is over
-        public static int CallbackReceiver(float duration, Action onEnd = null)
+        public static int Callback(float duration, Action onEnd = null)
         {
             CheckSceneTween();
             return _sceneTween.CallbackReceiver(duration, onEnd);

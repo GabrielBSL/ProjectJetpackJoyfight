@@ -1,10 +1,10 @@
-using AG.Scenario;
+using Main.Scenario;
 using UnityEngine;
 using Utils.Objects;
 using Utils.References;
 using Utils.Tween;
 
-namespace AG.Enemy.Attack
+namespace Main.Enemy.Attack
 {
     public class ProjectileBursterEnemyAttack : EnemyAttack
     {
@@ -39,7 +39,7 @@ namespace AG.Enemy.Attack
             base.Awake();
             _angleDifferenceBetweenProjectiles = 360 / amountPerBurst;
 
-            _attackDelayTween = TweenHandler.CallbackReceiver(delayBetweenAttacks, StartAttackBehavior);
+            _attackDelayTween = TweenHandler.Callback(delayBetweenAttacks, StartAttackBehavior);
         }
 
         private void StartAttackBehavior()
@@ -63,7 +63,7 @@ namespace AG.Enemy.Attack
             }
 
             TweenHandler.StopTween(_attackDelayTween);
-            _attackDelayTween = TweenHandler.CallbackReceiver(delayBetweenAttacks, StartAttackBehavior);
+            _attackDelayTween = TweenHandler.Callback(delayBetweenAttacks, StartAttackBehavior);
         }
 
         private Vector2 GetReferencePosition(Vector2 position, float angle, int index)

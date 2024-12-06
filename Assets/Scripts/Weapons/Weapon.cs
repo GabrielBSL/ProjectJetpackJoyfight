@@ -1,36 +1,90 @@
-using AG.Player;
-using AG.Scenario;
+using Main.Events;
+using Main.Player;
+using Main.Scenario;
 using UnityEngine;
 using Utils.Objects;
 using Utils.Tween;
 
-namespace AG.Weapons
+namespace Main.Weapons
 {
     public class Weapon : MonoBehaviour
     {
         [Header("Graphics")]
-        [SerializeField] private Transform weaponGraphics;
+        [SerializeField] protected Transform weaponGraphics;
 
-        [Header("Bullet")]
-        [SerializeField] private Bullet bullet;
-        [SerializeField] private float bulletLifetime;
-        [SerializeField] private float bulletSpeed;
-        [SerializeField] private float bulletDamage;
-        [SerializeField] private float bulletEnergy;
-        [SerializeField] [Range(0, 180)] private float bulletSpread;
+        [Header("Shoot")]
+        [SerializeField] protected float shootDamage;
+        [SerializeField] protected int shootPierce;
+        [SerializeField] protected float shootEnergy;
+        [SerializeField] protected float shootDelay;
+        [SerializeField] [Range(0, 180)] protected float shotSpread = 3;
 
         [Header("Points")]
-        [SerializeField] private Transform leftGrip;
-        [SerializeField] private Transform rightGrip;
-        [SerializeField] private Transform bulletSpawnPoint;
+        [SerializeField] protected Transform leftGrip;
+        [SerializeField] protected Transform rightGrip;
+        [SerializeField] protected Transform shootSpawnPoint;
+
+        [Header("Energy")]
+        [SerializeField] protected float maxEnergy;
+        [SerializeField] protected float energyRefil;
 
         [Header("Recoil")]
-        [SerializeField] private float recoilAmount = 3;
-        [SerializeField] private float recoilDuration = .2f;
+        [SerializeField] protected float recoilAmount = .15f;
+        [SerializeField] protected float recoilDuration = .2f;
 
-        private bool _isActivated;
-        private int _RecoilTween;
-        private PlayerAttack _playerAttack;
+        public bool IsReloading { get; protected set; }
+
+        protected float _currentEnergy;
+        protected float weaponCadenceTimer;
+
+        protected bool _isActivated;
+        protected int _RecoilTween;
+        protected PlayerAttack _playerAttack;
+        protected SpriteRenderer _weaponSpriteRenderer;
+
+        private void Reset()
+        {
+            weaponGraphics = transform.GetChild(0);
+            leftGrip = weaponGraphics.GetChild(1);
+            rightGrip = weaponGraphics.GetChild(2);
+            shootSpawnPoint = weaponGraphics.GetChild(0);
+        }
+
+        protected virtual void Awake()
+        {
+            weaponGraphics.TryGetComponent(out _weaponSpriteRenderer);
+            _currentEnergy = maxEnergy;
+            weaponCadenceTimer = shootDelay;
+        }
+
+        protected virtual void Update()
+        {
+            if(IsReloading)
+            {
+                _currentEnergy += Time.deltaTime * energyRefil;
+
+                if(_currentEnergy >= maxEnergy)
+                {
+                    weaponCadenceTimer = shootDelay;
+                    IsReloading = false;
+                }
+            }
+
+            if (!_isActivated)
+            {
+                return;
+            }
+
+            weaponCadenceTimer += Time.deltaTime;
+
+            if (weaponCadenceTimer >= shootDelay)
+            {
+                Shoot();
+                weaponCadenceTimer -= shootDelay;
+            }
+
+            GameEvents.onWeaponEnergyUpdate?.Invoke(IsReloading, maxEnergy, _currentEnergy);
+        }
 
         public virtual void SetWeaponActivation(bool newState)
         {
@@ -40,40 +94,25 @@ namespace AG.Weapons
         {
             _playerAttack = playerAttack;
         }
-
-        protected virtual void Shoot()
+        public void SetWeaponEnergy(float newEnergyValue)
         {
-            if(!_playerAttack.AddEnergy(bulletEnergy * -1))
-            {
-                return;
-            }
-            Bullet bulletToShot = PoolingHandler.Queue<Bullet>(this, bullet.gameObject, bulletSpawnPoint.position);
-
-            var spead = Random.Range(-bulletSpread, bulletSpread);
-            bulletToShot.transform.eulerAngles = transform.eulerAngles - new Vector3(0, 0, 90 + spead);
-
-            bulletToShot.Lifetime = bulletLifetime;
-            bulletToShot.Damage = bulletDamage;
-            bulletToShot.gameObject.SetActive(true);
-
-            bulletToShot.TryGetComponent(out Rigidbody2D bulletRigidbody);
-            bulletRigidbody.velocity = bulletToShot.transform.up * bulletSpeed;
-
-            TweenHandler.StopTween(_RecoilTween);
-
-            _RecoilTween = TweenHandler.TweenFloat(recoilAmount, 0, recoilDuration,
-            onUpdate: (float value) =>
-            {
-                weaponGraphics.localPosition = transform.right * -1 * transform.localScale.y * value;
-            });
+            _currentEnergy = newEnergyValue;
         }
 
-        protected bool Activated() 
+        protected virtual bool Shoot()
         {
-            return _isActivated;
+            if (_currentEnergy - shootEnergy < 0 || IsReloading)
+            {
+                IsReloading = true;
+                return false;
+            }
+
+            _currentEnergy -= shootEnergy;
+            return true;
         }
 
         public Vector3 LeftGrip() { return leftGrip.position; }
         public Vector3 RightGrip() { return rightGrip.position; }
+        public SpriteRenderer Sprite() { return _weaponSpriteRenderer; }
     }
 }

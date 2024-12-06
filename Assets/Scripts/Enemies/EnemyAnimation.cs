@@ -1,9 +1,9 @@
-using AG.Scenario.VFX;
+using Main.Scenario.VFX;
 using UnityEngine;
 using Utils.Objects;
 using Utils.Tween;
 
-namespace AG.Enemy
+namespace Main.Enemy
 {
     [RequireComponent(typeof(EnemyController), typeof(Rigidbody2D))]
     public class EnemyAnimation : MonoBehaviour
@@ -115,7 +115,7 @@ namespace AG.Enemy
         private void StartBlink(float healthRatio)
         {
             ApplyBlinkEffect(hitMaterial, new Color(1, healthRatio, healthRatio));
-            TweenHandler.CallbackReceiver(hitBlinkDuration, () => { ApplyBlinkEffect(_normalMaterial); });
+            TweenHandler.Callback(hitBlinkDuration, () => { ApplyBlinkEffect(_normalMaterial); });
         }
 
         private void ApplyBlinkEffect(Material materialToApply)

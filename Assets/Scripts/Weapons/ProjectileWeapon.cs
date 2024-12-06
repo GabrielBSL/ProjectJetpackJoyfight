@@ -1,0 +1,45 @@
+using Main.Scenario;
+using UnityEngine;
+using Utils.Objects;
+using Utils.Tween;
+
+namespace Main.Weapons 
+{
+    public class ProjectileWeapon : Weapon
+    {
+        [Header("Bullet")]
+        [SerializeField] private Bullet bullet;
+        [SerializeField] private float bulletLifetime;
+        [SerializeField] private float bulletSpeed;
+
+        protected override bool Shoot()
+        {
+            if (!base.Shoot())
+            {
+                return false;
+            }
+
+            Bullet bulletToShot = PoolingHandler.Queue<Bullet>(this, bullet.gameObject, shootSpawnPoint.position);
+
+            var spread = Random.Range(-shotSpread, shotSpread);
+            bulletToShot.transform.eulerAngles = transform.eulerAngles - new Vector3(0, 0, 90 + spread);
+
+            bulletToShot.Lifetime = bulletLifetime;
+            bulletToShot.Damage = shootDamage;
+            bulletToShot.gameObject.SetActive(true);
+
+            bulletToShot.TryGetComponent(out Rigidbody2D bulletRigidbody);
+            bulletRigidbody.velocity = bulletToShot.transform.up * bulletSpeed;
+
+            TweenHandler.StopTween(_RecoilTween);
+
+            _RecoilTween = TweenHandler.TweenFloat(recoilAmount, 0, recoilDuration,
+            onUpdate: (float value) =>
+            {
+                weaponGraphics.localPosition = transform.right * -1 * transform.localScale.y * value;
+            });
+
+            return true;
+        }
+    }
+}

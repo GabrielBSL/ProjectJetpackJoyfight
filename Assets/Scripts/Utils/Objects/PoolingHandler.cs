@@ -2,8 +2,8 @@ using System;
 using System.Linq;
 using System.Collections.Generic;
 using UnityEngine;
-using Object = UnityEngine.Object;
 using Utils.Objects.Internals;
+using Object = UnityEngine.Object;
 
 namespace Utils.Objects
 {
@@ -119,7 +119,7 @@ namespace Utils.Objects
         }
 
         //Create the stack, instantate the passed object, save the instantiated object and returns the requested component T (Public)
-        public static T Stack<T>( GameObject prefabToPool, PoolKey key, Vector3 position) where T : Component
+        public static T Stack<T>(GameObject prefabToPool, PoolKey key, Vector3 position) where T : Component
         {
             if (!_publicStack.ContainsKey((prefabToPool, key)))
             {
@@ -168,8 +168,10 @@ namespace Utils.Objects
                 {
                     poolingObject.TryGetComponent(out T tComponent);
 
-                    _privateComponentBuffer[key][type] = new List<(GameObject, dynamic)>();
-                    _privateComponentBuffer[key][type].Add((poolingObject, tComponent));
+                    _privateComponentBuffer[key][type] = new List<(GameObject, dynamic)>
+                    {
+                        (poolingObject, tComponent)
+                    };
 
                     return _privateComponentBuffer[key][type][_privateComponentBuffer[key][type].Count - 1].Item2 as T;
                 }
@@ -179,8 +181,10 @@ namespace Utils.Objects
                 poolingObject.TryGetComponent(out T tComponent);
 
                 _privateComponentBuffer[key] = new Dictionary<Type, List<(GameObject, dynamic)>>();
-                _privateComponentBuffer[key][type] = new List<(GameObject, dynamic)>();
-                _privateComponentBuffer[key][type].Add((poolingObject, tComponent));
+                _privateComponentBuffer[key][type] = new List<(GameObject, dynamic)>
+                {
+                    (poolingObject, tComponent)
+                };
 
                 return _privateComponentBuffer[key][type][_privateComponentBuffer[key][type].Count - 1].Item2 as T;
             }
@@ -207,8 +211,10 @@ namespace Utils.Objects
                 {
                     poolingObject.TryGetComponent(out T tComponent);
 
-                    _publicComponentBuffer[(objectPrefab, key)][type] = new List<(GameObject, dynamic)>();
-                    _publicComponentBuffer[(objectPrefab, key)][type].Add((poolingObject, tComponent));
+                    _publicComponentBuffer[(objectPrefab, key)][type] = new List<(GameObject, dynamic)>
+                    {
+                        (poolingObject, tComponent)
+                    };
 
                     return _publicComponentBuffer[(objectPrefab, key)][type][_publicComponentBuffer[(objectPrefab, key)][type].Count - 1].Item2 as T;
                 }
@@ -218,8 +224,10 @@ namespace Utils.Objects
                 poolingObject.TryGetComponent(out T tComponent);
 
                 _publicComponentBuffer[(objectPrefab, key)] = new Dictionary<Type, List<(GameObject, dynamic)>>();
-                _publicComponentBuffer[(objectPrefab, key)][type] = new List<(GameObject, dynamic)>();
-                _publicComponentBuffer[(objectPrefab, key)][type].Add((poolingObject, tComponent));
+                _publicComponentBuffer[(objectPrefab, key)][type] = new List<(GameObject, dynamic)>
+                {
+                    (poolingObject, tComponent)
+                };
 
                 return _publicComponentBuffer[(objectPrefab, key)][type][_publicComponentBuffer[(objectPrefab, key)][type].Count - 1].Item2 as T;
             }
