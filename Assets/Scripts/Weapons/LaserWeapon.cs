@@ -1,13 +1,8 @@
-using Main.Scenario;
 using Main.Scenario.VFX;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 using Utils.Objects;
 using Utils.Tween;
-using static UnityEditor.Experimental.GraphView.GraphView;
-using static UnityEngine.Rendering.DebugUI;
-using static UnityEngine.UI.Image;
 
 namespace Main.Weapons
 {
@@ -35,7 +30,9 @@ namespace Main.Weapons
             laserToRenderer.startWidth = 0;
             laserToRenderer.endWidth = 0;
 
-            var spread = Random.Range(-shotSpread, shotSpread);
+            float halfSpread = shootSpreadDegree / 2;
+
+            var spread = Random.Range(-halfSpread, halfSpread);
             laserToRenderer.transform.eulerAngles = transform.eulerAngles - new Vector3(0, 0, spread);
 
             RaycastHit2D[] hit = Physics2D.CircleCastAll(shootSpawnPoint.position, laserWidth, laserToRenderer.transform.right, float.PositiveInfinity, laserTargets);
@@ -92,7 +89,9 @@ namespace Main.Weapons
             {
                 SingleParticleEffect laserHitObject = PoolingHandler.Queue<SingleParticleEffect>(this, laserHitVfx.gameObject, laserHitPositions[i]);
                 laserHitObject.transform.rotation = Quaternion.LookRotation(laserToRenderer.transform.right * -1, laserToRenderer.transform.up);
-                laserHitObject.ParticleSystem.startColor = laserHitColor;
+
+                ParticleSystem.MainModule psmain = laserHitObject.ParticleSystem.main;
+                psmain.startColor = laserHitColor;
 
                 laserHitObject.Play();
             }

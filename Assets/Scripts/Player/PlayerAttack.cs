@@ -1,9 +1,7 @@
 using Main.Events;
 using Main.Weapons;
-using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace Main.Player
 {

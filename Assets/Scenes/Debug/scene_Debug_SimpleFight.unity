@@ -2162,13 +2162,13 @@ RectTransform:
   m_GameObject: {fileID: 733814892}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.0000105, y: 1.0000105, z: 1.0000105}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1527734450}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.2, y: 0.2}
-  m_AnchorMax: {x: 0.8, y: 0.8}
+  m_AnchorMin: {x: 0.1, y: 0.1}
+  m_AnchorMax: {x: 0.9, y: 0.9}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -2765,13 +2765,13 @@ RectTransform:
   m_GameObject: {fileID: 984559550}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.0000105, y: 1.0000105, z: 1.0000105}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 186011759}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.2, y: 0.2}
-  m_AnchorMax: {x: 0.8, y: 0.8}
+  m_AnchorMin: {x: 0.1, y: 0.1}
+  m_AnchorMax: {x: 0.9, y: 0.9}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -3111,29 +3111,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1232087278, guid: 253d0b4109b10d6489683a6459cd019e, type: 3}
-      propertyPath: weapon
-      value: 
-      objectReference: {fileID: 1232087262}
-    - target: {fileID: 876075810155009037, guid: 253d0b4109b10d6489683a6459cd019e, type: 3}
-      propertyPath: m_Parameters.widthMultiplier
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5280379190199693535, guid: 253d0b4109b10d6489683a6459cd019e, type: 3}
-      propertyPath: bulletEnergy
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 7672803573587992061, guid: 253d0b4109b10d6489683a6459cd019e, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 7809492108683266090, guid: 253d0b4109b10d6489683a6459cd019e, type: 3}
       propertyPath: m_Name
       value: Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 8698968448322880794, guid: 253d0b4109b10d6489683a6459cd019e, type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8950217434643049162, guid: 253d0b4109b10d6489683a6459cd019e, type: 3}
       propertyPath: m_AnchorMax.x
@@ -3188,17 +3168,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 253d0b4109b10d6489683a6459cd019e, type: 3}
---- !u!114 &1232087262 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6374138015325310439, guid: 253d0b4109b10d6489683a6459cd019e, type: 3}
-  m_PrefabInstance: {fileID: 1232087261}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93f41153589de134d96afd1084d5d89b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1343844937
 GameObject:
   m_ObjectHideFlags: 0

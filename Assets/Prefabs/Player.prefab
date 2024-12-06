@@ -1697,6 +1697,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6fbda90fdfd02f34592ac4514a71522e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  modules:
+  - {fileID: 11400000, guid: 02057ca6efcf5cb4d866230020f39b5f, type: 2}
+  reapplyModules: 0
   onCharacterFlip:
     m_PersistentCalls:
       m_Calls: []

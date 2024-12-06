@@ -3,13 +3,6 @@ using System.Collections;
 using Main.Scenario.VFX;
 using Utils.Objects;
 
-
-
-
-#if UNITY_EDITOR
-using UnityEditor;
-#endif 
-
 namespace Main.Player
 {
     public class PlayerAnimation : MonoBehaviour

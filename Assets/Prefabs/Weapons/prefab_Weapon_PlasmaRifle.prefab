@@ -161,7 +161,7 @@ MonoBehaviour:
   shootPierce: 0
   shootEnergy: 10
   shootDelay: 0.15
-  shotSpread: 3
+  shootSpreadDegree: 3
   leftGrip: {fileID: 47450341321545946}
   rightGrip: {fileID: 2102137030767950772}
   shootSpawnPoint: {fileID: 2825866153709114077}
@@ -169,6 +169,9 @@ MonoBehaviour:
   energyRefil: 50
   recoilAmount: 0.15
   recoilDuration: 0.2
+  modules:
+  - {fileID: 11400000, guid: 66bd1b62fef9ae54286bb9b28e817cea, type: 2}
+  reapplyModules: 0
   bullet: {fileID: 6286817542949759371, guid: 8dea5475b02b62b4498d89884726dc8c, type: 3}
   bulletLifetime: 1.5
   bulletSpeed: 60

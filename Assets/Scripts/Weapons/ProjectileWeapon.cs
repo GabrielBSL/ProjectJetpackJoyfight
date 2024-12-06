@@ -21,7 +21,9 @@ namespace Main.Weapons
 
             Bullet bulletToShot = PoolingHandler.Queue<Bullet>(this, bullet.gameObject, shootSpawnPoint.position);
 
-            var spread = Random.Range(-shotSpread, shotSpread);
+            float halfSpread = shootSpreadDegree / 2;
+
+            var spread = Random.Range(-halfSpread * spreadBonus, halfSpread * spreadBonus);
             bulletToShot.transform.eulerAngles = transform.eulerAngles - new Vector3(0, 0, 90 + spread);
 
             bulletToShot.Lifetime = bulletLifetime;
@@ -31,9 +33,9 @@ namespace Main.Weapons
             bulletToShot.TryGetComponent(out Rigidbody2D bulletRigidbody);
             bulletRigidbody.velocity = bulletToShot.transform.up * bulletSpeed;
 
-            TweenHandler.StopTween(_RecoilTween);
+            TweenHandler.StopTween(recoilTween);
 
-            _RecoilTween = TweenHandler.TweenFloat(recoilAmount, 0, recoilDuration,
+            recoilTween = TweenHandler.TweenFloat(recoilAmount, 0, recoilDuration,
             onUpdate: (float value) =>
             {
                 weaponGraphics.localPosition = transform.right * -1 * transform.localScale.y * value;

@@ -55,6 +55,8 @@ namespace Main.Player
         private float _currentDashDirection;
         private float _currentJetpackFuel;
 
+        private float _horizontalSpeedBonus = 1;
+
         private bool _isFloating;
         private bool _isOnGround;
         private bool _onJetpackReplenishmentDelay;
@@ -141,7 +143,7 @@ namespace Main.Player
             //O resultado disso é um movimento mais natural do personagem
             float directionReference = _horizontalDirection;
 
-            float targetSpeed = directionReference * maxHorizontalSpeed;
+            float targetSpeed = directionReference * maxHorizontalSpeed * _horizontalSpeedBonus;
             float speedDifference = targetSpeed - rb2d.velocity.x;
             float accelerationRate = Mathf.Sign(rb2d.velocity.x) == MathF.Sign(targetSpeed) && targetSpeed != 0
                 ? horizontalAccelerationSpeed
@@ -244,6 +246,11 @@ namespace Main.Player
                 rb2d.AddForce(Vector2.up * initialVerticalImpulse, ForceMode2D.Impulse);
             }
         }
-    }
 
+        public void AddHorizontalSpeedBonus(float value)
+        {
+            _horizontalSpeedBonus = Mathf.Max(0, _horizontalSpeedBonus + value);
+            _controller.onMaxSpeedUpdate?.Invoke(maxHorizontalSpeed * _horizontalSpeedBonus);
+        }
+    }
 }
