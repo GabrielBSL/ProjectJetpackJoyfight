@@ -30,6 +30,11 @@ namespace Main.Events
         public static Action onWeaponSwitchCommand;
 
         /// <summary>
+        /// Informs when the player pressed the "consumable" button
+        /// </summary>
+        public static Action onUseConsumableCommand;
+
+        /// <summary>
         /// Passes the sprite of the current weapon
         /// (Weapon sprite)
         /// </summary>
@@ -50,5 +55,15 @@ namespace Main.Events
         /// (Current impulse button action)
         /// </summary>
         public static Action<bool> onImpulseButtonStatus;
+
+        /// <summary>
+        /// (consumable sprite)
+        /// </summary>
+        public static Action<Sprite> onPlayerConsumableUpdate;
+
+        /// <summary>
+        /// (current health, max health)
+        /// </summary>
+        public static Action<float, float> onPlayerHealthUpdate;
     }
 }

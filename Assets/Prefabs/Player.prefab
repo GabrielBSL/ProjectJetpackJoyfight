@@ -1699,6 +1699,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   modules:
   - {fileID: 11400000, guid: 02057ca6efcf5cb4d866230020f39b5f, type: 2}
+  consumable: {fileID: 11400000, guid: ba7f71082cc3ca7479231b487b45e40d, type: 2}
   reapplyModules: 0
   onCharacterFlip:
     m_PersistentCalls:

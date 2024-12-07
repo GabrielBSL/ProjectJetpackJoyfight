@@ -50,7 +50,7 @@ namespace Main.Enemy
             _animationCallback.eventCallback.AddListener(ReceiveAttackAnimationCallback);
             _animationCallback.endAnimation += ReceiveEndAnimation;
             _controller.PlayAnimation += PlaySpecialAnimation;
-            _controller.onReceiveHit += StartBlink;
+            _controller.onDamageTaken += StartBlink;
             _controller.onDeath += ReceiveDeathConfirmation;
         }
         private void OnDisable()
@@ -58,7 +58,7 @@ namespace Main.Enemy
             _animationCallback.eventCallback.RemoveListener(ReceiveAttackAnimationCallback);
             _animationCallback.endAnimation -= ReceiveEndAnimation;
             _controller.PlayAnimation -= PlaySpecialAnimation;
-            _controller.onReceiveHit -= StartBlink;
+            _controller.onDamageTaken -= StartBlink;
             _controller.onDeath -= ReceiveDeathConfirmation;
         }
 

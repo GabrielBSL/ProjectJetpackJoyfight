@@ -4,9 +4,9 @@ namespace Main
 {
     public class Health : MonoBehaviour
     {
-        [SerializeField] private float maxHealth;
+        [SerializeField] protected float maxHealth;
 
-        private float _currentHealth;
+        protected float _currentHealth;
 
         public bool CanTakeDamage = true;
 
@@ -32,19 +32,19 @@ namespace Main
             return true;
         }
 
+        public virtual void AddToHealth(float healthToAdd)
+        {
+            _currentHealth += healthToAdd;
+
+            if( _currentHealth <= 0)
+            {
+                StartDeathSequence();
+            }
+        }
+
         protected virtual void StartDeathSequence()
         {
             CanTakeDamage = false;
-        }
-
-        protected virtual float MaxHealth()
-        {
-            return maxHealth;
-        }
-
-        protected virtual float CurrentHealth()
-        {
-            return _currentHealth;
         }
     }
 }

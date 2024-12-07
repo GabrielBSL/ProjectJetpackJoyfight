@@ -1,3 +1,5 @@
+using Main.Consumables;
+using Main.Events;
 using Main.Modules;
 using System;
 using System.Collections.Generic;
@@ -12,8 +14,12 @@ namespace Main.Player
         [Header("Modules")]
         [SerializeField] private List<PlayerModule> modules;
 
+        [Header("Consumable")]
+        [SerializeField] private Consumable consumable;
+
         [Header("Debug")]
         [SerializeField] private bool reapplyModules;
+        [SerializeField] private bool detectConsumable;
 
         //Normal Events
         [HideInInspector] public UnityEvent<bool> onCharacterFlip;
@@ -35,12 +41,27 @@ namespace Main.Player
         //Animation events
         [HideInInspector] public UnityEvent<bool> onPlayerRenderUpdate;
 
+        private void OnEnable()
+        {
+            GameEvents.onUseConsumableCommand += UseConsumable;
+        }
+        private void OnDisable()
+        {
+            GameEvents.onUseConsumableCommand -= UseConsumable;
+        }
+
         private void Update()
         {
             if (reapplyModules)
             {
                 reapplyModules = false;
                 ReapplyModules();
+            }
+
+            if(detectConsumable)
+            {
+                detectConsumable = false;
+                GameEvents.onPlayerConsumableUpdate?.Invoke(consumable?.Icon);
             }
         }
 
@@ -54,6 +75,13 @@ namespace Main.Player
                 }
                 module.AttachPlayer(this);
             }
+        }
+
+        private void UseConsumable()
+        {
+            consumable?.Consume(this);
+            consumable = null;
+            GameEvents.onPlayerConsumableUpdate?.Invoke(null);
         }
     }
 }

@@ -17,6 +17,8 @@ namespace Main.Player
 
         [Header("Detection")]
         [SerializeField] private float detectionRadius;
+        [SerializeField] private float detectionHorizontal;
+        [SerializeField] private float detectionVertical;
         [SerializeField] private LayerMask enemyLayerMask;
         [SerializeField] private LayerMask obstacleLayerMask;
 
@@ -127,7 +129,8 @@ namespace Main.Player
 
         private Transform FindClosestEnemy() 
         {
-            Collider2D[] enemies = Physics2D.OverlapCircleAll(shouderPoint.position, detectionRadius, enemyLayerMask);
+            Vector2 detectionBoxCorner = new Vector2(detectionHorizontal, detectionVertical);
+            Collider2D[] enemies = Physics2D.OverlapAreaAll(detectionBoxCorner * -1 + (Vector2)shouderPoint.position, detectionBoxCorner + (Vector2)shouderPoint.position, enemyLayerMask);
 
             Transform closestEnemy = null;
             float closestDistance = float.MaxValue;
@@ -255,7 +258,16 @@ namespace Main.Player
         private void OnDrawGizmos()
         {
             Gizmos.color = _enemyDetected ? Color.red : Color.green;
-            Gizmos.DrawWireSphere(shouderPoint.position, detectionRadius);
+
+            Vector3 upperRight = new Vector3(detectionHorizontal, detectionVertical);
+            Vector3 lowerLeft = upperRight * -1;
+            Vector3 upperLeft = upperRight * new Vector2(-1, 1);
+            Vector3 lowerRight = lowerLeft * new Vector2(-1, 1);
+
+            Gizmos.DrawLine(lowerLeft + shouderPoint.position, lowerRight + shouderPoint.position);
+            Gizmos.DrawLine(upperLeft + shouderPoint.position, upperRight + shouderPoint.position);
+            Gizmos.DrawLine(lowerLeft + shouderPoint.position, upperLeft + shouderPoint.position);
+            Gizmos.DrawLine(lowerRight + shouderPoint.position, upperRight + shouderPoint.position);
         }
     }
 }

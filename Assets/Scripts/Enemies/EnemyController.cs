@@ -9,7 +9,7 @@ namespace Main.Enemy
         [HideInInspector] public Action<bool> LockMovement;
 
         //Health Actions
-        [HideInInspector] public Action<float> onReceiveHit;
+        [HideInInspector] public Action<float> onDamageTaken;
         [HideInInspector] public Action onDeath;
 
         //Animation Actions

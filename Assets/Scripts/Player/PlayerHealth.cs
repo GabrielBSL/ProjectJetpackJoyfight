@@ -1,6 +1,7 @@
+using Main.Events;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+using Utils.Tween;
 
 namespace Main.Player
 {
@@ -22,22 +23,21 @@ namespace Main.Player
                 return false;
             }
 
-            if (CurrentHealth() > 0)
+            if (_currentHealth > 0)
             {
                 _controller.onDamageTaken?.Invoke(invencibilityAfterDamageDuration, contact);
-                StartCoroutine(InvunerabilityTimer());
+                CanTakeDamage = false;
+                TweenHandler.Callback(invencibilityAfterDamageDuration, () => { CanTakeDamage = true; });
+                GameEvents.onPlayerHealthUpdate?.Invoke(_currentHealth, maxHealth);
             }
 
             return true;
         }
 
-        private IEnumerator InvunerabilityTimer()
+        public override void AddToHealth(float healthToAdd)
         {
-            CanTakeDamage = false;
-
-            yield return new WaitForSeconds(invencibilityAfterDamageDuration);
-
-            CanTakeDamage = true;
+            base.AddToHealth(healthToAdd);
+            GameEvents.onPlayerHealthUpdate?.Invoke(_currentHealth, maxHealth);
         }
     }
 }

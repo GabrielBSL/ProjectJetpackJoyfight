@@ -15,7 +15,7 @@ namespace Main.Enemy
         {
             if (base.ReceiveDamage(damage, contact))
             {
-                _controller.onReceiveHit?.Invoke(CurrentHealth() / MaxHealth());
+                _controller.onDamageTaken?.Invoke(_currentHealth / maxHealth);
                 return true;
             }
 

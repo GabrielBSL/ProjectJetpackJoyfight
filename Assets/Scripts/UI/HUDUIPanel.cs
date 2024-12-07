@@ -1,6 +1,7 @@
 using Cinemachine;
 using Main.Events;
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -25,9 +26,14 @@ namespace Main.UI
         [SerializeField] private Gradient weaponGradientColor;
         [SerializeField] private Color reloadingColor;
 
+        [Header("Health")]
+        [SerializeField] private Image healthBar;
+        [SerializeField] private Gradient healthBarGradient;
+        [SerializeField] private TextMeshProUGUI healthBarText;
+
         [Header("Bar")]
         [SerializeField] private Image jetpackBar;
-        [SerializeField] private Image healthBar;
+        [SerializeField] private Gradient jetpackBarGradient;
 
         private CanvasGroup _crosshairCanvasGroup;
         private Camera _mainCamera;
@@ -48,11 +54,14 @@ namespace Main.UI
             GameEvents.onWeaponSwitchUpdate += SetWeaponChangeIconSprite;
             GameEvents.onClosestEnemyPosition += RedirectCrosshair;
             GameEvents.onMainCameraUpdate += ReceiveMainCamera;
+            GameEvents.onPlayerHealthUpdate += ReceivePlayerDamageFeedback;
+            GameEvents.onPlayerConsumableUpdate += OnReceivePlayerConsumable;
 
             impulseButton.OnPressed(() => { GameEvents.onImpulseButtonStatus?.Invoke(true); });
             impulseButton.OnReleased(() => { GameEvents.onImpulseButtonStatus?.Invoke(false); });
 
             weaponButton.OnPressed(() => { GameEvents.onWeaponSwitchCommand?.Invoke(); });
+            itemButton.OnPressed(() => { GameEvents.onUseConsumableCommand?.Invoke(); });
         }
 
         private void OnDisable()
@@ -61,6 +70,8 @@ namespace Main.UI
             GameEvents.onWeaponSwitchUpdate -= SetWeaponChangeIconSprite;
             GameEvents.onClosestEnemyPosition -= RedirectCrosshair;
             GameEvents.onMainCameraUpdate -= ReceiveMainCamera;
+            GameEvents.onPlayerHealthUpdate -= ReceivePlayerDamageFeedback;
+            GameEvents.onPlayerConsumableUpdate -= OnReceivePlayerConsumable;
 
             impulseButton.RemoveActions();
             weaponButton.RemoveActions();
@@ -87,6 +98,20 @@ namespace Main.UI
         private void ReceiveMainCamera(Camera camera)
         {
             _mainCamera = camera;
+        }
+
+        private void ReceivePlayerDamageFeedback(float currentHealth, float maxHealth)
+        {
+            float healthPercent = currentHealth / maxHealth;
+
+            healthBar.fillAmount = healthPercent;
+            healthBar.color = healthBarGradient.Evaluate(healthPercent);
+            healthBarText.text = currentHealth + " / " + maxHealth;
+        }
+
+        private void OnReceivePlayerConsumable(Sprite consumableIcon)
+        {
+            itemButton.SetIcon(consumableIcon);
         }
 
         private void RedirectCrosshair(bool detected, Vector2 enemyPosition)
