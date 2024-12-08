@@ -164,7 +164,7 @@ namespace Main.Player
 
         private void ReceiveDamageTaken(float invincibilityDuration, Vector2 contactPoint)
         {
-            var damageVFXObject = PoolingHandler.Queue<SingleParticleEffect>(this, damageVFX.gameObject, contactPoint);
+            var damageVFXObject = PoolingHandler.Queue<SingleParticleEffect>(damageVFX.gameObject, contactPoint, this);
             damageVFXObject.Play();
 
             StartCoroutine(FlickeringCoroutine(invincibilityDuration));

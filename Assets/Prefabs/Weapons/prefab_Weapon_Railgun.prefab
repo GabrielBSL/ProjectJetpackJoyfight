@@ -282,11 +282,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   weaponGraphics: {fileID: 7344788492660494642}
+  crosshairFrame: {fileID: 21300000, guid: 56f8165bc8b0a98419e06f018a808c4c, type: 3}
+  crosshairIntern: {fileID: 21300000, guid: 11e5ab06858788e4283a67ae91eca8b5, type: 3}
   shootDamage: 10
   shootPierce: 1
+  shootBounce: 0
   shootEnergy: 25
   shootDelay: 1
-  shotSpread: 0
+  shootSpreadDegree: 3
   leftGrip: {fileID: 2056509775637110985}
   rightGrip: {fileID: 76254527952044967}
   shootSpawnPoint: {fileID: 4257552153560181454}
@@ -294,6 +297,8 @@ MonoBehaviour:
   energyRefil: 33
   recoilAmount: 0.15
   recoilDuration: 0.2
+  modules: []
+  reapplyModules: 0
   lineRendererObject: {fileID: 1999524323328845023}
   laserGradient:
     serializedVersion: 2

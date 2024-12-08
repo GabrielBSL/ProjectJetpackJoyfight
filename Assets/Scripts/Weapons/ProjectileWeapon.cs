@@ -19,7 +19,7 @@ namespace Main.Weapons
                 return false;
             }
 
-            Bullet bulletToShot = PoolingHandler.Queue<Bullet>(this, bullet.gameObject, shootSpawnPoint.position);
+            Bullet bulletToShot = PoolingHandler.Queue<Bullet>(bullet.gameObject, shootSpawnPoint.position, this);
 
             float halfSpread = shootSpreadDegree / 2;
 
@@ -28,6 +28,8 @@ namespace Main.Weapons
 
             bulletToShot.Lifetime = bulletLifetime;
             bulletToShot.Damage = shootDamage;
+            bulletToShot.Pierce = shootPierce;
+            bulletToShot.Bounce = shootBounce;
             bulletToShot.gameObject.SetActive(true);
 
             bulletToShot.TryGetComponent(out Rigidbody2D bulletRigidbody);

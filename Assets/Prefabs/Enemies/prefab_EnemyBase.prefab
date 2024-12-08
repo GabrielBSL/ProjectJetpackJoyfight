@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4353584212216768361}
   - component: {fileID: 4256367266323080325}
   - component: {fileID: 6339269567267203043}
+  - component: {fileID: 3584310603262506429}
   - component: {fileID: 6487645973817711908}
   m_Layer: 9
   m_Name: prefab_EnemyBase
@@ -79,6 +80,18 @@ MonoBehaviour:
   hitMaterial: {fileID: 2100000, guid: 606b86955ea919742adbd0d39615951a, type: 2}
   hitBlinkDuration: 0.075
   deathParticleEffect: {fileID: 1771917325151074903, guid: 67af02622a8718540aa1b2c4cf809951, type: 3}
+--- !u!114 &3584310603262506429
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 897717629275553717}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef35bdff14ab78f4689413960fc4693f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!50 &6487645973817711908
 Rigidbody2D:
   serializedVersion: 4

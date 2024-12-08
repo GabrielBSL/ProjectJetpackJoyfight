@@ -1,13 +1,14 @@
 using System.Collections.Generic;
 
-namespace Main
+namespace Main.Common
 {
     public enum TagsEnum
     {
         CameraBound,
         Ground,
         Player,
-        Enemy
+        Enemy,
+        Drop
     }
 
     public static class Tags

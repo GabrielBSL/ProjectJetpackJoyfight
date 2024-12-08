@@ -11,7 +11,7 @@ namespace Main.UI
     public class HUDUIPanel : MonoBehaviour
     {
         [Header("Crosshair")]
-        [SerializeField] private RectTransform crosshairBorder;
+        [SerializeField] private Image crosshairFrame;
         [SerializeField] private Image crosshairInternImage;
         [SerializeField] private bool autoCrosshair;
 
@@ -31,6 +31,9 @@ namespace Main.UI
         [SerializeField] private Gradient healthBarGradient;
         [SerializeField] private TextMeshProUGUI healthBarText;
 
+        [Header("Currency")]
+        [SerializeField] private TextMeshProUGUI coinsText;
+
         [Header("Bar")]
         [SerializeField] private Image jetpackBar;
         [SerializeField] private Gradient jetpackBarGradient;
@@ -40,9 +43,10 @@ namespace Main.UI
 
         private void Start()
         {
-            crosshairBorder.TryGetComponent(out _crosshairCanvasGroup);
+            crosshairFrame.TryGetComponent(out _crosshairCanvasGroup);
+            coinsText.text = "0";
 
-            if(autoCrosshair)
+            if (autoCrosshair)
             {
                 _crosshairCanvasGroup.alpha = 0;
             }
@@ -55,7 +59,8 @@ namespace Main.UI
             GameEvents.onClosestEnemyPosition += RedirectCrosshair;
             GameEvents.onMainCameraUpdate += ReceiveMainCamera;
             GameEvents.onPlayerHealthUpdate += ReceivePlayerDamageFeedback;
-            GameEvents.onPlayerConsumableUpdate += OnReceivePlayerConsumable;
+            GameEvents.onPlayerConsumableUpdate += ReceivePlayerConsumable;
+            GameEvents.onCoinsUpdate += ReceiveCoinsUpdate;
 
             impulseButton.OnPressed(() => { GameEvents.onImpulseButtonStatus?.Invoke(true); });
             impulseButton.OnReleased(() => { GameEvents.onImpulseButtonStatus?.Invoke(false); });
@@ -71,7 +76,8 @@ namespace Main.UI
             GameEvents.onClosestEnemyPosition -= RedirectCrosshair;
             GameEvents.onMainCameraUpdate -= ReceiveMainCamera;
             GameEvents.onPlayerHealthUpdate -= ReceivePlayerDamageFeedback;
-            GameEvents.onPlayerConsumableUpdate -= OnReceivePlayerConsumable;
+            GameEvents.onPlayerConsumableUpdate -= ReceivePlayerConsumable;
+            GameEvents.onCoinsUpdate -= ReceiveCoinsUpdate;
 
             impulseButton.RemoveActions();
             weaponButton.RemoveActions();
@@ -90,9 +96,11 @@ namespace Main.UI
             weaponEnergyImageBar.fillAmount = currentEnergy / maxEnergy;
         }
 
-        private void SetWeaponChangeIconSprite(Sprite weaponSprite)
+        private void SetWeaponChangeIconSprite(Sprite weaponSprite, Sprite newCrosshairFrame, Sprite newCrosshairIntern)
         {
             weaponButton.SetIcon(weaponSprite);
+            crosshairFrame.sprite = newCrosshairFrame;
+            crosshairInternImage.sprite = newCrosshairIntern;
         }
 
         private void ReceiveMainCamera(Camera camera)
@@ -109,9 +117,14 @@ namespace Main.UI
             healthBarText.text = currentHealth + " / " + maxHealth;
         }
 
-        private void OnReceivePlayerConsumable(Sprite consumableIcon)
+        private void ReceivePlayerConsumable(Sprite consumableIcon)
         {
             itemButton.SetIcon(consumableIcon);
+        }
+
+        private void ReceiveCoinsUpdate(int coins)
+        {
+            coinsText.text = coins.ToString();
         }
 
         private void RedirectCrosshair(bool detected, Vector2 enemyPosition)
@@ -127,7 +140,7 @@ namespace Main.UI
             }
 
             _crosshairCanvasGroup.alpha = 1;
-            crosshairBorder.position = _mainCamera.WorldToScreenPoint(enemyPosition);
+            crosshairFrame.rectTransform.position = _mainCamera.WorldToScreenPoint(enemyPosition);
 
         }
 
@@ -138,7 +151,7 @@ namespace Main.UI
                 return;
             }
 
-            crosshairBorder.position = Mouse.current.position.ReadValue();
+            crosshairFrame.rectTransform.position = Mouse.current.position.ReadValue();
         }
 
         private void SetCrosshairInternImage(Sprite newCrosshair)

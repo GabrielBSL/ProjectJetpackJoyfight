@@ -55,7 +55,7 @@ namespace Main.Enemy.Attack
                 Vector2 pointDirection = GetReferencePosition(transform.position, referenceAngle, i);
                 Vector2 spawnPoint = GetSpawnPoint(pointDirection);
 
-                EnemyBullet spawnedBullet = PoolingHandler.Queue<EnemyBullet>(bullet.gameObject, PoolKey.enemyBullet, spawnPoint);
+                EnemyBullet spawnedBullet = PoolingHandler.Queue<EnemyBullet>(bullet.gameObject, spawnPoint, PoolKey.enemyBullet);
                 spawnedBullet.transform.eulerAngles = new Vector3(0, 0, GetCurrentAngle(referenceAngle, i));
 
                 spawnedBullet.Rb2D().velocity = spawnedBullet.transform.right * bulletSpeed;

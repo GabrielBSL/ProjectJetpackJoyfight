@@ -24,7 +24,7 @@ namespace Main.Weapons
                 return false;
             }
 
-            LineRenderer laserToRenderer = PoolingHandler.Queue<LineRenderer>(this, lineRendererObject.gameObject, shootSpawnPoint.position);       
+            LineRenderer laserToRenderer = PoolingHandler.Queue<LineRenderer>(lineRendererObject.gameObject, shootSpawnPoint.position, this);       
             laserToRenderer.colorGradient = laserGradient;
 
             laserToRenderer.startWidth = 0;
@@ -87,7 +87,7 @@ namespace Main.Weapons
 
             for (int i = 0; i < laserHitPositions.Count; i++)
             {
-                SingleParticleEffect laserHitObject = PoolingHandler.Queue<SingleParticleEffect>(this, laserHitVfx.gameObject, laserHitPositions[i]);
+                SingleParticleEffect laserHitObject = PoolingHandler.Queue<SingleParticleEffect>(laserHitVfx.gameObject, laserHitPositions[i], this);
                 laserHitObject.transform.rotation = Quaternion.LookRotation(laserToRenderer.transform.right * -1, laserToRenderer.transform.up);
 
                 ParticleSystem.MainModule psmain = laserHitObject.ParticleSystem.main;

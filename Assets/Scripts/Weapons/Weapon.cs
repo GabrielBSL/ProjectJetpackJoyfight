@@ -10,10 +10,13 @@ namespace Main.Weapons
     {
         [Header("Graphics")]
         [SerializeField] protected Transform weaponGraphics;
+        [SerializeField] protected Sprite crosshairFrame;
+        [SerializeField] protected Sprite crosshairIntern;
 
         [Header("Shoot")]
         [SerializeField] protected float shootDamage;
         [SerializeField] protected int shootPierce;
+        [SerializeField] protected int shootBounce;
         [SerializeField] protected float shootEnergy;
         [SerializeField] protected float shootDelay;
         [SerializeField] [Range(0, 180)] protected float shootSpreadDegree = 3;
@@ -152,5 +155,7 @@ namespace Main.Weapons
         public Vector3 LeftGrip() { return leftGrip.position; }
         public Vector3 RightGrip() { return rightGrip.position; }
         public SpriteRenderer Sprite() { return _weaponSpriteRenderer; }
+        public Sprite CrosshairFrame() { return crosshairFrame; }
+        public Sprite CrosshairIntern() { return crosshairIntern; }
     }
 }

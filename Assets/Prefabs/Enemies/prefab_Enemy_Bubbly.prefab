@@ -434,11 +434,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8411088296339924, guid: a1b7dd786ad66d8498e8ebcea594ec67, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -6.87
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 8411088296339924, guid: a1b7dd786ad66d8498e8ebcea594ec67, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -6
+      value: 3.4
       objectReference: {fileID: 0}
     - target: {fileID: 8411088296339924, guid: a1b7dd786ad66d8498e8ebcea594ec67, type: 3}
       propertyPath: m_LocalPosition.z
@@ -476,10 +476,82 @@ PrefabInstance:
       propertyPath: m_Name
       value: prefab_Enemy_Bubbly
       objectReference: {fileID: 0}
+    - target: {fileID: 897717629275553717, guid: a1b7dd786ad66d8498e8ebcea594ec67, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
     - target: {fileID: 2476750674196010186, guid: a1b7dd786ad66d8498e8ebcea594ec67, type: 3}
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: 4d2fa8e6a17776140885bc5b8a3f3872, type: 2}
+    - target: {fileID: 3584310603262506429, guid: a1b7dd786ad66d8498e8ebcea594ec67, type: 3}
+      propertyPath: burstMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3584310603262506429, guid: a1b7dd786ad66d8498e8ebcea594ec67, type: 3}
+      propertyPath: dropChance
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3584310603262506429, guid: a1b7dd786ad66d8498e8ebcea594ec67, type: 3}
+      propertyPath: pushForceMax
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3584310603262506429, guid: a1b7dd786ad66d8498e8ebcea594ec67, type: 3}
+      propertyPath: pushForceMin
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3584310603262506429, guid: a1b7dd786ad66d8498e8ebcea594ec67, type: 3}
+      propertyPath: maxForceColor.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3584310603262506429, guid: a1b7dd786ad66d8498e8ebcea594ec67, type: 3}
+      propertyPath: maxForceColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3584310603262506429, guid: a1b7dd786ad66d8498e8ebcea594ec67, type: 3}
+      propertyPath: maxForceColor.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3584310603262506429, guid: a1b7dd786ad66d8498e8ebcea594ec67, type: 3}
+      propertyPath: maxForceColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3584310603262506429, guid: a1b7dd786ad66d8498e8ebcea594ec67, type: 3}
+      propertyPath: minForceColor.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3584310603262506429, guid: a1b7dd786ad66d8498e8ebcea594ec67, type: 3}
+      propertyPath: minForceColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3584310603262506429, guid: a1b7dd786ad66d8498e8ebcea594ec67, type: 3}
+      propertyPath: minForceColor.g
+      value: 0.9538098
+      objectReference: {fileID: 0}
+    - target: {fileID: 3584310603262506429, guid: a1b7dd786ad66d8498e8ebcea594ec67, type: 3}
+      propertyPath: minForceColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3584310603262506429, guid: a1b7dd786ad66d8498e8ebcea594ec67, type: 3}
+      propertyPath: drops.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3584310603262506429, guid: a1b7dd786ad66d8498e8ebcea594ec67, type: 3}
+      propertyPath: drops.Array.data[0].drop
+      value: 
+      objectReference: {fileID: 8048472515198438036, guid: 458bb2d2fdf33584a87306e19e28ea9d, type: 3}
+    - target: {fileID: 3584310603262506429, guid: a1b7dd786ad66d8498e8ebcea594ec67, type: 3}
+      propertyPath: drops.Array.data[0].amountMax
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3584310603262506429, guid: a1b7dd786ad66d8498e8ebcea594ec67, type: 3}
+      propertyPath: drops.Array.data[0].amountMin
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3584310603262506429, guid: a1b7dd786ad66d8498e8ebcea594ec67, type: 3}
+      propertyPath: drops.Array.data[0].dropChance
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4256367266323080325, guid: a1b7dd786ad66d8498e8ebcea594ec67, type: 3}
       propertyPath: maxHealth
       value: 20
@@ -528,10 +600,10 @@ PrefabInstance:
       addedObject: {fileID: 5709167273477577897}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 897717629275553717, guid: a1b7dd786ad66d8498e8ebcea594ec67, type: 3}
-      insertIndex: 4
+      insertIndex: 5
       addedObject: {fileID: 1442466914606400193}
     - targetCorrespondingSourceObject: {fileID: 897717629275553717, guid: a1b7dd786ad66d8498e8ebcea594ec67, type: 3}
-      insertIndex: 5
+      insertIndex: 6
       addedObject: {fileID: 7588441702923491624}
     - targetCorrespondingSourceObject: {fileID: 897717629275553717, guid: a1b7dd786ad66d8498e8ebcea594ec67, type: 3}
       insertIndex: -1
@@ -559,7 +631,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ff628fa64536484992e3497e4e348de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 4
+  speed: 2
   initialMoveAngle: 45
   distanceFromColliderCenter: 0.525
   overlapBoxSize: 0.05

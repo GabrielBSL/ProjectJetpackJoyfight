@@ -28,7 +28,7 @@ namespace Utils.Objects
         private static GameObject _poolParent;
 
         //Create the queue, instantate the passed object, save the instantiated object and returns the requested component T (Private)
-        public static T Queue<T>(Component caller, GameObject prefabToPool, Vector3 position) where T : Component
+        public static T Queue<T>(GameObject prefabToPool, Vector3 position, Component caller) where T : Component
         {
             (Component, GameObject) key = (caller, prefabToPool);
 
@@ -59,7 +59,7 @@ namespace Utils.Objects
         }
 
         //Create the queue, instantate the passed object, save the instantiated object and returns the requested component T (Public)
-        public static T Queue<T>(GameObject prefabToPool, PoolKey key, Vector3 position) where T : Component
+        public static T Queue<T>(GameObject prefabToPool, Vector3 position, PoolKey key) where T : Component
         {
             if (!_publicQueue.ContainsKey((prefabToPool, key)))
             {
@@ -88,7 +88,7 @@ namespace Utils.Objects
         }
 
         //Create the stack, instantate the passed object, save the instantiated object and returns the requested component T (Private)
-        public static T Stack<T>(Component caller, GameObject prefabToPool, Vector3 position) where T : Component
+        public static T Stack<T>(GameObject prefabToPool, Vector3 position, Component caller) where T : Component
         {
             (Component, GameObject) key = (caller, prefabToPool);
 
@@ -119,7 +119,7 @@ namespace Utils.Objects
         }
 
         //Create the stack, instantate the passed object, save the instantiated object and returns the requested component T (Public)
-        public static T Stack<T>(GameObject prefabToPool, PoolKey key, Vector3 position) where T : Component
+        public static T Stack<T>(GameObject prefabToPool, Vector3 position, PoolKey key) where T : Component
         {
             if (!_publicStack.ContainsKey((prefabToPool, key)))
             {

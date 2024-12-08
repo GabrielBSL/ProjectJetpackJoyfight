@@ -1651,6 +1651,7 @@ GameObject:
   - component: {fileID: 1232087279}
   - component: {fileID: 3312666939408014540}
   - component: {fileID: 3071782545764941031}
+  - component: {fileID: 4113166363800583465}
   - component: {fileID: 8261381971890760852}
   - component: {fileID: 1232087273}
   - component: {fileID: 1232087275}
@@ -1659,7 +1660,7 @@ GameObject:
   - component: {fileID: 1232087274}
   m_Layer: 7
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1701,6 +1702,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 02057ca6efcf5cb4d866230020f39b5f, type: 2}
   consumable: {fileID: 11400000, guid: ba7f71082cc3ca7479231b487b45e40d, type: 2}
   reapplyModules: 0
+  detectConsumable: 0
   onCharacterFlip:
     m_PersistentCalls:
       m_Calls: []
@@ -1825,6 +1827,8 @@ MonoBehaviour:
   leftHandTarget: {fileID: 1185520230}
   rightHandTarget: {fileID: 1448786362}
   detectionRadius: 22.5
+  detectionHorizontal: 23.3
+  detectionVertical: 10
   enemyLayerMask:
     serializedVersion: 2
     m_Bits: 512
@@ -1895,6 +1899,18 @@ MonoBehaviour:
   notDetectedColor: {r: 1, g: 1, b: 0, a: 1}
   detectedColor: {r: 1, g: 0, b: 0, a: 1}
   detectionBoxSize: {x: 0.2, y: 0.1}
+--- !u!114 &4113166363800583465
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7809492108683266090}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4de74de41b19154c86fbf88a14372b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &8261381971890760852
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2023,7 +2039,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.2, y: 1.8}
+  m_Size: {x: 0.3, y: 1.8}
   m_EdgeRadius: 0
 --- !u!50 &8390555896502239304
 Rigidbody2D:

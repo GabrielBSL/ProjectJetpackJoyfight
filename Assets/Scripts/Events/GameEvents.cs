@@ -36,9 +36,9 @@ namespace Main.Events
 
         /// <summary>
         /// Passes the sprite of the current weapon
-        /// (Weapon sprite)
+        /// (Weapon sprite, Crosshair frame, Crosshair intern)
         /// </summary>
-        public static Action<Sprite> onWeaponSwitchUpdate;
+        public static Action<Sprite, Sprite, Sprite> onWeaponSwitchUpdate;
 
         /// <summary>
         /// (if any enemy was detected, enemy transform.position)
@@ -65,5 +65,15 @@ namespace Main.Events
         /// (current health, max health)
         /// </summary>
         public static Action<float, float> onPlayerHealthUpdate;
+
+        /// <summary>
+        /// (amount of coins to add)
+        /// </summary>
+        public static Action<int> onAddCoins;
+
+        /// <summary>
+        /// (current amount of coins the player have)
+        /// </summary>
+        public static Action<int> onCoinsUpdate;
     }
 }

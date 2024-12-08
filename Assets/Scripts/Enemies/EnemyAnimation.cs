@@ -108,7 +108,7 @@ namespace Main.Enemy
 
         private void ReceiveDeathConfirmation()
         {
-            var deathEffect = PoolingHandler.Queue<SingleParticleEffect>(deathParticleEffect.gameObject, PoolKey.enemyDeathEffect, transform.position);
+            var deathEffect = PoolingHandler.Queue<SingleParticleEffect>(deathParticleEffect.gameObject, transform.position, PoolKey.enemyDeathEffect);
             deathEffect.Play();
         }
 

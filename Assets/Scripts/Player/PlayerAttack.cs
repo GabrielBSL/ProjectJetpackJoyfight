@@ -76,7 +76,7 @@ namespace Main.Player
         private void Start()
         {
             GameEvents.onCameraFollowUpdate?.Invoke(cameraFocusPoint);
-            GameEvents.onWeaponSwitchUpdate?.Invoke(weapons[0].Sprite().sprite);
+            GameEvents.onWeaponSwitchUpdate?.Invoke(weapons[0].Sprite().sprite, weapons[0].CrosshairFrame(), weapons[0].CrosshairIntern());
         }
 
         private void Update()
@@ -200,8 +200,10 @@ namespace Main.Player
                 _currentWeaponIndex = 0;
             }
 
-            weapons[_currentWeaponIndex].gameObject.SetActive(true);
-            GameEvents.onWeaponSwitchUpdate?.Invoke(weapons[_currentWeaponIndex].Sprite().sprite);
+            Weapon currentWeapon = weapons[_currentWeaponIndex];
+
+            currentWeapon.gameObject.SetActive(true);
+            GameEvents.onWeaponSwitchUpdate?.Invoke(currentWeapon.Sprite().sprite, currentWeapon.CrosshairFrame(), currentWeapon.CrosshairIntern());
         }
 
         private void InvokeFocusAngleToController(float angle) 

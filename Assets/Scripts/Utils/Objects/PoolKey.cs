@@ -4,5 +4,6 @@ namespace Utils.Objects
     {
         enemyBullet,
         enemyDeathEffect,
+        coin,
     }
 }
