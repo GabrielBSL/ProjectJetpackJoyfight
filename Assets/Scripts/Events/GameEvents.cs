@@ -35,6 +35,16 @@ namespace Main.Events
         public static Action onUseConsumableCommand;
 
         /// <summary>
+        /// Informs when the player pressed the "ability" button
+        /// </summary>
+        public static Action onUseAbilityCommand;
+
+        /// <summary>
+        /// Informs the current cooldown timer divided by the ability cooldown
+        /// </summary>
+        public static Action<float> onAbilityCooldown;
+
+        /// <summary>
         /// Passes the sprite of the current weapon
         /// (Weapon sprite, Crosshair frame, Crosshair intern)
         /// </summary>
@@ -60,6 +70,11 @@ namespace Main.Events
         /// (consumable sprite)
         /// </summary>
         public static Action<Sprite> onPlayerConsumableUpdate;
+
+        /// <summary>
+        /// (ability sprite)
+        /// </summary>
+        public static Action<Sprite> onPlayerAbilityUpdate;
 
         /// <summary>
         /// (current health, max health)

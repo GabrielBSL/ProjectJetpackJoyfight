@@ -55,7 +55,15 @@ namespace Main.Player
         private float _currentDashDirection;
         private float _currentJetpackFuel;
 
-        private float _horizontalSpeedBonus = 1;
+        private float _verticalSpeedBonusMultiplier = 1;
+        private float _minimalVerticalSpeedBonusMultiplier = .2f;
+        private float _verticalSpeedBonusAddtive = 0;
+        private float _minimalVerticalSpeedBonusAddtive;
+
+        private float _horizontalSpeedBonusMultiplier = 1;
+        private float _minimalHorizontalSpeedBonusMultiplier = .2f;
+        private float _horizontalSpeedBonusAddtive = 0;
+        private float _minimalHorizontalSpeedBonusAddtive;
 
         private bool _isFloating;
         private bool _isOnGround;
@@ -76,6 +84,7 @@ namespace Main.Player
             verticalInput.canceled += _ => TranslateVerticalInput(false);
 
             _currentJetpackFuel = jetpackFuelSize;
+            _minimalHorizontalSpeedBonusAddtive = -maxHorizontalSpeed * .75f;
         }
 
         private void OnEnable()
@@ -143,7 +152,7 @@ namespace Main.Player
             //O resultado disso é um movimento mais natural do personagem
             float directionReference = _horizontalDirection;
 
-            float targetSpeed = directionReference * maxHorizontalSpeed * _horizontalSpeedBonus;
+            float targetSpeed = directionReference * (maxHorizontalSpeed + _horizontalSpeedBonusAddtive) * _horizontalSpeedBonusMultiplier;
             float speedDifference = targetSpeed - rb2d.velocity.x;
             float accelerationRate = Mathf.Sign(rb2d.velocity.x) == MathF.Sign(targetSpeed) && targetSpeed != 0
                 ? horizontalAccelerationSpeed
@@ -164,7 +173,7 @@ namespace Main.Player
                 {
                     _currentJetpackFuel = Mathf.Max(_currentJetpackFuel - (jetpackWastePerSec * Time.fixedDeltaTime), 0); 
 
-                    float targetSpeed = maxUpperSpeed;
+                    float targetSpeed = (maxUpperSpeed + _verticalSpeedBonusAddtive) * _verticalSpeedBonusMultiplier;
                     float speedDifference = targetSpeed - rb2d.velocity.y;
 
                     rb2d.AddForce(Vector2.up * (floatingAcceleration * speedDifference));
@@ -247,10 +256,15 @@ namespace Main.Player
             }
         }
 
-        public void AddHorizontalSpeedBonus(float value)
+        public void AddVerticalSpeedBonusMultiplier(float value)
         {
-            _horizontalSpeedBonus = Mathf.Max(0, _horizontalSpeedBonus + value);
-            _controller.onMaxSpeedUpdate?.Invoke(maxHorizontalSpeed * _horizontalSpeedBonus);
+            _verticalSpeedBonusMultiplier = Mathf.Max(_minimalVerticalSpeedBonusMultiplier, _verticalSpeedBonusMultiplier + value);
+        }
+
+        public void AddHorizontalSpeedBonusMultiplier(float value)
+        {
+            _horizontalSpeedBonusMultiplier = Mathf.Max(_minimalHorizontalSpeedBonusMultiplier, _horizontalSpeedBonusMultiplier + value);
+            _controller.onMaxSpeedUpdate?.Invoke((maxHorizontalSpeed + _horizontalSpeedBonusAddtive) * _horizontalSpeedBonusMultiplier);
         }
     }
 }

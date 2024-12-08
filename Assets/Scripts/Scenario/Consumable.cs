@@ -2,14 +2,14 @@ using Main.Effects;
 using Main.Player;
 using UnityEngine;
 
-namespace Main.Consumables
+namespace Main.Scenario
 {
     [CreateAssetMenu(menuName = "Custom/Consumable", fileName = "scrObj_Consumable")]
     public class Consumable : ScriptableObject
     {
-        [SerializeField] private string _name;
-        [SerializeField] private string _description;
-        [SerializeField] private Sprite _icon;
+        [SerializeField] private string consumableName;
+        [SerializeField] private string description;
+        [SerializeField] private Sprite icon;
         [SerializeField] private Effect[] effects;
 
         public void Consume(PlayerController player)
@@ -20,8 +20,8 @@ namespace Main.Consumables
             }
         }
 
-        public string Name() { return _name; }
-        public string Description() { return _description; }
-        public Sprite Icon { get { return _icon; } }
+        public string Name { get { return consumableName; } }
+        public string Description { get { return description; } }
+        public Sprite Icon { get { return icon; } }
     }
 }

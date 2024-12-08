@@ -13,6 +13,8 @@ namespace Main.Scenario
 
         [Header("Behavior")]
         [SerializeField] private float horizontalDeaceleration;
+        [SerializeField] private float maxVerticalFallVelocity = -10f;
+        [SerializeField] private float groundDistance = .5f;
 
         private Rigidbody2D _rb2d;
         private bool _picked;
@@ -32,7 +34,7 @@ namespace Main.Scenario
                     newXVelocity = 0;
                 }
 
-                _rb2d.velocity = new Vector2(newXVelocity, _rb2d.velocity.y);
+                _rb2d.velocity = new Vector2(newXVelocity, Mathf.Max(_rb2d.velocity.y, maxVerticalFallVelocity));
             }
         }
 
@@ -49,9 +51,35 @@ namespace Main.Scenario
             gameObject.SetActive(false);
         }
 
+        private void OnTriggerEnter2D(Collider2D collision)
+        {
+            if(!collision.CompareTag(Tags.Tag(TagsEnum.Ground)))
+            {
+                return;
+            }
+
+            Vector3 dropReferencePoint = transform.position + new Vector3(0, groundDistance);
+            Vector3 collisionPoint = collision.ClosestPoint(dropReferencePoint);
+
+            if(collisionPoint.y > transform.position.y)
+            {
+                return;
+            }
+
+            transform.position = new Vector3(transform.position.x, collisionPoint.y + groundDistance);
+            _rb2d.constraints = RigidbodyConstraints2D.FreezeAll;
+        }
+
         public Rigidbody2D RB2D()
         {
             return _rb2d;
+        }
+
+        private void OnDrawGizmos()
+        {
+            Gizmos.color = Color.yellow;
+
+            Gizmos.DrawLine(transform.position, transform.position - new Vector3(0, groundDistance));
         }
     }
 }

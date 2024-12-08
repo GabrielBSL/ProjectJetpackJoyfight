@@ -20,17 +20,17 @@ namespace Main.Modules.Player
 
             if(_playerMovement != null)
             {
-                _playerMovement.AddHorizontalSpeedBonus(speedMultiplierAdd);
+                _playerMovement.AddHorizontalSpeedBonusMultiplier(speedMultiplierAdd);
             }
         }
-        public override void DettachPlayer()
+        public override void DetachPlayer()
         {
             if (_playerMovement != null)
             {
-                _playerMovement.AddHorizontalSpeedBonus(-speedMultiplierAdd);
+                _playerMovement.AddHorizontalSpeedBonusMultiplier(-speedMultiplierAdd);
             }
 
-            base.DettachPlayer();
+            base.DetachPlayer();
         }
     }
 }

@@ -11,7 +11,7 @@ namespace Main.Modules
         {
             AttachedPlayer = playerController;
         }
-        public virtual void DettachPlayer()
+        public virtual void DetachPlayer()
         {
             AttachedPlayer = null;
         }

@@ -18,8 +18,12 @@ namespace Main.UI
         [Header("Action Buttons")]
         [SerializeField] private UIButton impulseButton;
         [SerializeField] private UIButton weaponButton;
-        [SerializeField] private UIButton specialButton;
+        [SerializeField] private UIButton abilityButton;
         [SerializeField] private UIButton itemButton;
+
+        [Header("Ability")]
+        [SerializeField] private Image rechargeBarImage;
+        [SerializeField] private Gradient rechargeGradient;
 
         [Header("Energy Bar")]
         [SerializeField] private Image weaponEnergyImageBar;
@@ -45,6 +49,7 @@ namespace Main.UI
         {
             crosshairFrame.TryGetComponent(out _crosshairCanvasGroup);
             coinsText.text = "0";
+            rechargeBarImage.gameObject.SetActive(false);
 
             if (autoCrosshair)
             {
@@ -60,12 +65,15 @@ namespace Main.UI
             GameEvents.onMainCameraUpdate += ReceiveMainCamera;
             GameEvents.onPlayerHealthUpdate += ReceivePlayerDamageFeedback;
             GameEvents.onPlayerConsumableUpdate += ReceivePlayerConsumable;
+            GameEvents.onPlayerAbilityUpdate += ReceivePlayerAbility;
+            GameEvents.onAbilityCooldown += ReceiveAbilityCooldown;
             GameEvents.onCoinsUpdate += ReceiveCoinsUpdate;
 
             impulseButton.OnPressed(() => { GameEvents.onImpulseButtonStatus?.Invoke(true); });
             impulseButton.OnReleased(() => { GameEvents.onImpulseButtonStatus?.Invoke(false); });
 
             weaponButton.OnPressed(() => { GameEvents.onWeaponSwitchCommand?.Invoke(); });
+            abilityButton.OnPressed(() => { GameEvents.onUseAbilityCommand?.Invoke(); });
             itemButton.OnPressed(() => { GameEvents.onUseConsumableCommand?.Invoke(); });
         }
 
@@ -77,6 +85,8 @@ namespace Main.UI
             GameEvents.onMainCameraUpdate -= ReceiveMainCamera;
             GameEvents.onPlayerHealthUpdate -= ReceivePlayerDamageFeedback;
             GameEvents.onPlayerConsumableUpdate -= ReceivePlayerConsumable;
+            GameEvents.onPlayerAbilityUpdate -= ReceivePlayerAbility;
+            GameEvents.onAbilityCooldown -= ReceiveAbilityCooldown;
             GameEvents.onCoinsUpdate -= ReceiveCoinsUpdate;
 
             impulseButton.RemoveActions();
@@ -120,6 +130,24 @@ namespace Main.UI
         private void ReceivePlayerConsumable(Sprite consumableIcon)
         {
             itemButton.SetIcon(consumableIcon);
+        }
+
+        private void ReceivePlayerAbility(Sprite abilityIcon)
+        {
+            abilityButton.SetIcon(abilityIcon);
+        }
+
+        private void ReceiveAbilityCooldown(float value)
+        {
+            if(value == 1)
+            {
+                rechargeBarImage.gameObject.SetActive(false);
+                return;
+            }
+
+            rechargeBarImage.gameObject.SetActive(true);
+            rechargeBarImage.fillAmount = (1 - value);
+            rechargeBarImage.color = rechargeGradient.Evaluate(value);
         }
 
         private void ReceiveCoinsUpdate(int coins)
