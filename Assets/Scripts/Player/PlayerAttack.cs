@@ -2,6 +2,7 @@ using Main.Events;
 using Main.Weapons;
 using System.Collections.Generic;
 using UnityEngine;
+using Utils.Graphics;
 
 namespace Main.Player
 {
@@ -140,9 +141,7 @@ namespace Main.Player
                 Vector2 direction = (enemy.transform.position - shouderPoint.position).normalized;
                 float distance = Vector2.Distance(shouderPoint.position, enemy.transform.position);
 
-                RaycastHit2D hit = Physics2D.Raycast(shouderPoint.position, direction, distance, obstacleLayerMask);
-                Debug.DrawLine(shouderPoint.position, enemy.transform.position, hit ? Color.red : Color.green);
-
+                bool hit = Physics2DDrawer.Raycast(shouderPoint.position, direction, distance, obstacleLayerMask, Color.red, Color.green);
                 if (hit) 
                 {
                     continue;

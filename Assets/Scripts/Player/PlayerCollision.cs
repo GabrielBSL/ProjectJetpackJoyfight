@@ -37,7 +37,7 @@ namespace Main.Player
         private void DetectGround()
         {
             _detectionBoxCenter = (Vector2)_boxCollider.bounds.center - _detectionBoxYOffset;
-            bool groundDetected = Drawer2D.OverlapBox(_detectionBoxCenter, detectionBoxSize, groundLayer, notDetectedColor, detectedColor);
+            bool groundDetected = Physics2DDrawer.OverlapBox(_detectionBoxCenter, detectionBoxSize, groundLayer, notDetectedColor, detectedColor);
 
             _controller.onGround?.Invoke(groundDetected);
         }

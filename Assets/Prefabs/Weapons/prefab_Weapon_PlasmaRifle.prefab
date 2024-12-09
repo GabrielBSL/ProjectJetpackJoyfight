@@ -178,6 +178,9 @@ MonoBehaviour:
   bullet: {fileID: 6286817542949759371, guid: 8dea5475b02b62b4498d89884726dc8c, type: 3}
   bulletLifetime: 1.5
   bulletSpeed: 60
+  bulletAcceleration: 0
+  bulletTopSpeed: 0
+  bulletSeekInfo: {fileID: 0}
 --- !u!4 &8777319217652377889 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4268518679299523643, guid: 2da59580b95282042b68a5143a5722fd, type: 3}

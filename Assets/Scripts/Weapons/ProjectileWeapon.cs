@@ -1,3 +1,4 @@
+using Main.Data;
 using Main.Scenario;
 using UnityEngine;
 using Utils.Objects;
@@ -11,6 +12,11 @@ namespace Main.Weapons
         [SerializeField] private Bullet bullet;
         [SerializeField] private float bulletLifetime;
         [SerializeField] private float bulletSpeed;
+
+        [Header("Special Properties")]
+        [SerializeField] private float bulletAcceleration;
+        [SerializeField] private float bulletTopSpeed;
+        [SerializeField] private BulletSeekInfo bulletSeekInfo;
 
         protected override bool Shoot()
         {
@@ -30,6 +36,9 @@ namespace Main.Weapons
             bulletToShot.Damage = shootDamage;
             bulletToShot.Pierce = shootPierce;
             bulletToShot.Bounce = shootBounce;
+            bulletToShot.Acceleration = bulletAcceleration;
+            bulletToShot.TopSpeed = bulletTopSpeed;
+            bulletToShot.SeekInfo = bulletSeekInfo;
             bulletToShot.gameObject.SetActive(true);
 
             bulletToShot.TryGetComponent(out Rigidbody2D bulletRigidbody);

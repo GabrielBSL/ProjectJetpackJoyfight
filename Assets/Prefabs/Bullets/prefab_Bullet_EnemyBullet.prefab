@@ -186,8 +186,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7325c05f3d3ef44d84b2356b98daf5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyTags: 02000000
-  obstacleTags: 01000000
+  enemyLayerMasks:
+    serializedVersion: 2
+    m_Bits: 0
+  obstacleLayerMasks:
+    serializedVersion: 2
+    m_Bits: 0
+  showGizmos: 0
 --- !u!58 &7761876758696319952
 CircleCollider2D:
   m_ObjectHideFlags: 0
