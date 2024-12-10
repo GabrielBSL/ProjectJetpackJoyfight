@@ -78,7 +78,7 @@ namespace Main.Player
         private void Start()
         {
             GameEvents.onCameraFollowUpdate?.Invoke(cameraFocusPoint);
-            GameEvents.onWeaponSwitchUpdate?.Invoke(weapons[0].Sprite().sprite, weapons[0].CrosshairFrame(), weapons[0].CrosshairIntern());
+            GameEvents.onWeaponSwitchUpdate?.Invoke(weapons[0].Icon(), weapons[0].CrosshairFrame(), weapons[0].CrosshairIntern());
         }
 
         private void Update()
@@ -204,7 +204,7 @@ namespace Main.Player
             Weapon currentWeapon = weapons[_currentWeaponIndex];
 
             currentWeapon.gameObject.SetActive(true);
-            GameEvents.onWeaponSwitchUpdate?.Invoke(currentWeapon.Sprite().sprite, currentWeapon.CrosshairFrame(), currentWeapon.CrosshairIntern());
+            GameEvents.onWeaponSwitchUpdate?.Invoke(currentWeapon.Icon(), currentWeapon.CrosshairFrame(), currentWeapon.CrosshairIntern());
         }
 
         private void InvokeFocusAngleToController(float angle) 
@@ -255,7 +255,7 @@ namespace Main.Player
 
         private void ReceivePlayerRenderUpdate(bool renderStatus)
         {
-            weapons[_currentWeaponIndex].Sprite().enabled = renderStatus;
+            weapons[_currentWeaponIndex].Renderer().enabled = renderStatus;
         }
 
         private void OnDrawGizmos()

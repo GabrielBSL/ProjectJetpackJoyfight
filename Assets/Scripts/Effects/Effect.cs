@@ -9,5 +9,10 @@ namespace Main.Effects
         {
 
         }
+
+        public virtual void RemoveEffect(PlayerController player) 
+        {
+            
+        }
     }
 }

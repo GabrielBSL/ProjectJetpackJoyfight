@@ -6,6 +6,8 @@ namespace Main.Scenario
 {
     public class Interactable : MonoBehaviour
     {
+
+
         public virtual void Highlight()
         {
 

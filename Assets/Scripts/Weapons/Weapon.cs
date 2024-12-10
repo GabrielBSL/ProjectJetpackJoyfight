@@ -1,15 +1,23 @@
+using Main.Enums;
 using Main.Events;
 using Main.Modules;
 using Main.Player;
+using Main.Scenario;
 using System.Collections.Generic;
 using UnityEngine;
 
 namespace Main.Weapons
 {
-    public class Weapon : MonoBehaviour
+    public class Weapon : MonoBehaviour, PickupItem
     {
+        [Header("Description")]
+        [SerializeField] protected string weaponName;
+        [SerializeField] protected string weaponDescription;
+        [SerializeField] protected Rarity weaponRarity;
+        [SerializeField] protected Pools weaponPool;
+
         [Header("Graphics")]
-        [SerializeField] protected Transform weaponGraphics;
+        [SerializeField] protected SpriteRenderer weaponGraphics;
         [SerializeField] protected Transform weaponShouderPoint;
         [SerializeField] protected Sprite crosshairFrame;
         [SerializeField] protected Sprite crosshairIntern;
@@ -53,13 +61,15 @@ namespace Main.Weapons
         protected PlayerAttack _playerAttack;
         protected SpriteRenderer _weaponSpriteRenderer;
 
+        private PickupType _pickupType = PickupType.weapon;
+
         private void Reset()
         {
-            weaponGraphics = transform.GetChild(0);
+            transform.GetChild(0).TryGetComponent(out weaponGraphics);
             weaponShouderPoint = transform.GetChild(1);
-            leftGrip = weaponGraphics.GetChild(1);
-            rightGrip = weaponGraphics.GetChild(2);
-            shootSpawnPoint = weaponGraphics.GetChild(0);
+            leftGrip = weaponGraphics.transform.GetChild(1);
+            rightGrip = weaponGraphics.transform.GetChild(2);
+            shootSpawnPoint = weaponGraphics.transform.GetChild(0);
         }
 
         protected virtual void Awake()
@@ -116,9 +126,9 @@ namespace Main.Weapons
         {
             foreach (WeaponModule module in modules)
             {
-                if(module.AttachedWeapon != null)
+                if(module.Attached)
                 {
-                    module.DetachWeapon();
+                    module.DetachWeapon(this);
                 }
                 module.AttachWeapon(this);
             }
@@ -154,11 +164,21 @@ namespace Main.Weapons
             spreadBonus = Mathf.Max(0, spreadBonus + _spread);
         }
 
+        public void Pick(PlayerController player)
+        {
+        }
+
         public Transform ShouderPoint() {  return weaponShouderPoint; }
         public Vector3 LeftGrip() { return leftGrip.position; }
         public Vector3 RightGrip() { return rightGrip.position; }
-        public SpriteRenderer Sprite() { return _weaponSpriteRenderer; }
         public Sprite CrosshairFrame() { return crosshairFrame; }
         public Sprite CrosshairIntern() { return crosshairIntern; }
+        public string Name() { return weaponName; }
+        public string Description() { return weaponDescription; }
+        public Sprite Icon() { return weaponGraphics.sprite; }
+        public PickupType Type() { return _pickupType; }
+        public Pools Pool() { return weaponPool; }
+        public Rarity Rarity() { return weaponRarity; }
+        public SpriteRenderer Renderer() { return weaponGraphics; }
     }
 }

@@ -51,11 +51,11 @@ namespace Main.Player
         {
             if(consumable != null)
             {
-                GameEvents.onPlayerConsumableUpdate?.Invoke(consumable?.Icon);
+                GameEvents.onPlayerConsumableUpdate?.Invoke(consumable?.Icon());
             }
             if(ability != null)
             {
-                GameEvents.onPlayerAbilityUpdate?.Invoke(ability?.Icon);
+                GameEvents.onPlayerAbilityUpdate?.Invoke(ability?.Icon());
             }
         }
 
@@ -81,13 +81,13 @@ namespace Main.Player
             if(detectConsumable)
             {
                 detectConsumable = false;
-                GameEvents.onPlayerConsumableUpdate?.Invoke(consumable?.Icon);
+                GameEvents.onPlayerConsumableUpdate?.Invoke(consumable?.Icon());
             }
 
             if (detectAbility)
             {
                 detectAbility = false;
-                GameEvents.onPlayerAbilityUpdate?.Invoke(ability?.Icon);
+                GameEvents.onPlayerAbilityUpdate?.Invoke(ability?.Icon());
             }
         }
 
@@ -95,9 +95,9 @@ namespace Main.Player
         {
             foreach (PlayerModule module in modules)
             {
-                if (module.AttachedPlayer != null)
+                if (module.Attached)
                 {
-                    module.DetachPlayer();
+                    module.DetachPlayer(this);
                 }
                 module.AttachPlayer(this);
             }

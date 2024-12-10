@@ -1,21 +1,17 @@
-using System.Collections;
-using System.Collections.Generic;
+using Main.Enums;
+using Main.Player;
 using UnityEngine;
 
 namespace Main.Scenario
 {
-    public class PickupItem : MonoBehaviour
+    public interface PickupItem
     {
-        // Start is called before the first frame update
-        void Start()
-        {
-
-        }
-
-        // Update is called once per frame
-        void Update()
-        {
-
-        }
+        public string Name();
+        public string Description();
+        public Sprite Icon();
+        public PickupType Type();
+        public Pools Pool();
+        public Rarity Rarity();
+        public void Pick(PlayerController player);
     }
 }

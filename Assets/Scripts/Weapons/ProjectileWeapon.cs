@@ -45,12 +45,12 @@ namespace Main.Weapons
             bulletRigidbody.velocity = bulletToShot.transform.up * bulletSpeed;
 
             TweenHandler.StopTween(recoilTween);
-            weaponGraphics.localPosition = Vector3.zero;
+            weaponGraphics.transform.localPosition = Vector3.zero;
 
             recoilTween = TweenHandler.TweenFloat(recoilAmount, 0, recoilDuration,
             onUpdate: (float value) =>
             {
-                weaponGraphics.localPosition = Vector2.right * -1 * transform.localScale.y * value;
+                weaponGraphics.transform.localPosition = Vector2.right * -1 * transform.localScale.y * value;
             });
 
             return true;
