@@ -10,6 +10,7 @@ namespace Main.Weapons
     {
         [Header("Graphics")]
         [SerializeField] protected Transform weaponGraphics;
+        [SerializeField] protected Transform weaponShouderPoint;
         [SerializeField] protected Sprite crosshairFrame;
         [SerializeField] protected Sprite crosshairIntern;
 
@@ -55,6 +56,7 @@ namespace Main.Weapons
         private void Reset()
         {
             weaponGraphics = transform.GetChild(0);
+            weaponShouderPoint = transform.GetChild(1);
             leftGrip = weaponGraphics.GetChild(1);
             rightGrip = weaponGraphics.GetChild(2);
             shootSpawnPoint = weaponGraphics.GetChild(0);
@@ -152,6 +154,7 @@ namespace Main.Weapons
             spreadBonus = Mathf.Max(0, spreadBonus + _spread);
         }
 
+        public Transform ShouderPoint() {  return weaponShouderPoint; }
         public Vector3 LeftGrip() { return leftGrip.position; }
         public Vector3 RightGrip() { return rightGrip.position; }
         public SpriteRenderer Sprite() { return _weaponSpriteRenderer; }

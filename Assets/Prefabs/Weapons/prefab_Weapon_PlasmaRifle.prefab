@@ -92,6 +92,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: prefab_Weapon_PlasmaRifle
       objectReference: {fileID: 0}
+    - target: {fileID: 3662977063190104182, guid: 2da59580b95282042b68a5143a5722fd, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3662977063190104182, guid: 2da59580b95282042b68a5143a5722fd, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3662977063190104182, guid: 2da59580b95282042b68a5143a5722fd, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3662977063190104182, guid: 2da59580b95282042b68a5143a5722fd, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3662977063190104182, guid: 2da59580b95282042b68a5143a5722fd, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4268518679299523643, guid: 2da59580b95282042b68a5143a5722fd, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -157,6 +177,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   weaponGraphics: {fileID: 8777319217652377889}
+  weaponShouderPoint: {fileID: 8081177882069312876}
   crosshairFrame: {fileID: 21300000, guid: e7e80d39e3e102147a3be13caa7cd3d7, type: 3}
   crosshairIntern: {fileID: 21300000, guid: 8c89ed5746a4faa48bb97701cc2f2e35, type: 3}
   shootDamage: 2
@@ -181,6 +202,11 @@ MonoBehaviour:
   bulletAcceleration: 0
   bulletTopSpeed: 0
   bulletSeekInfo: {fileID: 0}
+--- !u!4 &8081177882069312876 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3662977063190104182, guid: 2da59580b95282042b68a5143a5722fd, type: 3}
+  m_PrefabInstance: {fileID: 4824373677458304282}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &8777319217652377889 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4268518679299523643, guid: 2da59580b95282042b68a5143a5722fd, type: 3}

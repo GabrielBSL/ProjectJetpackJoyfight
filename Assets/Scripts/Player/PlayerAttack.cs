@@ -15,6 +15,7 @@ namespace Main.Player
         [SerializeField] private Transform shouderPoint;
         [SerializeField] private Transform leftHandTarget;
         [SerializeField] private Transform rightHandTarget;
+        [SerializeField] private Transform weaponSlotsTransform;
 
         [Header("Detection")]
         [SerializeField] private float detectionRadius;
@@ -50,7 +51,7 @@ namespace Main.Player
 
             foreach (var weapon in weapons)
             {
-                weapon.transform.position = shouderPoint.position;
+                weapon.transform.position = shouderPoint.position - weapon.ShouderPoint().localPosition;
                 weapon.SetPlayerAttack(this);
                 weapon.gameObject.SetActive(false);
             }
@@ -181,7 +182,8 @@ namespace Main.Player
 
         private void SetWeaponRotation(float angle)
         {
-            weapons[_currentWeaponIndex].transform.eulerAngles = new Vector3(0, 0, angle);
+            //weapons[_currentWeaponIndex].transform.eulerAngles = new Vector3(0, 0, angle);
+            weaponSlotsTransform.eulerAngles = new Vector3(0, 0, angle);
         }
 
         public void ChangeWeapon()

@@ -188,6 +188,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: prefab_Weapon_Railgun
       objectReference: {fileID: 0}
+    - target: {fileID: 3662977063190104182, guid: 2da59580b95282042b68a5143a5722fd, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3662977063190104182, guid: 2da59580b95282042b68a5143a5722fd, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3662977063190104182, guid: 2da59580b95282042b68a5143a5722fd, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3662977063190104182, guid: 2da59580b95282042b68a5143a5722fd, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3662977063190104182, guid: 2da59580b95282042b68a5143a5722fd, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4781430380405503424, guid: 2da59580b95282042b68a5143a5722fd, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.286
@@ -264,6 +284,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4268518679299523643, guid: 2da59580b95282042b68a5143a5722fd, type: 3}
   m_PrefabInstance: {fileID: 6832309350424597769}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &7783556187218959743 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3662977063190104182, guid: 2da59580b95282042b68a5143a5722fd, type: 3}
+  m_PrefabInstance: {fileID: 6832309350424597769}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &9073777687533825327 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2539385450552031270, guid: 2da59580b95282042b68a5143a5722fd, type: 3}
@@ -282,6 +307,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   weaponGraphics: {fileID: 7344788492660494642}
+  weaponShouderPoint: {fileID: 7783556187218959743}
   crosshairFrame: {fileID: 21300000, guid: 56f8165bc8b0a98419e06f018a808c4c, type: 3}
   crosshairIntern: {fileID: 21300000, guid: 11e5ab06858788e4283a67ae91eca8b5, type: 3}
   shootDamage: 10

@@ -47,11 +47,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad8de1d9956835840b4173f5a300eb95, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  SeekForce: 1
-  SeekRadius: 10
-  CorrectionForce: 1
-  CorrectionMagnitude: 0.1
-  RotationSpeed: 5
   enemyLayerMasks:
     serializedVersion: 2
     m_Bits: 512
@@ -195,7 +190,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_Sprite: {fileID: -9095717837082945937, guid: 207ee8102dd4143d288186ef0be518ee, type: 3}
-  m_Color: {r: 0, g: 1, b: 0, a: 1}
+  m_Color: {r: 0.40473476, g: 0.8396226, b: 0.011881431, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0

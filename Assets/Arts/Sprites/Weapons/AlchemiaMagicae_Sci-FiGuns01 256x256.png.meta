@@ -3,7 +3,7 @@ guid: ad6665eab8e939e44a0cb6b50ccf8923
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
-  serializedVersion: 11
+  serializedVersion: 12
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -20,11 +20,12 @@ TextureImporter:
     externalNormalMap: 0
     heightScale: 0.25
     normalMapFilter: 0
+    flipGreenChannel: 0
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
   vTOnly: 0
-  ignoreMasterTextureLimit: 0
+  ignoreMipmapLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -63,6 +64,8 @@ TextureImporter:
   textureFormatSet: 0
   ignorePngGamma: 0
   applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 1
   platformSettings:
   - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
@@ -74,6 +77,7 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 3
@@ -86,6 +90,7 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 3
@@ -98,6 +103,7 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 3
@@ -110,6 +116,20 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Windows Store Apps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
@@ -1417,6 +1437,27 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: spritesheet_Weapons_PearPistol
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 2832
+        width: 160
+        height: 104
+      alignment: 5
+      pivot: {x: 1, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd0e305f08f3d4a4ba9c12728df1705c
+      internalID: -663655250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -1428,176 +1469,175 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      AlchemiaMagicae_Sci-FiGuns01 256x256_95: 1840249528
-      AlchemiaMagicae_Sci-FiGuns01 256x256_165: 1417212371
-      AlchemiaMagicae_Sci-FiGuns01 256x256_135: 40333842
-      AlchemiaMagicae_Sci-FiGuns01 256x256_15: 850801666
-      AlchemiaMagicae_Sci-FiGuns01 256x256_43: -2056985960
-      AlchemiaMagicae_Sci-FiGuns01 256x256_44: 1042054568
-      AlchemiaMagicae_Sci-FiGuns01 256x256_36: 429623670
-      AlchemiaMagicae_Sci-FiGuns01 256x256_113: 1050560534
-      AlchemiaMagicae_Sci-FiGuns01 256x256_40: 1207502536
-      AlchemiaMagicae_Sci-FiGuns01 256x256_54: 1261624736
-      AlchemiaMagicae_Sci-FiGuns01 256x256_98: -932097467
-      AlchemiaMagicae_Sci-FiGuns01 256x256_138: -1773030413
-      AlchemiaMagicae_Sci-FiGuns01 256x256_112: 929065435
-      AlchemiaMagicae_Sci-FiGuns01 256x256_80: 20945579
-      AlchemiaMagicae_Sci-FiGuns01 256x256_128: 2017280666
-      AlchemiaMagicae_Sci-FiGuns01 256x256_145: 958677107
-      AlchemiaMagicae_Sci-FiGuns01 256x256_96: -1873735327
-      AlchemiaMagicae_Sci-FiGuns01 256x256_3: 1383692067
-      AlchemiaMagicae_Sci-FiGuns01 256x256_156: 727546716
-      AlchemiaMagicae_Sci-FiGuns01 256x256_137: 1429747148
-      AlchemiaMagicae_Sci-FiGuns01 256x256_161: 1070600920
-      AlchemiaMagicae_Sci-FiGuns01 256x256_55: 345896181
-      AlchemiaMagicae_Sci-FiGuns01 256x256_119: 1422106014
-      AlchemiaMagicae_Sci-FiGuns01 256x256_7: -74250600
-      AlchemiaMagicae_Sci-FiGuns01 256x256_30: 485965977
-      AlchemiaMagicae_Sci-FiGuns01 256x256_85: 379975676
-      AlchemiaMagicae_Sci-FiGuns01 256x256_110: -1823649623
-      AlchemiaMagicae_Sci-FiGuns01 256x256_141: 1187556046
-      AlchemiaMagicae_Sci-FiGuns01 256x256_118: -61296834
-      AlchemiaMagicae_Sci-FiGuns01 256x256_84: 1021516118
-      AlchemiaMagicae_Sci-FiGuns01 256x256_29: 2052388751
-      AlchemiaMagicae_Sci-FiGuns01 256x256_6: -101577431
-      AlchemiaMagicae_Sci-FiGuns01 256x256_71: -427306481
-      AlchemiaMagicae_Sci-FiGuns01 256x256_2: 426920625
-      AlchemiaMagicae_Sci-FiGuns01 256x256_47: 1656547897
-      AlchemiaMagicae_Sci-FiGuns01 256x256_154: -1226276045
-      AlchemiaMagicae_Sci-FiGuns01 256x256_61: 674887203
-      AlchemiaMagicae_Sci-FiGuns01 256x256_79: 354008271
-      AlchemiaMagicae_Sci-FiGuns01 256x256_20: 1516937305
-      AlchemiaMagicae_Sci-FiGuns01 256x256_160: -1155823870
-      AlchemiaMagicae_Sci-FiGuns01 256x256_26: 90776105
-      AlchemiaMagicae_Sci-FiGuns01 256x256_58: -1646531651
-      AlchemiaMagicae_Sci-FiGuns01 256x256_72: -1039635712
-      AlchemiaMagicae_Sci-FiGuns01 256x256_65: -1405806091
-      AlchemiaMagicae_Sci-FiGuns01 256x256_151: 689750227
-      AlchemiaMagicae_Sci-FiGuns01 256x256_106: 1345128480
-      AlchemiaMagicae_Sci-FiGuns01 256x256_89: -835408605
-      AlchemiaMagicae_Sci-FiGuns01 256x256_142: 1733838223
-      AlchemiaMagicae_Sci-FiGuns01 256x256_22: 687770564
-      AlchemiaMagicae_Sci-FiGuns01 256x256_28: 1512224172
-      AlchemiaMagicae_Sci-FiGuns01 256x256_35: -1303628558
-      AlchemiaMagicae_Sci-FiGuns01 256x256_127: -761071087
-      AlchemiaMagicae_Sci-FiGuns01 256x256_130: -2003599856
-      AlchemiaMagicae_Sci-FiGuns01 256x256_102: -1030831748
-      AlchemiaMagicae_Sci-FiGuns01 256x256_125: -855951129
-      AlchemiaMagicae_Sci-FiGuns01 256x256_9: -117385020
-      AlchemiaMagicae_Sci-FiGuns01 256x256_152: 319176802
-      AlchemiaMagicae_Sci-FiGuns01 256x256_14: -1754945579
-      AlchemiaMagicae_Sci-FiGuns01 256x256_146: 1611860752
-      AlchemiaMagicae_Sci-FiGuns01 256x256_51: 1882728815
-      AlchemiaMagicae_Sci-FiGuns01 256x256_4: -930799082
-      AlchemiaMagicae_Sci-FiGuns01 256x256_68: 19346963
-      AlchemiaMagicae_Sci-FiGuns01 256x256_16: 620804212
-      AlchemiaMagicae_Sci-FiGuns01 256x256_13: 291504122
-      AlchemiaMagicae_Sci-FiGuns01 256x256_163: 1989720504
-      AlchemiaMagicae_Sci-FiGuns01 256x256_66: 1180273621
-      AlchemiaMagicae_Sci-FiGuns01 256x256_59: -1431334620
-      AlchemiaMagicae_Sci-FiGuns01 256x256_164: 1054132098
-      AlchemiaMagicae_Sci-FiGuns01 256x256_147: 1713106988
-      AlchemiaMagicae_Sci-FiGuns01 256x256_5: -1850390091
-      AlchemiaMagicae_Sci-FiGuns01 256x256_64: 967580890
-      AlchemiaMagicae_Sci-FiGuns01 256x256_77: -542917863
-      AlchemiaMagicae_Sci-FiGuns01 256x256_97: 2129511716
-      AlchemiaMagicae_Sci-FiGuns01 256x256_82: 2096978030
-      AlchemiaMagicae_Sci-FiGuns01 256x256_45: -1890094221
-      AlchemiaMagicae_Sci-FiGuns01 256x256_87: 449058353
-      AlchemiaMagicae_Sci-FiGuns01 256x256_42: -1417566972
-      AlchemiaMagicae_Sci-FiGuns01 256x256_48: 1307539148
-      AlchemiaMagicae_Sci-FiGuns01 256x256_19: 1864928314
-      AlchemiaMagicae_Sci-FiGuns01 256x256_109: -116764892
-      AlchemiaMagicae_Sci-FiGuns01 256x256_123: -1768489635
-      AlchemiaMagicae_Sci-FiGuns01 256x256_70: 1674490623
-      AlchemiaMagicae_Sci-FiGuns01 256x256_86: 255522731
-      AlchemiaMagicae_Sci-FiGuns01 256x256_157: 1087249644
-      AlchemiaMagicae_Sci-FiGuns01 256x256_132: -1029526091
-      AlchemiaMagicae_Sci-FiGuns01 256x256_27: 543175043
-      AlchemiaMagicae_Sci-FiGuns01 256x256_57: 1595610208
       AlchemiaMagicae_Sci-FiGuns01 256x256_1: 681373374
-      AlchemiaMagicae_Sci-FiGuns01 256x256_8: 1709561940
-      AlchemiaMagicae_Sci-FiGuns01 256x256_134: -2018108917
-      AlchemiaMagicae_Sci-FiGuns01 256x256_39: 775109766
-      AlchemiaMagicae_Sci-FiGuns01 256x256_75: -701509975
-      AlchemiaMagicae_Sci-FiGuns01 256x256_116: -1549133560
-      AlchemiaMagicae_Sci-FiGuns01 256x256_38: -181946507
-      AlchemiaMagicae_Sci-FiGuns01 256x256_121: -1040437908
-      AlchemiaMagicae_Sci-FiGuns01 256x256_31: 440733680
-      AlchemiaMagicae_Sci-FiGuns01 256x256_52: -2074259927
-      AlchemiaMagicae_Sci-FiGuns01 256x256_150: -1526182928
-      AlchemiaMagicae_Sci-FiGuns01 256x256_155: 1323108444
-      AlchemiaMagicae_Sci-FiGuns01 256x256_90: 2072098795
-      AlchemiaMagicae_Sci-FiGuns01 256x256_100: 1413880731
-      AlchemiaMagicae_Sci-FiGuns01 256x256_103: -1423458095
-      AlchemiaMagicae_Sci-FiGuns01 256x256_53: -2123557623
-      AlchemiaMagicae_Sci-FiGuns01 256x256_115: 907202818
-      AlchemiaMagicae_Sci-FiGuns01 256x256_88: -1750243000
-      AlchemiaMagicae_Sci-FiGuns01 256x256_56: 1908456201
-      AlchemiaMagicae_Sci-FiGuns01 256x256_93: 875479737
-      AlchemiaMagicae_Sci-FiGuns01 256x256_120: -1657149991
-      AlchemiaMagicae_Sci-FiGuns01 256x256_32: 385085140
-      AlchemiaMagicae_Sci-FiGuns01 256x256_33: 735319813
-      AlchemiaMagicae_Sci-FiGuns01 256x256_111: -862123297
-      AlchemiaMagicae_Sci-FiGuns01 256x256_133: 330951456
-      AlchemiaMagicae_Sci-FiGuns01 256x256_91: 1742006612
-      AlchemiaMagicae_Sci-FiGuns01 256x256_107: -780293266
-      AlchemiaMagicae_Sci-FiGuns01 256x256_139: -77740887
-      AlchemiaMagicae_Sci-FiGuns01 256x256_126: 1293711734
-      AlchemiaMagicae_Sci-FiGuns01 256x256_25: 204809966
-      AlchemiaMagicae_Sci-FiGuns01 256x256_67: -1525386376
-      AlchemiaMagicae_Sci-FiGuns01 256x256_162: 1246566455
-      AlchemiaMagicae_Sci-FiGuns01 256x256_73: -1786214247
-      AlchemiaMagicae_Sci-FiGuns01 256x256_41: -1346872
-      AlchemiaMagicae_Sci-FiGuns01 256x256_17: -1237666820
-      AlchemiaMagicae_Sci-FiGuns01 256x256_92: 2126677757
-      AlchemiaMagicae_Sci-FiGuns01 256x256_149: 485626036
-      AlchemiaMagicae_Sci-FiGuns01 256x256_78: 401951580
-      AlchemiaMagicae_Sci-FiGuns01 256x256_83: -1114536008
-      AlchemiaMagicae_Sci-FiGuns01 256x256_153: 409409735
-      AlchemiaMagicae_Sci-FiGuns01 256x256_62: 319877658
-      AlchemiaMagicae_Sci-FiGuns01 256x256_94: 2034382515
-      AlchemiaMagicae_Sci-FiGuns01 256x256_24: -999634412
-      AlchemiaMagicae_Sci-FiGuns01 256x256_108: 1642696870
-      AlchemiaMagicae_Sci-FiGuns01 256x256_12: 1981560039
-      AlchemiaMagicae_Sci-FiGuns01 256x256_11: 1034858005
-      AlchemiaMagicae_Sci-FiGuns01 256x256_158: -927553898
-      AlchemiaMagicae_Sci-FiGuns01 256x256_74: -1006686287
-      AlchemiaMagicae_Sci-FiGuns01 256x256_50: 1394358968
-      AlchemiaMagicae_Sci-FiGuns01 256x256_117: 1873703995
-      AlchemiaMagicae_Sci-FiGuns01 256x256_122: 982099661
-      AlchemiaMagicae_Sci-FiGuns01 256x256_136: -1955794121
       AlchemiaMagicae_Sci-FiGuns01 256x256_10: -694396543
+      AlchemiaMagicae_Sci-FiGuns01 256x256_100: 1413880731
+      AlchemiaMagicae_Sci-FiGuns01 256x256_101: 1345866331
+      AlchemiaMagicae_Sci-FiGuns01 256x256_102: -1030831748
+      AlchemiaMagicae_Sci-FiGuns01 256x256_103: -1423458095
+      AlchemiaMagicae_Sci-FiGuns01 256x256_104: -1140262748
+      AlchemiaMagicae_Sci-FiGuns01 256x256_105: -2023615082
+      AlchemiaMagicae_Sci-FiGuns01 256x256_106: 1345128480
+      AlchemiaMagicae_Sci-FiGuns01 256x256_107: -780293266
+      AlchemiaMagicae_Sci-FiGuns01 256x256_108: 1642696870
+      AlchemiaMagicae_Sci-FiGuns01 256x256_109: -116764892
+      AlchemiaMagicae_Sci-FiGuns01 256x256_11: 1034858005
+      AlchemiaMagicae_Sci-FiGuns01 256x256_110: -1823649623
+      AlchemiaMagicae_Sci-FiGuns01 256x256_111: -862123297
+      AlchemiaMagicae_Sci-FiGuns01 256x256_112: 929065435
+      AlchemiaMagicae_Sci-FiGuns01 256x256_113: 1050560534
+      AlchemiaMagicae_Sci-FiGuns01 256x256_114: 134695227
+      AlchemiaMagicae_Sci-FiGuns01 256x256_115: 907202818
+      AlchemiaMagicae_Sci-FiGuns01 256x256_116: -1549133560
+      AlchemiaMagicae_Sci-FiGuns01 256x256_117: 1873703995
+      AlchemiaMagicae_Sci-FiGuns01 256x256_118: -61296834
+      AlchemiaMagicae_Sci-FiGuns01 256x256_119: 1422106014
+      AlchemiaMagicae_Sci-FiGuns01 256x256_12: 1981560039
+      AlchemiaMagicae_Sci-FiGuns01 256x256_120: -1657149991
+      AlchemiaMagicae_Sci-FiGuns01 256x256_121: -1040437908
+      AlchemiaMagicae_Sci-FiGuns01 256x256_122: 982099661
+      AlchemiaMagicae_Sci-FiGuns01 256x256_123: -1768489635
+      AlchemiaMagicae_Sci-FiGuns01 256x256_124: -1248828087
+      AlchemiaMagicae_Sci-FiGuns01 256x256_125: -855951129
+      AlchemiaMagicae_Sci-FiGuns01 256x256_126: 1293711734
+      AlchemiaMagicae_Sci-FiGuns01 256x256_127: -761071087
+      AlchemiaMagicae_Sci-FiGuns01 256x256_128: 2017280666
+      AlchemiaMagicae_Sci-FiGuns01 256x256_129: -1060877632
+      AlchemiaMagicae_Sci-FiGuns01 256x256_13: 291504122
+      AlchemiaMagicae_Sci-FiGuns01 256x256_130: -2003599856
       AlchemiaMagicae_Sci-FiGuns01 256x256_131: 1371959899
+      AlchemiaMagicae_Sci-FiGuns01 256x256_132: -1029526091
+      AlchemiaMagicae_Sci-FiGuns01 256x256_133: 330951456
+      AlchemiaMagicae_Sci-FiGuns01 256x256_134: -2018108917
+      AlchemiaMagicae_Sci-FiGuns01 256x256_135: 40333842
+      AlchemiaMagicae_Sci-FiGuns01 256x256_136: -1955794121
+      AlchemiaMagicae_Sci-FiGuns01 256x256_137: 1429747148
+      AlchemiaMagicae_Sci-FiGuns01 256x256_138: -1773030413
+      AlchemiaMagicae_Sci-FiGuns01 256x256_139: -77740887
+      AlchemiaMagicae_Sci-FiGuns01 256x256_14: -1754945579
       AlchemiaMagicae_Sci-FiGuns01 256x256_140: 1905160636
+      AlchemiaMagicae_Sci-FiGuns01 256x256_141: 1187556046
+      AlchemiaMagicae_Sci-FiGuns01 256x256_142: 1733838223
       AlchemiaMagicae_Sci-FiGuns01 256x256_143: -1123185758
       AlchemiaMagicae_Sci-FiGuns01 256x256_144: -1712242066
-      AlchemiaMagicae_Sci-FiGuns01 256x256_101: 1345866331
-      AlchemiaMagicae_Sci-FiGuns01 256x256_104: -1140262748
-      AlchemiaMagicae_Sci-FiGuns01 256x256_49: 785166168
-      AlchemiaMagicae_Sci-FiGuns01 256x256_114: 134695227
-      AlchemiaMagicae_Sci-FiGuns01 256x256_129: -1060877632
-      AlchemiaMagicae_Sci-FiGuns01 256x256_166: -1049019348
-      AlchemiaMagicae_Sci-FiGuns01 256x256_60: 743566852
-      AlchemiaMagicae_Sci-FiGuns01 256x256_81: 138117151
-      AlchemiaMagicae_Sci-FiGuns01 256x256_63: -1789443898
-      AlchemiaMagicae_Sci-FiGuns01 256x256_0: -570824710
-      AlchemiaMagicae_Sci-FiGuns01 256x256_46: 165116736
-      AlchemiaMagicae_Sci-FiGuns01 256x256_69: -1051439288
-      AlchemiaMagicae_Sci-FiGuns01 256x256_37: 895176813
-      AlchemiaMagicae_Sci-FiGuns01 256x256_99: -904010936
-      AlchemiaMagicae_Sci-FiGuns01 256x256_105: -2023615082
-      AlchemiaMagicae_Sci-FiGuns01 256x256_76: -2063679444
-      AlchemiaMagicae_Sci-FiGuns01 256x256_34: 1870892869
+      AlchemiaMagicae_Sci-FiGuns01 256x256_145: 958677107
+      AlchemiaMagicae_Sci-FiGuns01 256x256_146: 1611860752
+      AlchemiaMagicae_Sci-FiGuns01 256x256_147: 1713106988
       AlchemiaMagicae_Sci-FiGuns01 256x256_148: 707501000
+      AlchemiaMagicae_Sci-FiGuns01 256x256_149: 485626036
+      AlchemiaMagicae_Sci-FiGuns01 256x256_15: 850801666
+      AlchemiaMagicae_Sci-FiGuns01 256x256_150: -1526182928
+      AlchemiaMagicae_Sci-FiGuns01 256x256_151: 689750227
+      AlchemiaMagicae_Sci-FiGuns01 256x256_152: 319176802
+      AlchemiaMagicae_Sci-FiGuns01 256x256_153: 409409735
+      AlchemiaMagicae_Sci-FiGuns01 256x256_154: -1226276045
+      AlchemiaMagicae_Sci-FiGuns01 256x256_155: 1323108444
+      AlchemiaMagicae_Sci-FiGuns01 256x256_156: 727546716
+      AlchemiaMagicae_Sci-FiGuns01 256x256_157: 1087249644
+      AlchemiaMagicae_Sci-FiGuns01 256x256_158: -927553898
       AlchemiaMagicae_Sci-FiGuns01 256x256_159: 510755459
-      AlchemiaMagicae_Sci-FiGuns01 256x256_124: -1248828087
-      AlchemiaMagicae_Sci-FiGuns01 256x256_23: -708500166
-      AlchemiaMagicae_Sci-FiGuns01 256x256_21: 1591883536
+      AlchemiaMagicae_Sci-FiGuns01 256x256_16: 620804212
+      AlchemiaMagicae_Sci-FiGuns01 256x256_160: -1155823870
+      AlchemiaMagicae_Sci-FiGuns01 256x256_161: 1070600920
+      AlchemiaMagicae_Sci-FiGuns01 256x256_162: 1246566455
+      AlchemiaMagicae_Sci-FiGuns01 256x256_163: 1989720504
+      AlchemiaMagicae_Sci-FiGuns01 256x256_164: 1054132098
+      AlchemiaMagicae_Sci-FiGuns01 256x256_165: 1417212371
+      AlchemiaMagicae_Sci-FiGuns01 256x256_166: -1049019348
+      AlchemiaMagicae_Sci-FiGuns01 256x256_17: -1237666820
       AlchemiaMagicae_Sci-FiGuns01 256x256_18: 921759969
-  spritePackingTag: 
+      AlchemiaMagicae_Sci-FiGuns01 256x256_19: 1864928314
+      AlchemiaMagicae_Sci-FiGuns01 256x256_2: 426920625
+      AlchemiaMagicae_Sci-FiGuns01 256x256_20: 1516937305
+      AlchemiaMagicae_Sci-FiGuns01 256x256_21: 1591883536
+      AlchemiaMagicae_Sci-FiGuns01 256x256_22: 687770564
+      AlchemiaMagicae_Sci-FiGuns01 256x256_23: -708500166
+      AlchemiaMagicae_Sci-FiGuns01 256x256_24: -999634412
+      AlchemiaMagicae_Sci-FiGuns01 256x256_25: 204809966
+      AlchemiaMagicae_Sci-FiGuns01 256x256_26: 90776105
+      AlchemiaMagicae_Sci-FiGuns01 256x256_27: 543175043
+      AlchemiaMagicae_Sci-FiGuns01 256x256_28: 1512224172
+      AlchemiaMagicae_Sci-FiGuns01 256x256_29: 2052388751
+      AlchemiaMagicae_Sci-FiGuns01 256x256_3: 1383692067
+      AlchemiaMagicae_Sci-FiGuns01 256x256_30: 485965977
+      AlchemiaMagicae_Sci-FiGuns01 256x256_31: 440733680
+      AlchemiaMagicae_Sci-FiGuns01 256x256_32: 385085140
+      AlchemiaMagicae_Sci-FiGuns01 256x256_33: 735319813
+      AlchemiaMagicae_Sci-FiGuns01 256x256_34: 1870892869
+      AlchemiaMagicae_Sci-FiGuns01 256x256_35: -1303628558
+      AlchemiaMagicae_Sci-FiGuns01 256x256_36: 429623670
+      AlchemiaMagicae_Sci-FiGuns01 256x256_37: 895176813
+      AlchemiaMagicae_Sci-FiGuns01 256x256_38: -181946507
+      AlchemiaMagicae_Sci-FiGuns01 256x256_39: 775109766
+      AlchemiaMagicae_Sci-FiGuns01 256x256_4: -930799082
+      AlchemiaMagicae_Sci-FiGuns01 256x256_40: 1207502536
+      AlchemiaMagicae_Sci-FiGuns01 256x256_41: -1346872
+      AlchemiaMagicae_Sci-FiGuns01 256x256_42: -1417566972
+      AlchemiaMagicae_Sci-FiGuns01 256x256_43: -2056985960
+      AlchemiaMagicae_Sci-FiGuns01 256x256_44: 1042054568
+      AlchemiaMagicae_Sci-FiGuns01 256x256_45: -1890094221
+      AlchemiaMagicae_Sci-FiGuns01 256x256_46: 165116736
+      AlchemiaMagicae_Sci-FiGuns01 256x256_47: 1656547897
+      AlchemiaMagicae_Sci-FiGuns01 256x256_48: 1307539148
+      AlchemiaMagicae_Sci-FiGuns01 256x256_49: 785166168
+      AlchemiaMagicae_Sci-FiGuns01 256x256_5: -1850390091
+      AlchemiaMagicae_Sci-FiGuns01 256x256_50: 1394358968
+      AlchemiaMagicae_Sci-FiGuns01 256x256_51: 1882728815
+      AlchemiaMagicae_Sci-FiGuns01 256x256_52: -2074259927
+      AlchemiaMagicae_Sci-FiGuns01 256x256_53: -2123557623
+      AlchemiaMagicae_Sci-FiGuns01 256x256_54: 1261624736
+      AlchemiaMagicae_Sci-FiGuns01 256x256_55: 345896181
+      AlchemiaMagicae_Sci-FiGuns01 256x256_56: 1908456201
+      AlchemiaMagicae_Sci-FiGuns01 256x256_57: 1595610208
+      AlchemiaMagicae_Sci-FiGuns01 256x256_58: -1646531651
+      AlchemiaMagicae_Sci-FiGuns01 256x256_59: -1431334620
+      AlchemiaMagicae_Sci-FiGuns01 256x256_6: -101577431
+      AlchemiaMagicae_Sci-FiGuns01 256x256_60: 743566852
+      AlchemiaMagicae_Sci-FiGuns01 256x256_61: 674887203
+      AlchemiaMagicae_Sci-FiGuns01 256x256_62: 319877658
+      AlchemiaMagicae_Sci-FiGuns01 256x256_63: -1789443898
+      AlchemiaMagicae_Sci-FiGuns01 256x256_64: 967580890
+      AlchemiaMagicae_Sci-FiGuns01 256x256_65: -1405806091
+      AlchemiaMagicae_Sci-FiGuns01 256x256_66: 1180273621
+      AlchemiaMagicae_Sci-FiGuns01 256x256_67: -1525386376
+      AlchemiaMagicae_Sci-FiGuns01 256x256_68: 19346963
+      AlchemiaMagicae_Sci-FiGuns01 256x256_69: -1051439288
+      AlchemiaMagicae_Sci-FiGuns01 256x256_7: -74250600
+      AlchemiaMagicae_Sci-FiGuns01 256x256_70: 1674490623
+      AlchemiaMagicae_Sci-FiGuns01 256x256_71: -427306481
+      AlchemiaMagicae_Sci-FiGuns01 256x256_72: -1039635712
+      AlchemiaMagicae_Sci-FiGuns01 256x256_73: -1786214247
+      AlchemiaMagicae_Sci-FiGuns01 256x256_74: -1006686287
+      AlchemiaMagicae_Sci-FiGuns01 256x256_75: -701509975
+      AlchemiaMagicae_Sci-FiGuns01 256x256_76: -2063679444
+      AlchemiaMagicae_Sci-FiGuns01 256x256_77: -542917863
+      AlchemiaMagicae_Sci-FiGuns01 256x256_78: 401951580
+      AlchemiaMagicae_Sci-FiGuns01 256x256_79: 354008271
+      AlchemiaMagicae_Sci-FiGuns01 256x256_8: 1709561940
+      AlchemiaMagicae_Sci-FiGuns01 256x256_80: 20945579
+      AlchemiaMagicae_Sci-FiGuns01 256x256_81: 138117151
+      AlchemiaMagicae_Sci-FiGuns01 256x256_82: 2096978030
+      AlchemiaMagicae_Sci-FiGuns01 256x256_83: -1114536008
+      AlchemiaMagicae_Sci-FiGuns01 256x256_84: 1021516118
+      AlchemiaMagicae_Sci-FiGuns01 256x256_85: 379975676
+      AlchemiaMagicae_Sci-FiGuns01 256x256_86: 255522731
+      AlchemiaMagicae_Sci-FiGuns01 256x256_87: 449058353
+      AlchemiaMagicae_Sci-FiGuns01 256x256_88: -1750243000
+      AlchemiaMagicae_Sci-FiGuns01 256x256_89: -835408605
+      AlchemiaMagicae_Sci-FiGuns01 256x256_9: -117385020
+      AlchemiaMagicae_Sci-FiGuns01 256x256_90: 2072098795
+      AlchemiaMagicae_Sci-FiGuns01 256x256_91: 1742006612
+      AlchemiaMagicae_Sci-FiGuns01 256x256_92: 2126677757
+      AlchemiaMagicae_Sci-FiGuns01 256x256_93: 875479737
+      AlchemiaMagicae_Sci-FiGuns01 256x256_94: 2034382515
+      AlchemiaMagicae_Sci-FiGuns01 256x256_95: 1840249528
+      AlchemiaMagicae_Sci-FiGuns01 256x256_96: -1873735327
+      AlchemiaMagicae_Sci-FiGuns01 256x256_97: 2129511716
+      AlchemiaMagicae_Sci-FiGuns01 256x256_98: -932097467
+      AlchemiaMagicae_Sci-FiGuns01 256x256_99: -904010936
+      spritesheet_Weapons_PearPistol: -570824710
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  pSDShowRemoveMatteOption: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 

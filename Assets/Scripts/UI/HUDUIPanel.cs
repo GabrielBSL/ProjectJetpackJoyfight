@@ -72,7 +72,7 @@ namespace Main.UI
             impulseButton.OnPressed(() => { GameEvents.onImpulseButtonStatus?.Invoke(true); });
             impulseButton.OnReleased(() => { GameEvents.onImpulseButtonStatus?.Invoke(false); });
 
-            weaponButton.OnPressed(() => { GameEvents.onWeaponSwitchCommand?.Invoke(); });
+            weaponButton.OnReleased(() => { GameEvents.onWeaponSwitchCommand?.Invoke(); });
             abilityButton.OnPressed(() => { GameEvents.onUseAbilityCommand?.Invoke(); });
             itemButton.OnPressed(() => { GameEvents.onUseConsumableCommand?.Invoke(); });
         }

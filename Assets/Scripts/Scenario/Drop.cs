@@ -1,7 +1,6 @@
 using Main.Common;
 using Main.Effects;
 using Main.Player;
-using Unity.VisualScripting;
 using UnityEngine;
 
 namespace Main.Scenario

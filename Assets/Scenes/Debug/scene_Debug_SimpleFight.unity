@@ -1648,6 +1648,50 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!1 &387700055
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 387700057}
+  - component: {fileID: 387700056}
+  m_Layer: 0
+  m_Name: prefab_Scenario_Pickup
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &387700056
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 387700055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 443021d9872991344bbccbdd1dc42d87, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &387700057
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 387700055}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 31.83635, y: -3.329904, z: -0.12442414}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -2112,6 +2156,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a0137cdb2ff30c4cb2ffb8de1865f1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  coinsToAdd: 0
+  addCoins: 0
 --- !u!4 &727265854
 Transform:
   m_ObjectHideFlags: 0
@@ -3024,6 +3070,50 @@ PrefabInstance:
     - target: {fileID: 3828397455962095734, guid: 253d0b4109b10d6489683a6459cd019e, type: 3}
       propertyPath: m_LocalRotation.z
       value: -0.33904922
+      objectReference: {fileID: 0}
+    - target: {fileID: 4113166363800583465, guid: 253d0b4109b10d6489683a6459cd019e, type: 3}
+      propertyPath: showGizmos
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4113166363800583465, guid: 253d0b4109b10d6489683a6459cd019e, type: 3}
+      propertyPath: detectedColor.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4113166363800583465, guid: 253d0b4109b10d6489683a6459cd019e, type: 3}
+      propertyPath: detectedColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4113166363800583465, guid: 253d0b4109b10d6489683a6459cd019e, type: 3}
+      propertyPath: notDetectedColor.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4113166363800583465, guid: 253d0b4109b10d6489683a6459cd019e, type: 3}
+      propertyPath: notDetectedColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4113166363800583465, guid: 253d0b4109b10d6489683a6459cd019e, type: 3}
+      propertyPath: notDetectedColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4113166363800583465, guid: 253d0b4109b10d6489683a6459cd019e, type: 3}
+      propertyPath: notDetectedColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4113166363800583465, guid: 253d0b4109b10d6489683a6459cd019e, type: 3}
+      propertyPath: upRightDetectionBox.x
+      value: 1.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 4113166363800583465, guid: 253d0b4109b10d6489683a6459cd019e, type: 3}
+      propertyPath: upRightDetectionBox.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4113166363800583465, guid: 253d0b4109b10d6489683a6459cd019e, type: 3}
+      propertyPath: downLeftDetectionBox.x
+      value: -0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4113166363800583465, guid: 253d0b4109b10d6489683a6459cd019e, type: 3}
+      propertyPath: downLeftDetectionBox.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5768666814501747420, guid: 253d0b4109b10d6489683a6459cd019e, type: 3}
       propertyPath: m_LocalRotation.w
@@ -4934,3 +5024,4 @@ SceneRoots:
   - {fileID: 9025222614302189648}
   - {fileID: 2140967102}
   - {fileID: 727265854}
+  - {fileID: 387700057}
