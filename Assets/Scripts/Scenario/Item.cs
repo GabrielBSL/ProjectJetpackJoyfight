@@ -4,13 +4,14 @@ using UnityEngine;
 
 namespace Main.Scenario
 {
-    public interface PickupItem
+    public interface Item
     {
         public string Name();
         public string Description();
         public Sprite Icon();
-        public PickupType Type();
-        public Pools Pool();
+        public ItemType Type();
+        public int Price();
+        public Pool Pool();
         public Rarity Rarity();
         public void Pick(PlayerController player);
     }

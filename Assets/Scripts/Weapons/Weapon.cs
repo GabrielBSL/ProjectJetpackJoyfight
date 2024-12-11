@@ -8,13 +8,14 @@ using UnityEngine;
 
 namespace Main.Weapons
 {
-    public class Weapon : MonoBehaviour, PickupItem
+    public class Weapon : MonoBehaviour, Item
     {
         [Header("Description")]
         [SerializeField] protected string weaponName;
         [SerializeField] protected string weaponDescription;
+        [SerializeField] protected int basePrice;
         [SerializeField] protected Rarity weaponRarity;
-        [SerializeField] protected Pools weaponPool;
+        [SerializeField] protected Pool weaponPool;
 
         [Header("Graphics")]
         [SerializeField] protected SpriteRenderer weaponGraphics;
@@ -61,7 +62,7 @@ namespace Main.Weapons
         protected PlayerAttack _playerAttack;
         protected SpriteRenderer _weaponSpriteRenderer;
 
-        private PickupType _pickupType = PickupType.weapon;
+        private ItemType _pickupType = ItemType.weapon;
 
         private void Reset()
         {
@@ -176,8 +177,9 @@ namespace Main.Weapons
         public string Name() { return weaponName; }
         public string Description() { return weaponDescription; }
         public Sprite Icon() { return weaponGraphics.sprite; }
-        public PickupType Type() { return _pickupType; }
-        public Pools Pool() { return weaponPool; }
+        public ItemType Type() { return _pickupType; }
+        public int Price() { return basePrice; }
+        public Pool Pool() { return weaponPool; }
         public Rarity Rarity() { return weaponRarity; }
         public SpriteRenderer Renderer() { return weaponGraphics; }
     }

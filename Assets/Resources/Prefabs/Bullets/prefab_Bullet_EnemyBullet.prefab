@@ -188,10 +188,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   enemyLayerMasks:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 128
   obstacleLayerMasks:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8
   showGizmos: 0
 --- !u!58 &7761876758696319952
 CircleCollider2D:

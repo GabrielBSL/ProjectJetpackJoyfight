@@ -34,6 +34,9 @@ namespace Main.Player
         [SerializeField] private int weaponCapacity = 3;
         [SerializeField] private float enemyDetectionWeaponDelay;
 
+        [Header("Visual")]
+        [SerializeField] private bool keepArmsConsistency = false;
+
         private Vector2 _cameraFocusPointDestination;
         private float _lastFocusAngle;
         private float _focusPointAngle;
@@ -42,6 +45,7 @@ namespace Main.Player
         private int _currentWeaponIndex = 0;
         private bool _enemyDetected;
         private bool _facingRight = true;
+        private bool _fliped = false;
 
         public bool CanShoot { get; private set; }
 
@@ -244,13 +248,19 @@ namespace Main.Player
 
         private void FlipWeapon(bool toRight)
         {
+            Debug.Log(toRight);
+
             weapons[_currentWeaponIndex].transform.localScale = new Vector3(1, toRight ? 1 : -1, 1);
+            _fliped = !toRight;
         }
 
         private void CorrectArmsTargets()
         {
-            leftHandTarget.position = weapons[_currentWeaponIndex].LeftGrip();
-            rightHandTarget.position = weapons[_currentWeaponIndex].RightGrip();
+            Vector2 leftGrip = weapons[_currentWeaponIndex].LeftGrip();
+            Vector2 rightGrip = weapons[_currentWeaponIndex].RightGrip();
+
+            leftHandTarget.position = _fliped || !keepArmsConsistency ? leftGrip : rightGrip;
+            rightHandTarget.position = _fliped || !keepArmsConsistency ? rightGrip : leftGrip;
         }
 
         private void ReceivePlayerRenderUpdate(bool renderStatus)

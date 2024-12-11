@@ -15,5 +15,5 @@ MonoBehaviour:
   _seekSpeed: 10
   _seekAcceleration: 5
   _seekRadius: 5
-  _rotationSpeed: 300
+  _rotationSpeed: 60
   _correctionForce: 5

@@ -1,3 +1,4 @@
+using Main.Scenario;
 using Main.Scenario.VFX;
 using System.Collections.Generic;
 using UnityEngine;

@@ -2125,7 +2125,7 @@ Transform:
   m_Children:
   - {fileID: 248997038}
   m_Father: {fileID: 8977528531256287582}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 2.239}
 --- !u!1 &7960128804592002540
 GameObject:
   m_ObjectHideFlags: 0
@@ -2513,7 +2513,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5721604906137285470, guid: d744b94ffe2faa14ca17ddfa523dc4d7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.4
+      value: -0.35
       objectReference: {fileID: 0}
     - target: {fileID: 6813681248127058702, guid: d744b94ffe2faa14ca17ddfa523dc4d7, type: 3}
       propertyPath: m_Name
@@ -2521,7 +2521,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7491658859097826247, guid: d744b94ffe2faa14ca17ddfa523dc4d7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.5
+      value: 0.35
       objectReference: {fileID: 0}
     - target: {fileID: 7491658859097826247, guid: d744b94ffe2faa14ca17ddfa523dc4d7, type: 3}
       propertyPath: m_LocalPosition.y

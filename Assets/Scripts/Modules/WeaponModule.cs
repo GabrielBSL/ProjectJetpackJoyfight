@@ -8,16 +8,20 @@ using UnityEngine;
 namespace Main.Modules
 {
     [CreateAssetMenu(menuName = "Custom/Module/Weapon", fileName = "scrObj_Module_Weapon")]
-    public class WeaponModule : ScriptableObject, PickupItem
+    public class WeaponModule : ScriptableObject, Item
     {
+        [Header("Description")]
         [SerializeField] protected string weaponModuleName;
         [SerializeField] protected string description;
         [SerializeField] protected Sprite icon;
-        [SerializeField] protected WeaponEffect[] moduleEffects;
+        [SerializeField] protected int basePrice;
         [SerializeField] protected Rarity moduleRarity;
-        [SerializeField] protected Pools modulePool;
+        [SerializeField] protected Pool modulePool;
 
-        public PickupType _pickupType { get; private set; } = PickupType.weaponModule;
+        [Header("Effects")]
+        [SerializeField] protected WeaponEffect[] moduleEffects;
+
+        public ItemType _pickupType { get; private set; } = ItemType.weaponModule;
 
         public bool Attached { get; private set; }
 
@@ -58,8 +62,9 @@ namespace Main.Modules
         public string Name() { return weaponModuleName; }
         public string Description() { return description; }
         public Sprite Icon() { return icon; }
-        public PickupType Type() { return _pickupType; }
-        public Pools Pool() { return modulePool; }
+        public ItemType Type() { return _pickupType; }
+        public int Price() { return basePrice; }
+        public Pool Pool() { return modulePool; }
         public Rarity Rarity() { return moduleRarity; }
     }
 }

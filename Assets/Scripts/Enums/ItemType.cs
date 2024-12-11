@@ -1,6 +1,6 @@
 namespace Main.Enums
 {
-    public enum PickupType
+    public enum ItemType
     {
         weapon,
         playerModule,

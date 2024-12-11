@@ -1,6 +1,6 @@
 namespace Main.Enums
 {
-    public enum Pools
+    public enum Pool
     {
         starter,
         shop

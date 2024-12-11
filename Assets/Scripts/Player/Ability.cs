@@ -1,23 +1,28 @@
 using Main.Effects;
 using Main.Enums;
+using Main.Scenario;
 using UnityEngine;
 using Utils.Tween;
 
 namespace Main.Player
 {
     [CreateAssetMenu(menuName = "Custom/Ability", fileName = "scrObj_Ability")]
-    public class Ability : ScriptableObject
+    public class Ability : ScriptableObject, Item
     {
+        [Header("Description")]
         [SerializeField] private string abilityName;
         [SerializeField] private string description;
         [SerializeField] private Sprite icon;
-        [SerializeField] private Effect[] effects;
-        [SerializeField] private float duration;
-        [SerializeField] private float cooldown;
+        [SerializeField] protected int basePrice;
         [SerializeField] protected Rarity abilityRarity;
-        [SerializeField] protected Pools abilityPool;
+        [SerializeField] protected Pool abilityPool;
 
-        public PickupType _pickupType { get; private set; } = PickupType.ability;
+        [Header("Effects")]
+        [SerializeField] private Effect[] effects;
+        [SerializeField] private float cooldown;
+        [SerializeField] private float duration;
+
+        public ItemType _pickupType { get; private set; } = ItemType.ability;
 
         public virtual void Use(PlayerController player)
         {
@@ -43,8 +48,9 @@ namespace Main.Player
         public string Name() { return abilityName; }
         public string Description() { return description; }
         public Sprite Icon() { return icon; }
-        public PickupType Type() { return _pickupType; }
-        public Pools Pool() { return abilityPool; }
+        public ItemType Type() { return _pickupType; }
+        public int Price() { return basePrice; }
+        public Pool Pool() { return abilityPool; }
         public Rarity Rarity() { return abilityRarity; }
         public float Duration { get { return duration; } }
         public float Cooldown { get { return cooldown; } }

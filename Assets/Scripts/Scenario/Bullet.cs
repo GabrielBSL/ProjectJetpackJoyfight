@@ -108,7 +108,7 @@ namespace Main.Scenario
 
             //Calculation to get the angularVelocity for the current frame
             Vector2 direction = (transform.position - target.position).normalized;
-            float rotateAmount = Vector3.Cross(direction, transform.up).z;
+            float rotateAmount = Mathf.Sign(Vector3.Cross(direction, transform.up).z);
             _rigidbody2D.angularVelocity = rotateAmount * SeekInfo.RotationSpeed;
 
             //If bullet is going above seek top speed, it keeps that way, if not, it accelerates until reach seek top speed
