@@ -21,6 +21,7 @@ namespace Main.Modules
         [SerializeField] protected Effect[] moduleEffects;
 
         public ItemType _pickupType { get; private set; } = ItemType.playerModule;
+        private bool _repeatableItem = false;
 
         public bool Attached { get; private set; }
 
@@ -64,6 +65,7 @@ namespace Main.Modules
         public Sprite Icon() { return icon; }
         public ItemType Type() { return _pickupType; }
         public int Price() { return basePrice; }
+        public bool Repeatable() { return _repeatableItem; }
         public Pool Pool() { return modulePool; }
         public Rarity Rarity() { return moduleRarity; }
     }

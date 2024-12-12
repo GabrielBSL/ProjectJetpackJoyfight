@@ -165,11 +165,6 @@ namespace Main.Player
             return closestEnemy;
         }
 
-        private void InterpretWeaponShoot(bool context)
-        {
-            weapons[_currentWeaponIndex].SetWeaponActivation(context);
-        }
-
         private float GetSmoothAngle(Vector2 focusPoint) 
         {
             Vector2 direction = (focusPoint - (Vector2)shouderPoint.position).normalized;
@@ -188,6 +183,20 @@ namespace Main.Player
         {
             //weapons[_currentWeaponIndex].transform.eulerAngles = new Vector3(0, 0, angle);
             weaponSlotsTransform.eulerAngles = new Vector3(0, 0, angle);
+        }
+
+        public void ReceiveNewWeapon(Weapon newWeapon)
+        {
+            if(weapons.Count >= weaponCapacity)
+            {
+                return;
+            }
+
+            Weapon instanciatedWeapon = Instantiate(newWeapon, weaponSlotsTransform);
+            instanciatedWeapon.transform.position = shouderPoint.position - instanciatedWeapon.ShouderPoint().localPosition;
+
+            weapons.Add(instanciatedWeapon);
+            ChangeWeapon();
         }
 
         public void ChangeWeapon()
@@ -248,9 +257,11 @@ namespace Main.Player
 
         private void FlipWeapon(bool toRight)
         {
-            Debug.Log(toRight);
-
-            weapons[_currentWeaponIndex].transform.localScale = new Vector3(1, toRight ? 1 : -1, 1);
+            foreach (Weapon weapon in weapons)
+            {
+                weapon.transform.localScale = new Vector3(1, toRight ? 1 : -1, 1);
+            }
+            
             _fliped = !toRight;
         }
 

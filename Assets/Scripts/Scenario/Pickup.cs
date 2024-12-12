@@ -1,25 +1,32 @@
 using Main.Manager;
 using Main.Enums;
+using UnityEngine;
+using Main.Player;
 
 namespace Main.Scenario
 {
     public class Pickup : Interactable
     {
-        public Item pickupItem;
+        [SerializeField] private Canvas pickupCanvas;
+        private Item _item;
 
-        private void Awake()
+        public void InjectItem(Item newItem)
         {
-            ItemLoader.RequestPickup(ItemType.weapon, Pool.shop, Rarity.common);
+            _item = newItem;
+            interactableRenderer.sprite = _item.Icon();
         }
 
-        public override void Highlight()
+        public override void Highlight(bool toHighlight)
         {
-            base.Highlight();
+            base.Highlight(toHighlight);
+            pickupCanvas.gameObject.SetActive(toHighlight);
         }
 
-        public override void Interact()
+        public override void Interact(PlayerController player)
         {
-            base.Interact();
+            base.Interact(player);
+            _item.Pick(player);
+            Destroy(gameObject);
         }
     }
 }

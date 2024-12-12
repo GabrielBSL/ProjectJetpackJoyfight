@@ -1,8 +1,9 @@
 namespace Main.Enums
 {
+    [System.Serializable]
     public enum Pool
     {
-        starter,
-        shop
+        starter = 0,
+        shop = 1
     }
 }

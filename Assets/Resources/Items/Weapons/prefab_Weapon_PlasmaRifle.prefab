@@ -203,8 +203,7 @@ MonoBehaviour:
   energyRefil: 50
   recoilAmount: 0.15
   recoilDuration: 0.2
-  modules:
-  - {fileID: 0}
+  modules: []
   reapplyModules: 0
   bullet: {fileID: 6286817542949759371, guid: 8dea5475b02b62b4498d89884726dc8c, type: 3}
   bulletLifetime: 1.5

@@ -603,7 +603,7 @@ Transform:
   m_Children:
   - {fileID: 79841179592282392}
   m_Father: {fileID: 4522727837083214568}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 88.832}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 87.973}
 --- !u!1 &223515008445122287
 GameObject:
   m_ObjectHideFlags: 0
@@ -1797,7 +1797,7 @@ MonoBehaviour:
   horizontalAccelerationSpeed: 8
   horizontalDeaccelerationSpeed: 12
   initialVerticalImpulse: 15
-  maxUpperSpeed: 8
+  maxUpperSpeed: 10
   floatingAcceleration: 12
   maxFallSpeed: 20
   gravitationForceOnFloatingEnd: 0.8
@@ -1843,6 +1843,7 @@ MonoBehaviour:
   - {fileID: 8879342878220236348}
   weaponCapacity: 3
   enemyDetectionWeaponDelay: 0.3333333
+  keepArmsConsistency: 0
 --- !u!114 &1232087279
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1911,6 +1912,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4de74de41b19154c86fbf88a14372b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  interactableLayer:
+    serializedVersion: 2
+    m_Bits: 2048
   downLeftDetectionBox: {x: -0.5, y: 0}
   upRightDetectionBox: {x: 1.25, y: 2}
   showGizmos: 1

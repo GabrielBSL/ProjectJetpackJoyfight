@@ -18,6 +18,7 @@ namespace Main.Scenario
         [SerializeField] private Effect[] effects;
 
         public ItemType _pickupType { get; private set; } = ItemType.consumable;
+        public bool _repeatableItem = true;
 
         public void Consume(PlayerController player)
         {
@@ -37,6 +38,7 @@ namespace Main.Scenario
         public Sprite Icon() { return icon; }
         public ItemType Type() { return _pickupType; }
         public int Price() { return basePrice; }
+        public bool Repeatable() { return _repeatableItem; }
         public Pool Pool() { return consumablePool; }
         public Rarity Rarity() { return consumableRarity; }
     }

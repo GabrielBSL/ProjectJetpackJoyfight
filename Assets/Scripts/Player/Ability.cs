@@ -23,6 +23,7 @@ namespace Main.Player
         [SerializeField] private float duration;
 
         public ItemType _pickupType { get; private set; } = ItemType.ability;
+        private bool _repeatableItem = false;
 
         public virtual void Use(PlayerController player)
         {
@@ -50,6 +51,7 @@ namespace Main.Player
         public Sprite Icon() { return icon; }
         public ItemType Type() { return _pickupType; }
         public int Price() { return basePrice; }
+        public bool Repeatable() { return _repeatableItem; }
         public Pool Pool() { return abilityPool; }
         public Rarity Rarity() { return abilityRarity; }
         public float Duration { get { return duration; } }

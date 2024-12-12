@@ -42,6 +42,10 @@ namespace Main.UI
         [SerializeField] private Image jetpackBar;
         [SerializeField] private Gradient jetpackBarGradient;
 
+        [Header("Sprites")]
+        [SerializeField] private Sprite interactionSprite;
+        [SerializeField] private Sprite impulseSprite;
+
         private CanvasGroup _crosshairCanvasGroup;
         private Camera _mainCamera;
 
@@ -68,6 +72,7 @@ namespace Main.UI
             GameEvents.onPlayerAbilityUpdate += ReceivePlayerAbility;
             GameEvents.onAbilityCooldown += ReceiveAbilityCooldown;
             GameEvents.onCoinsUpdate += ReceiveCoinsUpdate;
+            GameEvents.onInteractableDetected += ReceiveInteractionUpdate;
 
             impulseButton.OnPressed(() => { GameEvents.onImpulseButtonStatus?.Invoke(true); });
             impulseButton.OnReleased(() => { GameEvents.onImpulseButtonStatus?.Invoke(false); });
@@ -88,6 +93,7 @@ namespace Main.UI
             GameEvents.onPlayerAbilityUpdate -= ReceivePlayerAbility;
             GameEvents.onAbilityCooldown -= ReceiveAbilityCooldown;
             GameEvents.onCoinsUpdate -= ReceiveCoinsUpdate;
+            GameEvents.onInteractableDetected += ReceiveInteractionUpdate;
 
             impulseButton.RemoveActions();
             weaponButton.RemoveActions();
@@ -153,6 +159,22 @@ namespace Main.UI
         private void ReceiveCoinsUpdate(int coins)
         {
             coinsText.text = coins.ToString();
+        }
+
+        private void ReceiveInteractionUpdate(bool inInteractableArea)
+        {
+            impulseButton.SetIcon(inInteractableArea ? interactionSprite : impulseSprite);
+            impulseButton.RemoveActions();
+
+            if (inInteractableArea)
+            {
+                impulseButton.OnPressed(() => { GameEvents.onInteractionCommand?.Invoke(); });
+            }
+            else
+            {
+                impulseButton.OnPressed(() => { GameEvents.onImpulseButtonStatus?.Invoke(true); });
+                impulseButton.OnReleased(() => { GameEvents.onImpulseButtonStatus?.Invoke(false); });
+            }
         }
 
         private void RedirectCrosshair(bool detected, Vector2 enemyPosition)

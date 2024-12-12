@@ -40,6 +40,11 @@ namespace Main.Events
         public static Action onUseAbilityCommand;
 
         /// <summary>
+        /// Informs when the player pressed the "interaction" button
+        /// </summary>
+        public static Action onInteractionCommand;
+
+        /// <summary>
         /// Informs the current cooldown timer divided by the ability cooldown
         /// </summary>
         public static Action<float> onAbilityCooldown;
@@ -65,6 +70,11 @@ namespace Main.Events
         /// (Current impulse button action)
         /// </summary>
         public static Action<bool> onImpulseButtonStatus;
+
+        /// <summary>
+        /// (Is player in a interaction area)
+        /// </summary>
+        public static Action<bool> onInteractableDetected;
 
         /// <summary>
         /// (consumable sprite)

@@ -63,6 +63,7 @@ namespace Main.Weapons
         protected SpriteRenderer _weaponSpriteRenderer;
 
         private ItemType _pickupType = ItemType.weapon;
+        private bool _repeatableItem;
 
         private void Reset()
         {
@@ -84,6 +85,11 @@ namespace Main.Weapons
         {
             foreach (var module in modules)
             {
+                if(module == null)
+                {
+                    continue;
+                }
+
                 module.AttachWeapon(this);
             }
         }
@@ -167,6 +173,8 @@ namespace Main.Weapons
 
         public void Pick(PlayerController player)
         {
+            player.TryGetComponent(out _playerAttack);
+            _playerAttack.ReceiveNewWeapon(this);
         }
 
         public Transform ShouderPoint() {  return weaponShouderPoint; }
@@ -179,6 +187,7 @@ namespace Main.Weapons
         public Sprite Icon() { return weaponGraphics.sprite; }
         public ItemType Type() { return _pickupType; }
         public int Price() { return basePrice; }
+        public bool Repeatable() { return _repeatableItem; }
         public Pool Pool() { return weaponPool; }
         public Rarity Rarity() { return weaponRarity; }
         public SpriteRenderer Renderer() { return weaponGraphics; }
