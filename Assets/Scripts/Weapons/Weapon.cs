@@ -46,6 +46,7 @@ namespace Main.Weapons
 
         [Header("Modules")]
         [SerializeField] protected List<WeaponModule> modules;
+        [SerializeField] protected int moduleCapacity = 1;
 
         [Header("Debug")]
         [SerializeField] private bool reapplyModules;

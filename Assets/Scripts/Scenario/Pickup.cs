@@ -2,24 +2,55 @@ using Main.Manager;
 using Main.Enums;
 using UnityEngine;
 using Main.Player;
+using Main.Common;
+using UnityEngine.UI;
+using TMPro;
 
 namespace Main.Scenario
 {
     public class Pickup : Interactable
     {
+        [Header("Display")]
         [SerializeField] private Canvas pickupCanvas;
+        [SerializeField] private float borderAlpha = .2f;
+
+        [Header("Info")]
+        [SerializeField] private Image iconImage;
+        [SerializeField] private Image borderImage;
+        [SerializeField] private TextMeshProUGUI nameText;
+        [SerializeField] private TextMeshProUGUI typeText;
+        [SerializeField] private TextMeshProUGUI descriptionText;
+
         private Item _item;
+        private bool _showCanvas = true;
+
+        protected override void Awake()
+        {
+            base.Awake();
+            pickupCanvas.enabled = false;
+        }
 
         public void InjectItem(Item newItem)
         {
             _item = newItem;
             interactableRenderer.sprite = _item.Icon();
+
+            iconImage.sprite = _item.Icon();
+            borderImage.color = RarityColors.GetColor(_item.Rarity(), borderAlpha);
+            nameText.text = _item.Name();
+            typeText.text = _item.Type().ToString();
+            descriptionText.text = _item.Description();
         }
 
         public override void Highlight(bool toHighlight)
         {
             base.Highlight(toHighlight);
-            pickupCanvas.gameObject.SetActive(toHighlight);
+
+            if(!_showCanvas)
+            {
+                return;
+            }
+            pickupCanvas.enabled = toHighlight;
         }
 
         public override void Interact(PlayerController player)

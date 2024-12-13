@@ -1,0 +1,2331 @@
+fileFormatVersion: 2
+guid: 745ee460a6e629d4384e82f8ba70af30
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 12
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Windows Store Apps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Server
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: icons set 2-01_0
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 3798
+        width: 240
+        height: 238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d777e25b78851a469eacbe36249fa21
+      internalID: -559795283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_1
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 3798
+        width: 238
+        height: 238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0fb3b16c6cc45f4096b463f6dcf395c
+      internalID: 1166290561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_2
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 3798
+        width: 238
+        height: 238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62283abae7f7b6f4fa9831f6f7cdfb51
+      internalID: -1814349300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_3
+      rect:
+        serializedVersion: 2
+        x: 1539
+        y: 3798
+        width: 238
+        height: 238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ab8f3349b0b2de429cb4abb9b696923
+      internalID: 1268446941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_4
+      rect:
+        serializedVersion: 2
+        x: 1964
+        y: 3798
+        width: 239
+        height: 238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b97d555d2f3f2ed4cb8d298716763f94
+      internalID: -987746160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_5
+      rect:
+        serializedVersion: 2
+        x: 2388
+        y: 3798
+        width: 240
+        height: 238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e043d62435db154a87175796577735d
+      internalID: 955577877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_6
+      rect:
+        serializedVersion: 2
+        x: 2813
+        y: 3798
+        width: 240
+        height: 238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbebc6db70c530e47b077cf3f5b32d8d
+      internalID: -1988217465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_7
+      rect:
+        serializedVersion: 2
+        x: 3238
+        y: 3798
+        width: 240
+        height: 238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4881df9042df0b1459b89323f18dc8f0
+      internalID: 2057120926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_8
+      rect:
+        serializedVersion: 2
+        x: 3663
+        y: 3798
+        width: 240
+        height: 239
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 689b865b86d873b4593bea8d45819873
+      internalID: -2039493013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_9
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 3431
+        width: 240
+        height: 239
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe9bfd66f77744c4d98b8fc73eee3602
+      internalID: 2136642974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_10
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 3431
+        width: 240
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66f3829cf2bde2b4db216e5e23761691
+      internalID: -1665679294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_11
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 3431
+        width: 238
+        height: 239
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8af1b59044e58c449074afdc732cf6a
+      internalID: -1394376540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_12
+      rect:
+        serializedVersion: 2
+        x: 1537
+        y: 3431
+        width: 240
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd7646fdab6e8ab488ac7d25888fbbfb
+      internalID: 227616406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_13
+      rect:
+        serializedVersion: 2
+        x: 1964
+        y: 3431
+        width: 239
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d70a04df544d0384dab156fa0bfbed74
+      internalID: -985631107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_14
+      rect:
+        serializedVersion: 2
+        x: 2388
+        y: 3431
+        width: 241
+        height: 239
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32805e21a167ba64bae0d36f8528006e
+      internalID: -912932302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_15
+      rect:
+        serializedVersion: 2
+        x: 2813
+        y: 3431
+        width: 240
+        height: 239
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 222ca29d567dcc14eb9422b050d98122
+      internalID: 1264863500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_16
+      rect:
+        serializedVersion: 2
+        x: 3238
+        y: 3431
+        width: 240
+        height: 239
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a3b43433b3d6964f9cb35ebd2ec29e1
+      internalID: -1018851438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_17
+      rect:
+        serializedVersion: 2
+        x: 3663
+        y: 3431
+        width: 240
+        height: 239
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71ce4fd6847eb9043898b8e4fd7f37ae
+      internalID: -1925513621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_18
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 3065
+        width: 240
+        height: 238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74d00e2384c66be4eba37990ae1a8db7
+      internalID: 19853087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_19
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 3065
+        width: 238
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05072bb071fdf8c4e9636a3d5596197f
+      internalID: -931152044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_20
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 3065
+        width: 238
+        height: 239
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca94aa36ca98f6e4c81be48fee8e129a
+      internalID: -424664766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_21
+      rect:
+        serializedVersion: 2
+        x: 1539
+        y: 3065
+        width: 238
+        height: 238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a00a8e1d689c5e43ab4b324c6089bb5
+      internalID: -459919213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_22
+      rect:
+        serializedVersion: 2
+        x: 1964
+        y: 3065
+        width: 239
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6bb3ee797a15fe7429fce0a9a730b258
+      internalID: -1714267119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_23
+      rect:
+        serializedVersion: 2
+        x: 2388
+        y: 3065
+        width: 240
+        height: 238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca0019320119a3246ac4e265d72a3089
+      internalID: 1114319663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_24
+      rect:
+        serializedVersion: 2
+        x: 2813
+        y: 3065
+        width: 240
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfe8f82db6487d0498bd7405ef393467
+      internalID: -1717522892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_25
+      rect:
+        serializedVersion: 2
+        x: 3238
+        y: 3065
+        width: 240
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d762c07d6d846be48b5b675bd7d50a5f
+      internalID: 367566146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_26
+      rect:
+        serializedVersion: 2
+        x: 3663
+        y: 3065
+        width: 240
+        height: 239
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df88c761005e27f4eae4132909314dc2
+      internalID: -1606465089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_27
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 2697
+        width: 240
+        height: 242
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20fe3b28af43b7b428ab2b21db592ad1
+      internalID: 1887159495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_28
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 2697
+        width: 238
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c52fdd138fd87f499cdf65fd80e0ee4
+      internalID: -1729845514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_29
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 2697
+        width: 238
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09fc4d30fae0a7e4993e8e65d3f8e463
+      internalID: 265351647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_30
+      rect:
+        serializedVersion: 2
+        x: 1538
+        y: 2697
+        width: 239
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7322ac22102988e469d7db2c69182da6
+      internalID: 1700438482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_31
+      rect:
+        serializedVersion: 2
+        x: 1964
+        y: 2697
+        width: 239
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54372da1a40d7f9459decfcafafb5c7c
+      internalID: -651929923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_32
+      rect:
+        serializedVersion: 2
+        x: 2388
+        y: 2697
+        width: 240
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7ed450b66a7f9249aefce0181cf434d
+      internalID: -263859561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_33
+      rect:
+        serializedVersion: 2
+        x: 2813
+        y: 2697
+        width: 240
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89ce492d574f5aa498c12b300f3608e0
+      internalID: -75202800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_34
+      rect:
+        serializedVersion: 2
+        x: 3238
+        y: 2697
+        width: 240
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f0e9abaed4b5394bac56cddfc1cf31e
+      internalID: -1176374098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_35
+      rect:
+        serializedVersion: 2
+        x: 3663
+        y: 2697
+        width: 240
+        height: 241
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 693dbedbe00b3cc4aa10bb60dc65cb7b
+      internalID: 491797631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_36
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 2331
+        width: 240
+        height: 238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72a1b5be7d2840f44b7022985788d02e
+      internalID: 956051741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_37
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 2331
+        width: 239
+        height: 238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09b759def65371540aa74b52d1b47511
+      internalID: 275625066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_38
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 2331
+        width: 238
+        height: 238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f63211d63873354e8ef16edeb519199
+      internalID: 868013904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_39
+      rect:
+        serializedVersion: 2
+        x: 1539
+        y: 2331
+        width: 238
+        height: 238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f35b8994f6fe6b4fa9f7f07f44bb2ce
+      internalID: 2113336582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_40
+      rect:
+        serializedVersion: 2
+        x: 1964
+        y: 2331
+        width: 239
+        height: 238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2381989409a4dc346bd28bd61b6c943f
+      internalID: -1815647963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_41
+      rect:
+        serializedVersion: 2
+        x: 2388
+        y: 2331
+        width: 240
+        height: 238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 825f9e545c1f9a548b3eeefb4eedf19e
+      internalID: 607617913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_42
+      rect:
+        serializedVersion: 2
+        x: 2813
+        y: 2331
+        width: 240
+        height: 238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5b2cf23e96a14445bbec2649e12c2cf
+      internalID: 675904433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_43
+      rect:
+        serializedVersion: 2
+        x: 3238
+        y: 2331
+        width: 240
+        height: 238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 099d7fe0dc6ed4945bc14ea092f18f18
+      internalID: -491714955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_44
+      rect:
+        serializedVersion: 2
+        x: 3663
+        y: 2331
+        width: 240
+        height: 238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 906307f621ebff44b8609df65fb1be5a
+      internalID: 1016018437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_45
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 1964
+        width: 240
+        height: 239
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 223dd33bdf63fc749916bf7ba0d110e8
+      internalID: -1625634160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_46
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 1964
+        width: 238
+        height: 239
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c308a341a221aa242a137faf2d39f86e
+      internalID: 1253081614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_47
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 1964
+        width: 238
+        height: 239
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e5603602e7f58842a745b4d9d2cce30
+      internalID: -504550283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_48
+      rect:
+        serializedVersion: 2
+        x: 1537
+        y: 1964
+        width: 240
+        height: 239
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e254bcbe6f9c2c04c997ca5e064a7ca2
+      internalID: 644729836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_49
+      rect:
+        serializedVersion: 2
+        x: 1964
+        y: 1964
+        width: 239
+        height: 239
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4444406e4ec5884993aa7a49c2354c7
+      internalID: -580567676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_50
+      rect:
+        serializedVersion: 2
+        x: 2388
+        y: 1964
+        width: 240
+        height: 239
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2bf16b6f0821d7345aaf492d95478f69
+      internalID: 1248210850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_51
+      rect:
+        serializedVersion: 2
+        x: 2813
+        y: 1964
+        width: 240
+        height: 239
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91132ba8181097b40927ae4513673f23
+      internalID: 1731954853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_52
+      rect:
+        serializedVersion: 2
+        x: 3238
+        y: 1964
+        width: 240
+        height: 239
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b42f47732d2b40042bcc95c17d13c6c3
+      internalID: 1500516376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_53
+      rect:
+        serializedVersion: 2
+        x: 3663
+        y: 1964
+        width: 240
+        height: 239
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: efb53d7c9ce50e74288d5a037c786585
+      internalID: 901290922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_54
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 1598
+        width: 240
+        height: 238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2748f92bdf6e7345abc86e6721485ea
+      internalID: -1771330582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_55
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 1598
+        width: 238
+        height: 238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a6d5fe6f68566840825e2263764913f
+      internalID: -767922361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_56
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 1598
+        width: 238
+        height: 238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89bbea2f58b4f664098705d6df733ee1
+      internalID: 1019237128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_57
+      rect:
+        serializedVersion: 2
+        x: 1539
+        y: 1598
+        width: 238
+        height: 238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5c5047192876d74aaad4f0b48b45054
+      internalID: 1457693269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_58
+      rect:
+        serializedVersion: 2
+        x: 1961
+        y: 1598
+        width: 242
+        height: 238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ae915d59926ca04e822da8b455bbae7
+      internalID: -739136671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_59
+      rect:
+        serializedVersion: 2
+        x: 2388
+        y: 1598
+        width: 240
+        height: 238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b2fd197f42d42a408702af8778c3a95
+      internalID: 1399870157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_60
+      rect:
+        serializedVersion: 2
+        x: 2813
+        y: 1598
+        width: 240
+        height: 241
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8f59f9b85a27ed44b51534c1d56d416
+      internalID: -1863619804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_61
+      rect:
+        serializedVersion: 2
+        x: 3238
+        y: 1598
+        width: 240
+        height: 238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8142e9bd8dfe2a84e92f951498ba38d6
+      internalID: -1744850065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_62
+      rect:
+        serializedVersion: 2
+        x: 3663
+        y: 1598
+        width: 240
+        height: 238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8ae7e108f73d5343a1ddb84fc2980aa
+      internalID: 1639610782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_63
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 1230
+        width: 240
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ba73d13de7ad3b40bfb65460a5384bc
+      internalID: 2134766587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_64
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 1230
+        width: 238
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 199fb960f5ad3a74087b0adeed2a0a11
+      internalID: -650283636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_65
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 1230
+        width: 238
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 645439af41690f74599a6286b473b309
+      internalID: 76551504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_66
+      rect:
+        serializedVersion: 2
+        x: 1539
+        y: 1230
+        width: 238
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07e218ed248bf8349abe8c707ce9c4a3
+      internalID: -1308538944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_67
+      rect:
+        serializedVersion: 2
+        x: 1964
+        y: 1228
+        width: 239
+        height: 242
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 498364bf61f7a1942973cbeb9fc586f0
+      internalID: -1959963807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_68
+      rect:
+        serializedVersion: 2
+        x: 2388
+        y: 1230
+        width: 241
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc9b011f5e2835e46b648e210fbb1dae
+      internalID: -1427571641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_69
+      rect:
+        serializedVersion: 2
+        x: 2813
+        y: 1230
+        width: 240
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2a1c28580aff0c4a8dc14bf68fb4e97
+      internalID: 2039904602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_70
+      rect:
+        serializedVersion: 2
+        x: 3238
+        y: 1230
+        width: 240
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1810b4a299ce4594ea23c362509e35a4
+      internalID: -436260825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_71
+      rect:
+        serializedVersion: 2
+        x: 3663
+        y: 1230
+        width: 240
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a30bc74a15e3aaa4d9f63483694020e0
+      internalID: -1161734396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_72
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 864
+        width: 240
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34664f09b631c6047ace52f4527d8169
+      internalID: 1329899482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_73
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 864
+        width: 238
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9162c3d57d51a6444850f8a29838b002
+      internalID: -855216097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_74
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 864
+        width: 238
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b0cebceb606e9941a4daca0657b305a
+      internalID: -2042490520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_75
+      rect:
+        serializedVersion: 2
+        x: 1539
+        y: 864
+        width: 238
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b4afd5333e4cdd4d905b65985aa67a5
+      internalID: 1938712301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_76
+      rect:
+        serializedVersion: 2
+        x: 1964
+        y: 864
+        width: 239
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5cd01be9d04c86d4eb1db86dd72c6df8
+      internalID: -461081785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_77
+      rect:
+        serializedVersion: 2
+        x: 2388
+        y: 864
+        width: 240
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a748d1b97e65c63489de15b40c3f4ff7
+      internalID: -696136587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_78
+      rect:
+        serializedVersion: 2
+        x: 2813
+        y: 864
+        width: 240
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60133241e82915643ab0ea68ee6bf205
+      internalID: 1320661353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_79
+      rect:
+        serializedVersion: 2
+        x: 3238
+        y: 864
+        width: 240
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7f287895547a9f47af4cdb7a864a1a5
+      internalID: -65517195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_80
+      rect:
+        serializedVersion: 2
+        x: 3663
+        y: 864
+        width: 240
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a41b12f2ee526b4fb700b68aa9e6c86
+      internalID: 246874790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_81
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 497
+        width: 240
+        height: 239
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b3316c001aef9b4d8e89b71db0e3f0c
+      internalID: -1491771151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_82
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 496
+        width: 238
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ff0a9b989a4dcb418510c9a7deb6ea1
+      internalID: 389891987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_83
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 496
+        width: 238
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69dfc282a28e5bc459730067b51cd54a
+      internalID: 547893286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_84
+      rect:
+        serializedVersion: 2
+        x: 1539
+        y: 496
+        width: 238
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdc1ca7b5ef4b41478761d4db7da3323
+      internalID: -1263312143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_85
+      rect:
+        serializedVersion: 2
+        x: 1964
+        y: 497
+        width: 239
+        height: 239
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95ca887a77c23d44f85edb2d2d202f1b
+      internalID: -2115668781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_86
+      rect:
+        serializedVersion: 2
+        x: 2388
+        y: 497
+        width: 240
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e26b4c8f390b6464d83b6787ebb4ddca
+      internalID: 825254946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_87
+      rect:
+        serializedVersion: 2
+        x: 2813
+        y: 496
+        width: 240
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa4e86f4d3c00364aaecc57819f0af02
+      internalID: 1000731892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_88
+      rect:
+        serializedVersion: 2
+        x: 3238
+        y: 497
+        width: 240
+        height: 239
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2618392d3f119d4fa018cc59ad9746f
+      internalID: -1623642328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_89
+      rect:
+        serializedVersion: 2
+        x: 3663
+        y: 497
+        width: 240
+        height: 239
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b40cb323ce6d0ef408d5bf96447afdd1
+      internalID: -541476257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_90
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 129
+        width: 240
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 044bb9560c7336142a4c370455b84e83
+      internalID: 1143567855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_91
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 131
+        width: 238
+        height: 238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1b29093755b53049b40398638f06bbe
+      internalID: -134157865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_92
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 130
+        width: 238
+        height: 239
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17cb859ed22636745bd72e3dbc412e3c
+      internalID: 340420714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_93
+      rect:
+        serializedVersion: 2
+        x: 1537
+        y: 129
+        width: 240
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa9510210cd747245a0034529d0f7c71
+      internalID: -1187560413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_94
+      rect:
+        serializedVersion: 2
+        x: 1964
+        y: 131
+        width: 239
+        height: 238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fae2e848b3f79684ba97e17d00f98101
+      internalID: -1962962633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_95
+      rect:
+        serializedVersion: 2
+        x: 2388
+        y: 130
+        width: 241
+        height: 239
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91c7d150975391b4891890d53681c40a
+      internalID: 616188519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_96
+      rect:
+        serializedVersion: 2
+        x: 2813
+        y: 131
+        width: 240
+        height: 238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e58c157ed53106468aada564095e62c
+      internalID: -1387571292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_97
+      rect:
+        serializedVersion: 2
+        x: 3238
+        y: 131
+        width: 240
+        height: 238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f6f4c70d5f38a34480b001bb5274995
+      internalID: 1173426074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons set 2-01_98
+      rect:
+        serializedVersion: 2
+        x: 3663
+        y: 131
+        width: 240
+        height: 238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02cd6e9c08894ef4bbc4175d9a9b117f
+      internalID: 1670559350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      icons set 2-01_0: -559795283
+      icons set 2-01_1: 1166290561
+      icons set 2-01_10: -1665679294
+      icons set 2-01_11: -1394376540
+      icons set 2-01_12: 227616406
+      icons set 2-01_13: -985631107
+      icons set 2-01_14: -912932302
+      icons set 2-01_15: 1264863500
+      icons set 2-01_16: -1018851438
+      icons set 2-01_17: -1925513621
+      icons set 2-01_18: 19853087
+      icons set 2-01_19: -931152044
+      icons set 2-01_2: -1814349300
+      icons set 2-01_20: -424664766
+      icons set 2-01_21: -459919213
+      icons set 2-01_22: -1714267119
+      icons set 2-01_23: 1114319663
+      icons set 2-01_24: -1717522892
+      icons set 2-01_25: 367566146
+      icons set 2-01_26: -1606465089
+      icons set 2-01_27: 1887159495
+      icons set 2-01_28: -1729845514
+      icons set 2-01_29: 265351647
+      icons set 2-01_3: 1268446941
+      icons set 2-01_30: 1700438482
+      icons set 2-01_31: -651929923
+      icons set 2-01_32: -263859561
+      icons set 2-01_33: -75202800
+      icons set 2-01_34: -1176374098
+      icons set 2-01_35: 491797631
+      icons set 2-01_36: 956051741
+      icons set 2-01_37: 275625066
+      icons set 2-01_38: 868013904
+      icons set 2-01_39: 2113336582
+      icons set 2-01_4: -987746160
+      icons set 2-01_40: -1815647963
+      icons set 2-01_41: 607617913
+      icons set 2-01_42: 675904433
+      icons set 2-01_43: -491714955
+      icons set 2-01_44: 1016018437
+      icons set 2-01_45: -1625634160
+      icons set 2-01_46: 1253081614
+      icons set 2-01_47: -504550283
+      icons set 2-01_48: 644729836
+      icons set 2-01_49: -580567676
+      icons set 2-01_5: 955577877
+      icons set 2-01_50: 1248210850
+      icons set 2-01_51: 1731954853
+      icons set 2-01_52: 1500516376
+      icons set 2-01_53: 901290922
+      icons set 2-01_54: -1771330582
+      icons set 2-01_55: -767922361
+      icons set 2-01_56: 1019237128
+      icons set 2-01_57: 1457693269
+      icons set 2-01_58: -739136671
+      icons set 2-01_59: 1399870157
+      icons set 2-01_6: -1988217465
+      icons set 2-01_60: -1863619804
+      icons set 2-01_61: -1744850065
+      icons set 2-01_62: 1639610782
+      icons set 2-01_63: 2134766587
+      icons set 2-01_64: -650283636
+      icons set 2-01_65: 76551504
+      icons set 2-01_66: -1308538944
+      icons set 2-01_67: -1959963807
+      icons set 2-01_68: -1427571641
+      icons set 2-01_69: 2039904602
+      icons set 2-01_7: 2057120926
+      icons set 2-01_70: -436260825
+      icons set 2-01_71: -1161734396
+      icons set 2-01_72: 1329899482
+      icons set 2-01_73: -855216097
+      icons set 2-01_74: -2042490520
+      icons set 2-01_75: 1938712301
+      icons set 2-01_76: -461081785
+      icons set 2-01_77: -696136587
+      icons set 2-01_78: 1320661353
+      icons set 2-01_79: -65517195
+      icons set 2-01_8: -2039493013
+      icons set 2-01_80: 246874790
+      icons set 2-01_81: -1491771151
+      icons set 2-01_82: 389891987
+      icons set 2-01_83: 547893286
+      icons set 2-01_84: -1263312143
+      icons set 2-01_85: -2115668781
+      icons set 2-01_86: 825254946
+      icons set 2-01_87: 1000731892
+      icons set 2-01_88: -1623642328
+      icons set 2-01_89: -541476257
+      icons set 2-01_9: 2136642974
+      icons set 2-01_90: 1143567855
+      icons set 2-01_91: -134157865
+      icons set 2-01_92: 340420714
+      icons set 2-01_93: -1187560413
+      icons set 2-01_94: -1962962633
+      icons set 2-01_95: 616188519
+      icons set 2-01_96: -1387571292
+      icons set 2-01_97: 1173426074
+      icons set 2-01_98: 1670559350
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

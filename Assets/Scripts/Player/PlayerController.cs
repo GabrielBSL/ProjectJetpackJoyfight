@@ -12,13 +12,17 @@ namespace Main.Player
     public class PlayerController : MonoBehaviour
     {
         [Header("Modules")]
-        [SerializeField] private List<PlayerModule> modules;
+        [SerializeField] private List<PlayerModule> playerModules;
+        [SerializeField] private List<WeaponModule> weaponModules;
 
         [Header("Ability")]
         [SerializeField] private Ability ability;
 
         [Header("Consumable")]
         [SerializeField] private Consumable consumable;
+
+        [Header("Pickup")]
+        [SerializeField] private Pickup pickupPrefab;
 
         [Header("Debug")]
         [SerializeField] private bool reapplyModules;
@@ -91,9 +95,11 @@ namespace Main.Player
             }
         }
 
+
+
         private void ReapplyModules()
         {
-            foreach (PlayerModule module in modules)
+            foreach (PlayerModule module in playerModules)
             {
                 if (module.Attached)
                 {
@@ -103,11 +109,32 @@ namespace Main.Player
             }
         }
 
+        public void AddConsumable(Consumable newConsumable)
+        {
+            if(consumable != null)
+            {
+                CreatePickup(consumable);
+            }
+
+            consumable = newConsumable;
+            GameEvents.onPlayerConsumableUpdate?.Invoke(consumable?.Icon());
+        }
+
         private void UseConsumable()
         {
             consumable?.Consume(this);
             consumable = null;
             GameEvents.onPlayerConsumableUpdate?.Invoke(null);
+        }
+
+        public void AddAbility(Ability newAbility)
+        {
+            if (ability != null)
+            {
+                CreatePickup(ability);
+            }
+            ability = newAbility;
+            GameEvents.onPlayerAbilityUpdate?.Invoke(ability?.Icon());
         }
 
         private void UseAbility()
@@ -127,6 +154,34 @@ namespace Main.Player
             {
                 _onAbilityCooldown = false;
             });
+        }
+
+        public void AddPlayerModule(PlayerModule module)
+        {
+            if (module == null)
+            {
+                return;
+            }
+
+            module.AttachPlayer(this);
+            playerModules.Add(module);
+        }
+
+        public void AddWeaponModlue(WeaponModule module)
+        {
+            if (module == null)
+            {
+                return;
+            }
+
+            weaponModules.Add(module);
+
+        }
+
+        public void CreatePickup(Item itemToInject)
+        {
+            Pickup newPickup = Instantiate(pickupPrefab, transform.position, Quaternion.identity);
+            newPickup.InjectItem(itemToInject);
         }
     }
 }

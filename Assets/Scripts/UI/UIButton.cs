@@ -50,5 +50,10 @@ namespace Main.UI
         {
             buttonIcon.sprite = newIcon;
         }
+
+        public void SetColor(Color newColor)
+        {
+            buttonIcon.color = newColor;
+        }
     }
 }

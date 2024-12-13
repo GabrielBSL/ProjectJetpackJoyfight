@@ -43,7 +43,7 @@ namespace Main.Player
 
         public void Pick(PlayerController player)
         {
-
+            player.AddAbility(this);
         }
 
         public string Name() { return abilityName; }

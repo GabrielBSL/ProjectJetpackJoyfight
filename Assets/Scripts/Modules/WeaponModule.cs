@@ -57,7 +57,7 @@ namespace Main.Modules
         }
         public void Pick(PlayerController player)
         {
-
+            player.AddWeaponModlue(this);
         }
 
         public string Name() { return weaponModuleName; }

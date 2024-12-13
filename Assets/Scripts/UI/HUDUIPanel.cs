@@ -19,7 +19,7 @@ namespace Main.UI
         [SerializeField] private UIButton impulseButton;
         [SerializeField] private UIButton weaponButton;
         [SerializeField] private UIButton abilityButton;
-        [SerializeField] private UIButton itemButton;
+        [SerializeField] private UIButton consumableButton;
 
         [Header("Ability")]
         [SerializeField] private Image rechargeBarImage;
@@ -79,7 +79,7 @@ namespace Main.UI
 
             weaponButton.OnReleased(() => { GameEvents.onWeaponSwitchCommand?.Invoke(); });
             abilityButton.OnPressed(() => { GameEvents.onUseAbilityCommand?.Invoke(); });
-            itemButton.OnPressed(() => { GameEvents.onUseConsumableCommand?.Invoke(); });
+            consumableButton.OnPressed(() => { GameEvents.onUseConsumableCommand?.Invoke(); });
         }
 
         private void OnDisable()
@@ -135,11 +135,17 @@ namespace Main.UI
 
         private void ReceivePlayerConsumable(Sprite consumableIcon)
         {
-            itemButton.SetIcon(consumableIcon);
+            Color iconColor = consumableIcon == null ? new Color(1, 1, 1, 0) : new Color(1, 1, 1, 1);
+
+            consumableButton.SetColor(iconColor);
+            consumableButton.SetIcon(consumableIcon);
         }
 
         private void ReceivePlayerAbility(Sprite abilityIcon)
         {
+            Color iconColor = abilityIcon == null ? new Color(1, 1, 1, 0) : new Color(1, 1, 1, 1);
+
+            abilityButton.SetColor(iconColor);
             abilityButton.SetIcon(abilityIcon);
         }
 

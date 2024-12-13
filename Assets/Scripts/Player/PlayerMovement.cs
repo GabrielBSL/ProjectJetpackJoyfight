@@ -3,6 +3,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Utils.Tween;
 
 namespace Main.Player
 {
@@ -33,7 +34,8 @@ namespace Main.Player
         [SerializeField] private float jetpackWastePerSec = 20;
         [SerializeField] private float jetpackReplenishmentOnAir = 50;
         [SerializeField] private float jetpackReplenishmentOnGround = 250;
-        [SerializeField] private float jetpackReplenishmentDelayAfterUse = .33f;
+        [SerializeField] private float jetpackReplenishmentDelayAfterUse = .2f;
+        [SerializeField] private float jetpackReplenishmentDelayAfterEmpty = .33f;
 
         [Header("Dash")]
         [SerializeField] private float dashForce = 20;
@@ -46,31 +48,25 @@ namespace Main.Player
         private float _initialGravityScale;
         private float _horizontalDirection = 0;
 
-        //Dash Timers
-        private float _doubleTapDelayTimer = 0;
-        private float _dashDelayTimer = 0;
-        private float _horizontalInputOverrideTimer;
-        private float _jetpackDelayTimer;
-
         private float _currentDashDirection;
         private float _currentJetpackFuel;
 
         private float _verticalSpeedBonusMultiplier = 1;
         private float _minimalVerticalSpeedBonusMultiplier = .2f;
         private float _verticalSpeedBonusAddtive = 0;
-        private float _minimalVerticalSpeedBonusAddtive;
 
         private float _horizontalSpeedBonusMultiplier = 1;
         private float _minimalHorizontalSpeedBonusMultiplier = .2f;
         private float _horizontalSpeedBonusAddtive = 0;
-        private float _minimalHorizontalSpeedBonusAddtive;
 
         private bool _isFloating;
         private bool _isOnGround;
+        private bool _isOnDashDelay;
+        private bool _isOnDoubleTapDelay;
+        private bool _isOnJetpackAirUseDelay;
         private bool _onJetpackReplenishmentDelay;
+        private bool _onHorizontalInputOverride;
         private bool _horizontalInputReading = true;
-
-        private Coroutine _jetpackDelayCoroutine;
 
         private void Awake()
         {
@@ -84,7 +80,6 @@ namespace Main.Player
             verticalInput.canceled += _ => TranslateVerticalInput(false);
 
             _currentJetpackFuel = jetpackFuelSize;
-            _minimalHorizontalSpeedBonusAddtive = -maxHorizontalSpeed * .75f;
         }
 
         private void OnEnable()
@@ -113,19 +108,6 @@ namespace Main.Player
             _controller.onJetpackMaxTankUpdate?.Invoke(jetpackFuelSize);
         }
 
-        private void Update()
-        {
-            UpdateTimers();
-        }
-
-        private void UpdateTimers()
-        {
-            _doubleTapDelayTimer = Mathf.Max(0, _doubleTapDelayTimer - Time.deltaTime);
-            _dashDelayTimer = Mathf.Max(0, _dashDelayTimer - Time.deltaTime);
-            _horizontalInputOverrideTimer = Mathf.Max(0, _horizontalInputOverrideTimer - Time.deltaTime);
-            _jetpackDelayTimer = Mathf.Max(0, _jetpackDelayTimer - Time.deltaTime);
-        }
-
         private void FixedUpdate()
         {
             //Normal movement
@@ -140,7 +122,7 @@ namespace Main.Player
 
         private void SetDesiredHorizontalVelocity()
         {
-            if (!_horizontalInputReading || _horizontalInputOverrideTimer > 0)
+            if (!_horizontalInputReading || _onHorizontalInputOverride)
             {
                 return;
             }
@@ -168,6 +150,12 @@ namespace Main.Player
                 if(_currentJetpackFuel == 0)
                 {
                     _isFloating = false;
+
+                    if (!_onJetpackReplenishmentDelay)
+                    {
+                        _onJetpackReplenishmentDelay = true;
+                        TweenHandler.Callback(jetpackReplenishmentDelayAfterEmpty, () => { _onJetpackReplenishmentDelay = false; });
+                    }
                 }
                 else
                 {
@@ -194,7 +182,7 @@ namespace Main.Player
             //Special case when the player is on air but not using jetpack
             else
             {
-                if (_jetpackDelayTimer == 0)
+                if (!_onJetpackReplenishmentDelay && !_isOnJetpackAirUseDelay)
                 {
                     _currentJetpackFuel = Mathf.Min(_currentJetpackFuel + (jetpackReplenishmentOnAir * Time.fixedDeltaTime), jetpackFuelSize);
                 }
@@ -218,16 +206,21 @@ namespace Main.Player
 
             if (_horizontalDirection == 0)
             {
-                if (_doubleTapDelayTimer > 0 && Mathf.Sign(value) == Mathf.Sign(_currentDashDirection) && _dashDelayTimer == 0)
+                if (_isOnDoubleTapDelay && Mathf.Sign(value) == Mathf.Sign(_currentDashDirection) && !_isOnDashDelay)
                 {
-                    _dashDelayTimer = dashDelay;
-                    _horizontalInputOverrideTimer = horizontalInputOverride;
+                    _isOnDashDelay = true;
+                    TweenHandler.Callback(dashDelay, () => { _isOnDashDelay = false; });
+
+                    _onHorizontalInputOverride = true;
+                    TweenHandler.Callback(horizontalInputOverride, () => { _onHorizontalInputOverride = false; });
+
                     rb2d.AddForce(Vector2.right * dashForce * Mathf.Sign(_currentDashDirection), ForceMode2D.Impulse);
                 }
 
-                if (Mathf.Abs(value) > 0 && _doubleTapDelayTimer == 0)
+                if (Mathf.Abs(value) > 0 && !_isOnDoubleTapDelay)
                 {
-                    _doubleTapDelayTimer = doubleTapDelay;
+                    _isOnDoubleTapDelay = true;
+                    TweenHandler.Callback(doubleTapDelay, () => { _isOnDoubleTapDelay = false; });
                     _currentDashDirection = value;
                 }
             }
@@ -243,17 +236,17 @@ namespace Main.Player
                 return;
             }
 
-            _isFloating = context;
-
-            if (!_isFloating)
-            {
-                _jetpackDelayTimer = jetpackReplenishmentDelayAfterUse;
-            } 
-
-            if (_isOnGround && _isFloating)
+            if (_isOnGround && context)
             {
                 rb2d.AddForce(Vector2.up * initialVerticalImpulse, ForceMode2D.Impulse);
             }
+            else if(!_isOnGround && !context)
+            {
+                _isOnJetpackAirUseDelay = true;
+                TweenHandler.Callback(jetpackReplenishmentDelayAfterUse, () => { _isOnJetpackAirUseDelay = false; });
+            }
+
+            _isFloating = context;
         }
 
         public void AddVerticalSpeedBonusMultiplier(float value)

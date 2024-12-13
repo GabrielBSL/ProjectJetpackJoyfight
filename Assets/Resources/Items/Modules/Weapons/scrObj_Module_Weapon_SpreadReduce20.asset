@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weaponModuleName: Long gun barrel
   description: Reduce weapon spread
-  icon: {fileID: 0}
-  moduleEffects:
-  - {fileID: 11400000, guid: 66bd1b62fef9ae54286bb9b28e817cea, type: 2}
+  icon: {fileID: -1491771151, guid: 745ee460a6e629d4384e82f8ba70af30, type: 3}
+  basePrice: 0
   moduleRarity: 2
   modulePool: 1
+  moduleEffects:
+  - {fileID: 11400000, guid: 66bd1b62fef9ae54286bb9b28e817cea, type: 2}

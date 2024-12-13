@@ -7,7 +7,7 @@ namespace Main.Scenario
     {
         protected SpriteRenderer interactableRenderer;
 
-        private void Awake()
+        protected virtual void Awake()
         {
             transform.GetChild(0).TryGetComponent(out interactableRenderer);
         }

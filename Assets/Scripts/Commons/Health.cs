@@ -34,9 +34,9 @@ namespace Main
 
         public virtual void AddToHealth(float healthToAdd)
         {
-            _currentHealth += healthToAdd;
+            _currentHealth = Mathf.Clamp(0, maxHealth, _currentHealth + healthToAdd);
 
-            if( _currentHealth <= 0)
+            if( _currentHealth == 0)
             {
                 StartDeathSequence();
             }

@@ -30,7 +30,7 @@ namespace Main.Scenario
 
         public void Pick(PlayerController player)
         {
-
+            player.AddConsumable(this);
         }
 
         public string Name() { return consumableName; }

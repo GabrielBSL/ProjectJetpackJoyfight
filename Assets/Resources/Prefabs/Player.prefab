@@ -1696,10 +1696,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6fbda90fdfd02f34592ac4514a71522e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  modules:
-  - {fileID: 11400000, guid: 0bac9a02047f752408a9684b07bc7271, type: 2}
-  ability: {fileID: 11400000, guid: 0c5a609df31217c409990962575a92a8, type: 2}
-  consumable: {fileID: 11400000, guid: ba7f71082cc3ca7479231b487b45e40d, type: 2}
+  playerModules: []
+  weaponModules: []
+  ability: {fileID: 0}
+  consumable: {fileID: 0}
+  pickupPrefab: {fileID: 0}
   reapplyModules: 0
   detectAbility: 0
   detectConsumable: 0
@@ -1803,10 +1804,11 @@ MonoBehaviour:
   gravitationForceOnFloatingEnd: 0.8
   gravitationForceOnFalling: 1.5
   jetpackFuelSize: 100
-  jetpackWastePerSec: 20
+  jetpackWastePerSec: 25
   jetpackReplenishmentOnAir: 50
   jetpackReplenishmentOnGround: 250
-  jetpackReplenishmentDelayAfterUse: 0.5
+  jetpackReplenishmentDelayAfterUse: 0.3
+  jetpackReplenishmentDelayAfterEmpty: 0.5
   dashForce: 20
   horizontalInputOverride: 0.15
   doubleTapDelay: 0.2
