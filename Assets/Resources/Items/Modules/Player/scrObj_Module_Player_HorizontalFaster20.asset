@@ -15,7 +15,7 @@ MonoBehaviour:
   playerModuleName: Jet shoes
   description: Player move 20% faster horizontally
   icon: {fileID: -436260825, guid: 745ee460a6e629d4384e82f8ba70af30, type: 3}
-  basePrice: 0
+  basePrice: 20
   moduleRarity: 1
   modulePool: 1
   moduleEffects:

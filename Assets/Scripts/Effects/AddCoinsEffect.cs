@@ -1,7 +1,5 @@
-using Main.Events;
+using Main.Manager;
 using Main.Player;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 
@@ -15,7 +13,8 @@ namespace Main.Effects
         public override void ApplyEffect(PlayerController player)
         {
             base.ApplyEffect(player);
-            GameEvents.onAddCoins?.Invoke(amount);
+
+            GameplayManager.instance?.AddCoins(amount);
         }
     }
 }

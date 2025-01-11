@@ -1,5 +1,4 @@
-using Main.Enums;
-using Main.Events;
+using Main.Common;
 using Main.Modules;
 using Main.Player;
 using Main.Scenario;
@@ -112,6 +111,8 @@ namespace Main.Weapons
                     weaponCadenceTimer = shootDelay;
                     IsReloading = false;
                 }
+
+                _playerAttack?.SetWeaponEnergyBar(IsReloading, maxEnergy, currentEnergy);
             }
 
             if (!isActivated)
@@ -127,7 +128,6 @@ namespace Main.Weapons
                 weaponCadenceTimer -= shootDelay;
             }
 
-            GameEvents.onWeaponEnergyUpdate?.Invoke(IsReloading, maxEnergy, currentEnergy);
         }
 
         private void ReapplyModules()
@@ -164,6 +164,8 @@ namespace Main.Weapons
             }
 
             currentEnergy -= shootEnergy;
+            _playerAttack?.SetWeaponEnergyBar(IsReloading, maxEnergy, currentEnergy);
+
             return true;
         }
 

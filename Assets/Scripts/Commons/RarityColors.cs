@@ -1,4 +1,4 @@
-using Main.Enums;
+using Main.Common;
 using UnityEngine;
 
 namespace Main.Common

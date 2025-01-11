@@ -1,4 +1,5 @@
 using Main.Events;
+using Main.Events.UI;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -49,20 +50,22 @@ namespace Main.UI
                 joystickHandle.position = _currentJoystickHandlePos;
             }
 
-            if(_currentDragDistance > deadZone)
+            StickMovementEvent stickMovementEvent = new StickMovementEvent(Vector2.zero);
+
+            if (_currentDragDistance > deadZone)
             {
-                GameEvents.onStickMovement?.Invoke((_currentJoystickHandlePos - _pointerDownPosition).normalized);
+                stickMovementEvent = new StickMovementEvent((_currentJoystickHandlePos - _pointerDownPosition).normalized);
             }
-            else
-            {
-                GameEvents.onStickMovement?.Invoke(Vector2.zero);
-            }
+
+            EventBus.Raise(stickMovementEvent);
         }
 
         public void OnPointerUp(PointerEventData eventData)
         {
-            joystick.gameObject.SetActive(false);
-            GameEvents.onStickMovement?.Invoke(Vector2.zero);
+            joystick.gameObject.SetActive(false); 
+            
+            StickMovementEvent stickMovementEvent = new StickMovementEvent(Vector2.zero);
+            EventBus.Raise(stickMovementEvent);
         }
     }
 }

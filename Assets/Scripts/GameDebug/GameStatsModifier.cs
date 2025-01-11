@@ -1,6 +1,4 @@
-using Main.Events;
-using System.Collections;
-using System.Collections.Generic;
+using Main.Manager;
 using UnityEngine;
 
 namespace Main.GameDebug
@@ -15,7 +13,7 @@ namespace Main.GameDebug
             if (addCoins)
             {
                 addCoins = false;
-                GameEvents.onAddCoins(coinsToAdd);
+                GameplayManager.instance?.AddCoins(coinsToAdd);
             }
         }
     }

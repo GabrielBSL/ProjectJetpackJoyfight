@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc0feb0fe3ca387448cff6947dd58ed6, type: 3}
+  m_Name: templateSet_DungeonCorridors
+  m_EditorClassIdentifier: 
+  RoomTemplates:
+  - {fileID: 2220987329960609471, guid: b5983bf3d8bb739428626ba7d09ea4ad, type: 3}
+  - {fileID: 8670848562438548368, guid: f6292b02ac8016e45ac1d1cb32a27cb2, type: 3}

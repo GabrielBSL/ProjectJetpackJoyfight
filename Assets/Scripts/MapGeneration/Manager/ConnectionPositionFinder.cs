@@ -22,14 +22,14 @@ namespace Main.MapGeneration.Manager
 
                 foreach (Vector2Int connection in connections)
                 {
-                    if(connection.x == i) connectedPackIds.Add(connection.y);
-                    else if(connection.y == i) connectedPackIds.Add(connection.x);
-                }
-
-                string packs = "";
-                for (int j = 0; j < connectedPackIds.Count; j++)
-                {
-                    packs += connectedPackIds[j] + " ";
+                    if (connection.x == i)
+                    {
+                        connectedPackIds.Add(connection.y);
+                    }
+                    else if (connection.y == i)
+                    {
+                        connectedPackIds.Add(connection.x);
+                    }
                 }
 
                 for (int j = 0; j < connectedPackIds.Count; j++)

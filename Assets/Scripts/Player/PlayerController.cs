@@ -5,6 +5,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using Utils.Tween;
+using Main.Events.UI;
+using Main.UI;
 
 //||
 namespace Main.Player
@@ -29,14 +31,17 @@ namespace Main.Player
         [SerializeField] private bool detectAbility;
         [SerializeField] private bool detectConsumable;
 
-        //Normal Events
-        [HideInInspector] public UnityEvent<bool> onCharacterFlip;
+        //Movement events
+        [HideInInspector] public UnityEvent<bool> onPlayerFlip;
         [HideInInspector] public UnityEvent<bool> onGround;
         [HideInInspector] public UnityEvent<float> onHorizontalMovement;
         [HideInInspector] public UnityEvent<float> onFocusPointUpdate;
         [HideInInspector] public UnityEvent<float> onMaxSpeedUpdate;
 
-        //Health Events
+        //Interactable events
+        [HideInInspector] public UnityEvent<bool> onInteractableDetected;
+
+        //Health events
         /// <summary>
         /// on damage taken event, the invincibility duration is passed when invoked
         /// </summary>
@@ -55,23 +60,23 @@ namespace Main.Player
         {
             if(consumable != null)
             {
-                GameEvents.onPlayerConsumableUpdate?.Invoke(consumable?.Icon());
+                CanvasManager.instance?.ReceivePlayerConsumable(consumable?.Icon());
             }
             if(ability != null)
             {
-                GameEvents.onPlayerAbilityUpdate?.Invoke(ability?.Icon());
+                CanvasManager.instance?.ReceivePlayerAbility(ability?.Icon());
             }
         }
 
         private void OnEnable()
         {
-            GameEvents.onUseConsumableCommand += UseConsumable;
-            GameEvents.onUseAbilityCommand += UseAbility;
+            EventBus.Subscribe<ConsumableCommandEvent>(UseConsumable);
+            EventBus.Subscribe<AbilityCommandEvent>(UseAbility);
         }
         private void OnDisable()
         {
-            GameEvents.onUseConsumableCommand -= UseConsumable;
-            GameEvents.onUseAbilityCommand -= UseAbility;
+            EventBus.Unsubscribe<ConsumableCommandEvent>(UseConsumable);
+            EventBus.Unsubscribe<AbilityCommandEvent>(UseAbility);
         }
 
         private void Update()
@@ -85,17 +90,15 @@ namespace Main.Player
             if(detectConsumable)
             {
                 detectConsumable = false;
-                GameEvents.onPlayerConsumableUpdate?.Invoke(consumable?.Icon());
+                CanvasManager.instance?.ReceivePlayerConsumable(consumable?.Icon());
             }
 
             if (detectAbility)
             {
                 detectAbility = false;
-                GameEvents.onPlayerAbilityUpdate?.Invoke(ability?.Icon());
+                CanvasManager.instance?.ReceivePlayerAbility(ability?.Icon());
             }
         }
-
-
 
         private void ReapplyModules()
         {
@@ -117,14 +120,7 @@ namespace Main.Player
             }
 
             consumable = newConsumable;
-            GameEvents.onPlayerConsumableUpdate?.Invoke(consumable?.Icon());
-        }
-
-        private void UseConsumable()
-        {
-            consumable?.Consume(this);
-            consumable = null;
-            GameEvents.onPlayerConsumableUpdate?.Invoke(null);
+            CanvasManager.instance?.ReceivePlayerConsumable(consumable?.Icon());
         }
 
         public void AddAbility(Ability newAbility)
@@ -134,10 +130,17 @@ namespace Main.Player
                 CreatePickup(ability);
             }
             ability = newAbility;
-            GameEvents.onPlayerAbilityUpdate?.Invoke(ability?.Icon());
+            CanvasManager.instance?.ReceivePlayerAbility(ability?.Icon());
         }
 
-        private void UseAbility()
+        private void UseConsumable(ConsumableCommandEvent eventData = null)
+        {
+            consumable?.Consume(this);
+            consumable = null;
+            CanvasManager.instance?.ReceivePlayerConsumable(null);
+        }
+
+        private void UseAbility(AbilityCommandEvent eventData = null)
         {
             if (_onAbilityCooldown || ability == null)
             {
@@ -147,13 +150,8 @@ namespace Main.Player
             ability.Use(this);
             _onAbilityCooldown = true;
 
-            TweenHandler.TweenFloat(0, 1, ability.Cooldown, (float value) =>
-            {
-                GameEvents.onAbilityCooldown?.Invoke(value);
-            }, () =>
-            {
-                _onAbilityCooldown = false;
-            });
+            CanvasManager.instance?.ReceiveAbilityCooldown(ability.Cooldown);
+            TweenHandler.Callback(ability.Cooldown, () => { _onAbilityCooldown = false; });
         }
 
         public void AddPlayerModule(PlayerModule module)

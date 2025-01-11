@@ -1,5 +1,5 @@
 using Main.Events;
-using System.Collections;
+using Main.UI;
 using UnityEngine;
 using Utils.Tween;
 
@@ -28,7 +28,8 @@ namespace Main.Player
                 _controller.onDamageTaken?.Invoke(invencibilityAfterDamageDuration, contact);
                 CanTakeDamage = false;
                 TweenHandler.Callback(invencibilityAfterDamageDuration, () => { CanTakeDamage = true; });
-                GameEvents.onPlayerHealthUpdate?.Invoke(_currentHealth, maxHealth);
+
+                CanvasManager.instance?.ReceivePlayerHealth(maxHealth, _currentHealth);
             }
 
             return true;
@@ -37,7 +38,7 @@ namespace Main.Player
         public override void AddToHealth(float healthToAdd)
         {
             base.AddToHealth(healthToAdd);
-            GameEvents.onPlayerHealthUpdate?.Invoke(_currentHealth, maxHealth);
+            CanvasManager.instance?.ReceivePlayerHealth(maxHealth, _currentHealth);
         }
     }
 }

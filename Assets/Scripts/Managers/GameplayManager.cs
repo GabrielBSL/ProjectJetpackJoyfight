@@ -1,8 +1,8 @@
 using Main.Enemy;
 using Main.Events;
 using Main.Player;
-using Main.VCamera;
-using System;
+using Main.Scenario;
+using Main.UI;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -10,24 +10,68 @@ namespace Main.Manager
 {
     public class GameplayManager : MonoBehaviour
     {
+        public static GameplayManager instance;
+
         private PlayerController _player;
         private List<EnemyController> _activeEnemies;
 
+        private int _stage = 1;
         private int _coinAmount = 0;
+        private bool _gamePaused;
 
-        private void OnEnable()
+        private void Awake()
         {
-            GameEvents.onAddCoins += ReceiveCoins;
-        }
-        private void OnDisable()
-        {
-            GameEvents.onAddCoins -= ReceiveCoins;
+            if(instance != null)
+            {
+                Destroy(gameObject);
+                return;    
+            }
+
+            instance = this;
+            DontDestroyOnLoad(gameObject);
         }
 
-        private void ReceiveCoins(int amountToAdd)
+        public void AddCoins(int amount)
         {
-            _coinAmount += amountToAdd;
-            GameEvents.onCoinsUpdate?.Invoke(_coinAmount);
+            _coinAmount += amount;
+            CanvasManager.instance?.ReceiveCoinsUpdate(_coinAmount);
+        }
+
+        public int GetCoins()
+        {
+            return _coinAmount;
+        }
+
+        public int GetStage()
+        {
+            return _stage;
+        }
+
+        public void ReceivePauseRequest()
+        {
+            if(_gamePaused)
+            {
+                return;
+            }
+
+            _gamePaused = true;
+            Time.timeScale = 0;
+        }
+
+        private void ReceiveResumeRequest()
+        {
+            if(!_gamePaused)
+            {
+                return;
+            }
+
+            _gamePaused = true;
+            Time.timeScale = 1;
+        }
+
+        public void ReceiveDialogueRequest(Dialogue dialogue)
+        {
+
         }
     }
 }

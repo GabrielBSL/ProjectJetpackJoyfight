@@ -1,5 +1,5 @@
 using Main.Effects;
-using Main.Enums;
+using Main.Common;
 using Main.Scenario;
 using UnityEngine;
 using Utils.Tween;

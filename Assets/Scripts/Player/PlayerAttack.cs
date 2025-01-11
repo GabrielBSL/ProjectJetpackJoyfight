@@ -1,7 +1,12 @@
 using Main.Events;
+using Main.Events.UI;
+using Main.UI;
+using Main.VCamera;
 using Main.Weapons;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 using Utils.Graphics;
 
 namespace Main.Player
@@ -34,10 +39,18 @@ namespace Main.Player
         [SerializeField] private int weaponCapacity = 3;
         [SerializeField] private float enemyDetectionWeaponDelay;
 
+        [Header("Crosshair")]
+        [SerializeField] private Image crosshairFrame;
+        [SerializeField] private Image crosshairIntern;
+        [SerializeField] private Image weaponEnergyBar;
+        [SerializeField] private Color reloadingColor;
+        [SerializeField] private Gradient weaponGradientColor;
+
         [Header("Visual")]
         [SerializeField] private bool keepArmsConsistency = false;
 
         private Vector2 _cameraFocusPointDestination;
+        private Transform _closestEnemy;
         private float _lastFocusAngle;
         private float _focusPointAngle;
         private float _walkingDirection = 1;
@@ -60,43 +73,50 @@ namespace Main.Player
                 weapon.gameObject.SetActive(false);
             }
 
+            crosshairFrame.gameObject.SetActive(false);
             weapons[0].gameObject.SetActive(true);
         }
 
         private void OnEnable()
         {
             _controller.onPlayerRenderUpdate.AddListener(ReceivePlayerRenderUpdate);
-            _controller.onCharacterFlip.AddListener(FlipWeapon);
+            _controller.onPlayerFlip.AddListener(FlipWeaponAndCrosshair);
             _controller.onHorizontalMovement.AddListener(ReceivePlayerWalkingDirection);
-            GameEvents.onWeaponSwitchCommand += ChangeWeapon;
+
+            EventBus.Subscribe<WeaponSwitchCommandEvent>(ChangeWeapon);
+            EventBus.Subscribe<CinematicUIEvent>(SendCameraFocusPoint);
         }
 
         private void OnDisable()
         {
             _controller.onPlayerRenderUpdate.RemoveListener(ReceivePlayerRenderUpdate);
-            _controller.onCharacterFlip.RemoveListener(FlipWeapon);
+            _controller.onPlayerFlip.RemoveListener(FlipWeaponAndCrosshair);
             _controller.onHorizontalMovement.RemoveListener(ReceivePlayerWalkingDirection);
-            GameEvents.onWeaponSwitchCommand -= ChangeWeapon;
+
+            EventBus.Unsubscribe<WeaponSwitchCommandEvent>(ChangeWeapon);
+            EventBus.Unsubscribe<CinematicUIEvent>(SendCameraFocusPoint);
+            crosshairFrame.gameObject.SetActive(false);
         }
 
         private void Start()
         {
-            GameEvents.onCameraFollowUpdate?.Invoke(cameraFocusPoint);
-            GameEvents.onWeaponSwitchUpdate?.Invoke(weapons[0].Icon(), weapons[0].CrosshairFrame(), weapons[0].CrosshairIntern());
+            CameraController.instance?.Follow(cameraFocusPoint);
+            CanvasManager.instance?.SetWeaponChangeIconSprite(weapons[0].Icon());
         }
 
         private void Update()
         {
             CorrectArmsTargets();
+            SetCrosshairPosition();
         }
 
         private void FixedUpdate()
         {
-            Transform closestEnemy = FindClosestEnemy();
-            _enemyDetected = closestEnemy != null;
+            _closestEnemy = FindClosestEnemy();
+            _enemyDetected = _closestEnemy != null;
 
             float smoothAngle;
-            SetCameraFocusPointDestination(_enemyDetected ? closestEnemy.position : shouderPoint.position);
+            SetCameraFocusPointDestination(_enemyDetected ? _closestEnemy.position : shouderPoint.position);
             MoveCameraFocusPoint();
 
             if (!_enemyDetected) 
@@ -105,12 +125,12 @@ namespace Main.Player
                 _weaponActivationTimer = 0;
                 weapons[_currentWeaponIndex].SetWeaponActivation(false);
 
-                GameEvents.onClosestEnemyPosition?.Invoke(false, Vector2.zero);
+                crosshairFrame.gameObject.SetActive(false);
             }
             else
             {
-                smoothAngle = GetSmoothAngle(closestEnemy.position);
-                GameEvents.onClosestEnemyPosition?.Invoke(true, closestEnemy.position);
+                smoothAngle = GetSmoothAngle(_closestEnemy.position);
+                crosshairFrame.gameObject.SetActive(true);
 
                 if(_walkingDirection == 0) 
                 {
@@ -181,8 +201,15 @@ namespace Main.Player
 
         private void SetWeaponRotation(float angle)
         {
-            //weapons[_currentWeaponIndex].transform.eulerAngles = new Vector3(0, 0, angle);
             weaponSlotsTransform.eulerAngles = new Vector3(0, 0, angle);
+        }
+
+        public void SetWeaponEnergyBar(bool isReloading, float maxEnergy, float currentEnergy)
+        {
+            float weaponEnergyRatio = currentEnergy / maxEnergy;
+
+            weaponEnergyBar.color = isReloading ? reloadingColor : weaponGradientColor.Evaluate(weaponEnergyRatio);
+            weaponEnergyBar.fillAmount = currentEnergy / maxEnergy;
         }
 
         public void ReceiveNewWeapon(Weapon newWeapon)
@@ -199,7 +226,7 @@ namespace Main.Player
             ChangeWeapon();
         }
 
-        public void ChangeWeapon()
+        public void ChangeWeapon(WeaponSwitchCommandEvent eventData = null)
         {
             if (weapons[_currentWeaponIndex].IsReloading)
             {
@@ -215,9 +242,22 @@ namespace Main.Player
             }
 
             Weapon currentWeapon = weapons[_currentWeaponIndex];
-
             currentWeapon.gameObject.SetActive(true);
-            GameEvents.onWeaponSwitchUpdate?.Invoke(currentWeapon.Icon(), currentWeapon.CrosshairFrame(), currentWeapon.CrosshairIntern());
+
+            crosshairFrame.sprite = currentWeapon.CrosshairFrame();
+            crosshairIntern.sprite = currentWeapon.CrosshairIntern();
+
+            CanvasManager.instance?.SetWeaponChangeIconSprite(currentWeapon.Icon());
+        }
+
+        private void SendCameraFocusPoint(CinematicUIEvent eventData)
+        {
+            if (eventData.activating)
+            {
+                return;
+            }
+
+            CameraController.instance?.Follow(cameraFocusPoint);
         }
 
         private void InvokeFocusAngleToController(float angle) 
@@ -255,13 +295,18 @@ namespace Main.Player
             }
         }
 
-        private void FlipWeapon(bool toRight)
+        private void FlipWeaponAndCrosshair(bool toRight)
         {
             foreach (Weapon weapon in weapons)
             {
                 weapon.transform.localScale = new Vector3(1, toRight ? 1 : -1, 1);
             }
-            
+
+            Vector3 currentScale = crosshairFrame.transform.localScale;
+            Vector3 newScale = new Vector3(Mathf.Abs(currentScale.x) * (toRight ? 1 : -1), currentScale.y, currentScale.z);
+
+            crosshairFrame.transform.localScale = newScale;
+
             _fliped = !toRight;
         }
 
@@ -272,6 +317,15 @@ namespace Main.Player
 
             leftHandTarget.position = _fliped || !keepArmsConsistency ? leftGrip : rightGrip;
             rightHandTarget.position = _fliped || !keepArmsConsistency ? rightGrip : leftGrip;
+        }
+        private void SetCrosshairPosition()
+        {
+            if(!_enemyDetected)
+            {
+                return;
+            }
+
+            crosshairFrame.transform.position = _closestEnemy.position;
         }
 
         private void ReceivePlayerRenderUpdate(bool renderStatus)

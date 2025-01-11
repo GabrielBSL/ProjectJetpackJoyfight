@@ -1,14 +1,17 @@
 using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace Main.UI
 {
+    [RequireComponent(typeof(Button))]
     public class UIButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     {
         [SerializeField] private Image buttonIcon;
+        [SerializeField] private TextMeshProUGUI buttonText;
 
         private Button buttonComponent;
 
@@ -48,12 +51,32 @@ namespace Main.UI
 
         public void SetIcon(Sprite newIcon)
         {
+            if (buttonIcon == null)
+            {
+                return;
+            }
+
             buttonIcon.sprite = newIcon;
         }
 
         public void SetColor(Color newColor)
         {
+            if (buttonIcon == null)
+            {
+                return;
+            }
+
             buttonIcon.color = newColor;
+        }
+
+        public void SetText(string text)
+        {
+            if(buttonText == null)
+            {
+                return;
+            }
+
+            buttonText.text = text;
         }
     }
 }

@@ -15,7 +15,9 @@ MonoBehaviour:
   consumableName: Big cure
   description: Cure 50 health points
   icon: {fileID: 21300000, guid: da553def4b6f0714e8103d8dc1d46ab1, type: 3}
-  effects:
-  - {fileID: 11400000, guid: e4b35dd72b456654a97ac409f34d0a31, type: 2}
+  basePrice: 20
   consumableRarity: 2
   consumablePool: 1
+  effects:
+  - {fileID: 11400000, guid: e4b35dd72b456654a97ac409f34d0a31, type: 2}
+  _repeatableItem: 1

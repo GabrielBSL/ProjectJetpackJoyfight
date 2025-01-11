@@ -8,21 +8,14 @@ namespace Main.VCamera
 {
     public class CameraController : MonoBehaviour
     {
+        public static CameraController instance;
+
         [SerializeField] private CinemachineVirtualCamera _virtualCamera;
         [SerializeField] private Camera _mainCamera;
 
-        private void OnEnable()
+        private void Awake()
         {
-            GameEvents.onCameraFollowUpdate += Follow;
-        }
-        private void OnDisable()
-        {
-            GameEvents.onCameraFollowUpdate -= Follow;
-        }
-
-        private void Start()
-        {
-            GameEvents.onMainCameraUpdate?.Invoke(_mainCamera);
+            instance = this;
         }
 
         public void Follow(Transform toFollow) 

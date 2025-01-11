@@ -135,7 +135,7 @@ namespace Main.Player
 
         private void FlipPlayer(bool isRight)
         {
-            _controller.onCharacterFlip?.Invoke(isRight);
+            _controller.onPlayerFlip?.Invoke(isRight);
             _facingRight = isRight;
 
             RevertAnimation();

@@ -1,6 +1,8 @@
 using Main.Common;
 using Main.Events;
+using Main.Events.UI;
 using Main.Scenario;
+using Main.UI;
 using System;
 using UnityEngine;
 
@@ -24,25 +26,31 @@ namespace Main.Player
         private Interactable _lastInteractable;
         private bool _interactableDetected;
 
+        private Vector2 _downLeft;
+        private Vector2 _upRight;
+
         private void Awake()
         {
             TryGetComponent(out _controller);
+
+            _downLeft = downLeftDetectionBox;
+            _upRight = upRightDetectionBox;
         }
 
         private void OnEnable()
         {
-            GameEvents.onInteractionCommand += Interact;
+            EventBus.Subscribe<ActionButtonCommandEvent>(Interact);
         }
 
         private void OnDisable()
         {
-            GameEvents.onInteractionCommand -= Interact;
+            EventBus.Unsubscribe<ActionButtonCommandEvent>(Interact);
         }
 
         private void FixedUpdate()
         {
-            Vector2 size = new Vector2(upRightDetectionBox.x - downLeftDetectionBox.x, upRightDetectionBox.y - downLeftDetectionBox.y);
-            Vector2 center = (Vector2)transform.position + (size / 2);
+            Vector2 size = new Vector2(_upRight.x - _downLeft.x, _upRight.y - _downLeft.y);
+            Vector2 center = (Vector2)transform.position + (_upRight + _downLeft) / 2;
 
             Collider2D[] hit = Physics2D.OverlapBoxAll(center, size, 0, interactableLayer);
 
@@ -57,7 +65,9 @@ namespace Main.Player
                     _lastInteractable = null;
                 }
 
-                GameEvents.onInteractableDetected(false);
+                CanvasManager.instance?.ReceiveInteractionUpdate(false);
+                _controller.onInteractableDetected?.Invoke(false);
+
                 _interactableDetected = false;
                 return;
             }
@@ -66,7 +76,8 @@ namespace Main.Player
 
             if(_lastInteractable == null)
             {
-                GameEvents.onInteractableDetected(true);
+                CanvasManager.instance?.ReceiveInteractionUpdate(true);
+                _controller.onInteractableDetected?.Invoke(true);
             }
 
             for (int i = 0; i < hit.Length; i++)
@@ -98,9 +109,9 @@ namespace Main.Player
             }
         }
 
-        private void Interact()
+        private void Interact(ActionButtonCommandEvent eventData)
         {
-            if(_lastInteractable == null)
+            if(_lastInteractable == null || !eventData.pressed)
             {
                 return;
             }

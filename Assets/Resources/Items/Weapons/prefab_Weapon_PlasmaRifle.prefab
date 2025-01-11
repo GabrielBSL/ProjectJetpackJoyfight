@@ -183,7 +183,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weaponName: Plasma Rifle
   weaponDescription: Ready for battle
-  basePrice: 0
+  basePrice: 40
   weaponRarity: 2
   weaponPool: 1
   weaponGraphics: {fileID: 2457149000624485007}
@@ -204,6 +204,7 @@ MonoBehaviour:
   recoilAmount: 0.15
   recoilDuration: 0.2
   modules: []
+  moduleCapacity: 3
   reapplyModules: 0
   bullet: {fileID: 6286817542949759371, guid: 8dea5475b02b62b4498d89884726dc8c, type: 3}
   bulletLifetime: 1.5

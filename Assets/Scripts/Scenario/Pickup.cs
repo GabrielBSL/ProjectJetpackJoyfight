@@ -1,5 +1,3 @@
-using Main.Manager;
-using Main.Enums;
 using UnityEngine;
 using Main.Player;
 using Main.Common;
@@ -30,8 +28,13 @@ namespace Main.Scenario
             pickupCanvas.enabled = false;
         }
 
-        public void InjectItem(Item newItem)
+        public virtual bool InjectItem(Item newItem)
         {
+            if(newItem == null)
+            {
+                return false;
+            }
+
             _item = newItem;
             interactableRenderer.sprite = _item.Icon();
 
@@ -40,13 +43,15 @@ namespace Main.Scenario
             nameText.text = _item.Name();
             typeText.text = _item.Type().ToString();
             descriptionText.text = _item.Description();
+
+            return true;
         }
 
         public override void Highlight(bool toHighlight)
         {
             base.Highlight(toHighlight);
 
-            if(!_showCanvas)
+            if(!_showCanvas || _item == null)
             {
                 return;
             }
@@ -58,6 +63,11 @@ namespace Main.Scenario
             base.Interact(player);
             _item.Pick(player);
             Destroy(gameObject);
+        }
+
+        public string GetPickupName()
+        {
+            return nameText.text;
         }
     }
 }

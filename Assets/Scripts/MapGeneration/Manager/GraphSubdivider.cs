@@ -13,35 +13,7 @@ namespace Main.MapGeneration.Manager
         public static bool BreakGraphIntoSubgraphs(DungeonGraph graph)
         {
             List<int[]> cycles = CycleFinder.FindCycles(graph.Connections());
-            /*
-            Debug.Log("Cycles found: " + cycles.Count);
-
-            for (int i = 0; i < cycles.Count; i++)
-            {
-                Debug.Log("Cycle " + i + ":");
-                string cycleString = "";
-
-                for (int j = 0; j < cycles[i].Length; j++)
-                {
-                    cycleString += cycles[i][j].ToString() + " ";
-                }
-                Debug.Log(cycleString);
-            }
-            */
             bool wasSuccessful = SetListOrderByPriority(cycles, graph);
-            /*
-            Debug.Log("Building order size: " + orderedList.Count);
-            foreach (int[] cycle in orderedList)
-            {
-                string values = "";
-
-                for(int i = 0; i < cycle.Length;i++)
-                {
-                    values += cycle[i].ToString() + " ";
-                }
-                Debug.Log(values);
-            }
-            */
 
             return wasSuccessful;
         }

@@ -1,6 +1,6 @@
 using Main.Events;
+using Main.Events.UI;
 using System;
-using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Utils.Tween;
@@ -59,11 +59,13 @@ namespace Main.Player
         private float _minimalHorizontalSpeedBonusMultiplier = .2f;
         private float _horizontalSpeedBonusAddtive = 0;
 
-        private bool _isFloating;
-        private bool _isOnGround;
-        private bool _isOnDashDelay;
-        private bool _isOnDoubleTapDelay;
-        private bool _isOnJetpackAirUseDelay;
+        private bool _floating;
+        private bool _onGround;
+        private bool _onDashDelay;
+        private bool _onDoubleTapDelay;
+        private bool _jetpackLocked;
+        private bool _totallyLocked;
+        private bool _onJetpackAirUseDelay;
         private bool _onJetpackReplenishmentDelay;
         private bool _onHorizontalInputOverride;
         private bool _horizontalInputReading = true;
@@ -76,8 +78,8 @@ namespace Main.Player
             horizontalInput.performed += ctx => TranslateHorizontalInput(ctx.ReadValue<float>());
             horizontalInput.canceled += _ => TranslateHorizontalInput(0);
 
-            verticalInput.performed += _ => TranslateVerticalInput(true);
-            verticalInput.canceled += _ => TranslateVerticalInput(false);
+            verticalInput.performed += _ => TranslateVerticalInput(new ActionButtonCommandEvent(true));
+            verticalInput.canceled += _ => TranslateVerticalInput(new ActionButtonCommandEvent(false));
 
             _currentJetpackFuel = jetpackFuelSize;
         }
@@ -87,8 +89,11 @@ namespace Main.Player
             horizontalInput.Enable();
             verticalInput.Enable();
             _controller.onGround.AddListener(ReceiveGroundFeedback);
-            GameEvents.onStickMovement += TranslateScreenJoystickInput;
-            GameEvents.onImpulseButtonStatus += TranslateVerticalInput;
+            _controller.onInteractableDetected.AddListener(ReceiveInteractableStatus);
+
+            EventBus.Subscribe<StickMovementEvent>(TranslateScreenJoystickInput);
+            EventBus.Subscribe<ActionButtonCommandEvent>(TranslateVerticalInput);
+            EventBus.Subscribe<CinematicUIEvent>(LockPlayerDuringCinematic);
         }
 
         private void OnDisable()
@@ -96,8 +101,11 @@ namespace Main.Player
             horizontalInput.Disable();
             verticalInput.Disable();
             _controller.onGround.RemoveListener(ReceiveGroundFeedback);
-            GameEvents.onStickMovement -= TranslateScreenJoystickInput;
-            GameEvents.onImpulseButtonStatus -= TranslateVerticalInput;
+            _controller.onInteractableDetected.RemoveListener(ReceiveInteractableStatus);
+
+            EventBus.Unsubscribe<StickMovementEvent>(TranslateScreenJoystickInput);
+            EventBus.Unsubscribe<ActionButtonCommandEvent>(TranslateVerticalInput);
+            EventBus.Unsubscribe<CinematicUIEvent>(LockPlayerDuringCinematic);
         }
 
         private void Start()
@@ -117,7 +125,7 @@ namespace Main.Player
 
         private void ReceiveGroundFeedback(bool onGround)
         {
-            _isOnGround = onGround;
+            _onGround = onGround;
         }
 
         private void SetDesiredHorizontalVelocity()
@@ -145,11 +153,11 @@ namespace Main.Player
 
         private void SetDesiredVerticalVelocity()
         {
-            if (_isFloating)
+            if (_floating)
             {
                 if(_currentJetpackFuel == 0)
                 {
-                    _isFloating = false;
+                    _floating = false;
 
                     if (!_onJetpackReplenishmentDelay)
                     {
@@ -168,7 +176,7 @@ namespace Main.Player
                 }
             }
 
-            else if (_isOnGround)
+            else if (_onGround)
             {
                 _currentJetpackFuel = Mathf.Min(_currentJetpackFuel + (jetpackReplenishmentOnGround * Time.fixedDeltaTime), jetpackFuelSize);
 
@@ -182,7 +190,7 @@ namespace Main.Player
             //Special case when the player is on air but not using jetpack
             else
             {
-                if (!_onJetpackReplenishmentDelay && !_isOnJetpackAirUseDelay)
+                if (!_onJetpackReplenishmentDelay && !_onJetpackAirUseDelay)
                 {
                     _currentJetpackFuel = Mathf.Min(_currentJetpackFuel + (jetpackReplenishmentOnAir * Time.fixedDeltaTime), jetpackFuelSize);
                 }
@@ -191,25 +199,25 @@ namespace Main.Player
             _controller.onJetpackCurrentTankUpdate?.Invoke(_currentJetpackFuel);
         }
 
-        private void TranslateScreenJoystickInput(Vector2 direction) 
+        private void TranslateScreenJoystickInput(StickMovementEvent eventData) 
         {
-            TranslateHorizontalInput(Mathf.Clamp(direction.x, -1, 1));
+            TranslateHorizontalInput(Mathf.Clamp(eventData.direction.x, -1, 1));
         }
 
         //Input readers
         private void TranslateHorizontalInput(float value)
         {
-            if(MathF.Abs(value) < minHorizontalInput)
+            if(MathF.Abs(value) < minHorizontalInput || _totallyLocked)
             {
                 value = 0;
             }
 
             if (_horizontalDirection == 0)
             {
-                if (_isOnDoubleTapDelay && Mathf.Sign(value) == Mathf.Sign(_currentDashDirection) && !_isOnDashDelay)
+                if (_onDoubleTapDelay && Mathf.Sign(value) == Mathf.Sign(_currentDashDirection) && !_onDashDelay)
                 {
-                    _isOnDashDelay = true;
-                    TweenHandler.Callback(dashDelay, () => { _isOnDashDelay = false; });
+                    _onDashDelay = true;
+                    TweenHandler.Callback(dashDelay, () => { _onDashDelay = false; });
 
                     _onHorizontalInputOverride = true;
                     TweenHandler.Callback(horizontalInputOverride, () => { _onHorizontalInputOverride = false; });
@@ -217,10 +225,10 @@ namespace Main.Player
                     rb2d.AddForce(Vector2.right * dashForce * Mathf.Sign(_currentDashDirection), ForceMode2D.Impulse);
                 }
 
-                if (Mathf.Abs(value) > 0 && !_isOnDoubleTapDelay)
+                if (Mathf.Abs(value) > 0 && !_onDoubleTapDelay)
                 {
-                    _isOnDoubleTapDelay = true;
-                    TweenHandler.Callback(doubleTapDelay, () => { _isOnDoubleTapDelay = false; });
+                    _onDoubleTapDelay = true;
+                    TweenHandler.Callback(doubleTapDelay, () => { _onDoubleTapDelay = false; });
                     _currentDashDirection = value;
                 }
             }
@@ -229,24 +237,40 @@ namespace Main.Player
             _controller.onHorizontalMovement?.Invoke(_horizontalDirection);
         }
 
-        private void TranslateVerticalInput(bool context)
+        private void TranslateVerticalInput(ActionButtonCommandEvent eventData)
         {
             if(_currentJetpackFuel == 0)
             {
                 return;
             }
 
-            if (_isOnGround && context)
+            if (_onGround && eventData.pressed && !_jetpackLocked && !_totallyLocked)
             {
                 rb2d.AddForce(Vector2.up * initialVerticalImpulse, ForceMode2D.Impulse);
             }
-            else if(!_isOnGround && !context)
+            else if(!_onGround && !eventData.pressed)
             {
-                _isOnJetpackAirUseDelay = true;
-                TweenHandler.Callback(jetpackReplenishmentDelayAfterUse, () => { _isOnJetpackAirUseDelay = false; });
+                _onJetpackAirUseDelay = true;
+                TweenHandler.Callback(jetpackReplenishmentDelayAfterUse, () => { _onJetpackAirUseDelay = false; });
             }
 
-            _isFloating = context;
+            _floating = eventData.pressed && !_jetpackLocked && !_totallyLocked;
+        }
+
+        private void LockPlayerDuringCinematic(CinematicUIEvent eventData)
+        {
+            _totallyLocked = eventData.activating;
+
+            if(_totallyLocked)
+            {
+                _horizontalDirection = 0;
+                _controller.onHorizontalMovement?.Invoke(_horizontalDirection);
+            }
+        }
+
+        private void ReceiveInteractableStatus(bool detected)
+        {
+            _jetpackLocked = detected;
         }
 
         public void AddVerticalSpeedBonusMultiplier(float value)

@@ -308,6 +308,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weaponName: Railgun
   weaponDescription: The light at the end of the tunnel
+  basePrice: 50
   weaponRarity: 3
   weaponPool: 1
   weaponGraphics: {fileID: 4484222471732152988}
@@ -328,6 +329,7 @@ MonoBehaviour:
   recoilAmount: 0.15
   recoilDuration: 0.2
   modules: []
+  moduleCapacity: 3
   reapplyModules: 0
   lineRendererObject: {fileID: 1999524323328845023}
   laserGradient:

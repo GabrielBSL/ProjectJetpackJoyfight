@@ -1,4 +1,4 @@
-using Main.Enums;
+using Main.Common;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -65,32 +65,33 @@ namespace Main.Manager
             if(selectedRarity == Rarity.none)
             {
                 float[] weights = _rarityChances.Values.ToArray();
-                selectedRarity = (Rarity)RandomWeighted.Range(weights);
+                selectedRarity = (Rarity)RandomWeighted.Range(weights) + 1;
             }
 
             if(selectedType == ItemType.any)
             {
                 Array values = Enum.GetValues(typeof(ItemType));
-                selectedType = (ItemType)UnityEngine.Random.Range(0, values.Length);
+                selectedType = (ItemType)UnityEngine.Random.Range(1, values.Length);
             }
 
             Item selectedItem = GetItem(pool, selectedType, selectedRarity);
+
             return selectedItem;
         }
 
+        //Get item based on item pool, type and rarity
         private static Item GetItem(Pool pool, ItemType selectedType, Rarity selectedRarity)
         {
-            List<(Item, int)> candidateItems = _items.Where(item => item.Item1.Pool() == pool &&
-                                                            item.Item1.Type() == selectedType &&
-                                                            item.Item1.Rarity() == selectedRarity &&
-                                                            !_loadedIndexes.Contains(item.Item2)).ToList();
+            //Gets all the items from passed poll that are not on the _loadedIndexes list
+            var candidateItems = _items.Where(item => item.Item1.Pool() == pool && !_loadedIndexes.Contains(item.Item2)).ToList();
+            var filteredItems = ItemsFilterLoop(candidateItems, selectedType, selectedRarity);
 
-            if(candidateItems.Count == 0)
+            if(filteredItems.Count == 0)
             {
                 return null;
             }
 
-            (Item, int) selectedItem = candidateItems[UnityEngine.Random.Range(0, candidateItems.Count)];
+            (Item, int) selectedItem = filteredItems[UnityEngine.Random.Range(0, filteredItems.Count)];
 
             if (!selectedItem.Item1.Repeatable())
             {
@@ -98,6 +99,61 @@ namespace Main.Manager
             }
 
             return selectedItem.Item1;
+        }
+
+        //Futher filter the items based on type and rarity
+        private static List<(Item, int)> ItemsFilterLoop(List<(Item, int)> candidates, ItemType selectedType, Rarity selectedRarity)
+        {
+            if(candidates.Count == 0)
+            {
+                return null;
+            }
+
+            int initialRarity = (int)selectedRarity;
+            int initialType = (int)selectedType;
+            int typeDirection = -1;
+            var filteredCandidates = new List<(Item, int)>();
+
+            /*
+             * The way this loop works is the following;
+             * 
+             * First, it checks if any item with type and rarity exists, if yes, then the loop breaks and the funtion returns all positive results
+             * if not, the loop checks for items with a inferior rarity grade, after all inferiors checked, it checks for superior rarity grades
+             * If even all that it not finds anything, then start checking for other types until finds something, otherwise it returns null.
+             */
+            while(Enum.IsDefined(typeof(ItemType), selectedType))
+            {
+                selectedRarity = (Rarity)initialRarity;
+                int rarityDirection = -1;
+
+                while (Enum.IsDefined(typeof(Rarity), selectedRarity))
+                {
+                    filteredCandidates = candidates.Where(item => item.Item1.Type() == selectedType && item.Item1.Rarity() == selectedRarity).ToList();
+
+                    if (filteredCandidates.Count > 0)
+                    {
+                        return filteredCandidates;
+                    }
+
+                    selectedRarity += rarityDirection;
+
+                    if (selectedRarity <= 0)
+                    {
+                        selectedRarity = (Rarity)initialRarity + 1;
+                        rarityDirection = 1;
+                    }
+                }
+
+                selectedType += typeDirection;
+            
+                if(selectedType <= 0)
+                {
+                    selectedType = (ItemType)initialType + 1;
+                    typeDirection = 1;
+                }
+            }
+
+            return null;
         }
     }
 }
