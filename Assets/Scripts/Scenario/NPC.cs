@@ -108,6 +108,7 @@ namespace Main.Scenario
 
                         speechButtons[j]?.gameObject.SetActive(true);
                         speechButtons[j]?.SetText(textPromps[i].branches[j].branchText);
+                        speechButtons[j]?.RemoveActions();
                         speechButtons[j]?.OnPressed(() =>
                         {
                             StartDialogue(textPromps[i].branches[branchIndex].branchDialogue.TextPromps(), autoText);

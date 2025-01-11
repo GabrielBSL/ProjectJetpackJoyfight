@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Main.Events
 {
-    public class CustomEvent : ScriptableObject
+    public class ScrObjEvent : ScriptableObject
     {
         public virtual void Invoke()
         {

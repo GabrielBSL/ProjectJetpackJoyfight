@@ -60,6 +60,11 @@ namespace Main.Scenario
 
         public override void Interact(PlayerController player)
         {
+            InsertItemToPlayer(player);
+        }
+
+        protected virtual void InsertItemToPlayer(PlayerController player)
+        {
             base.Interact(player);
             _item.Pick(player);
             Destroy(gameObject);

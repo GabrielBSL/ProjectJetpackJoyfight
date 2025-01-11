@@ -4,6 +4,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using Main.Data;
 using Main.Events;
+using Main.Events.RunEvents;
+using Main.Player;
 
 namespace Main.Scenario.Shop
 {
@@ -27,9 +29,21 @@ namespace Main.Scenario.Shop
 
         private List<ShopPickup> _spawnedPickups = new List<ShopPickup>();
 
+        private ShopPickup _interestedShopPickup;
+        private PlayerController _interestedPlayer;
+
         private void Start()
         {
             FillShop();
+        }
+
+        private void OnEnable()
+        {
+            EventBus.Subscribe<ConfirmBuyEvent>(ReceiveBuyConfirmation);
+        }
+        private void OnDisable()
+        {
+            EventBus.Unsubscribe<ConfirmBuyEvent>(ReceiveBuyConfirmation);
         }
 
         private void FillShop()
@@ -68,12 +82,15 @@ namespace Main.Scenario.Shop
             }
         }
 
-        public void ReceiveIntentionToBuy(ShopPickup shopPickup)
+        public void ReceiveIntentionToBuy(ShopPickup shopPickup, PlayerController playerInteracting)
         {
             int coinsAmount = GameplayManager.instance?.GetCoins() ?? 0;
             int pickupPrice = shopPickup.GetPrice();
 
-            if(coinsAmount >= pickupPrice)
+            _interestedShopPickup = shopPickup;
+            _interestedPlayer = playerInteracting;
+
+            if (coinsAmount >= pickupPrice)
             {
                 shopkeeper.AskConfirmationDialog(shopPickup.GetPickupName(), pickupPrice);
             }
@@ -81,6 +98,17 @@ namespace Main.Scenario.Shop
             {
                 shopkeeper.NoMoneyDialog();
             }
+        }
+
+        private void ReceiveBuyConfirmation(ConfirmBuyEvent eventData)
+        {
+            if (!GameplayManager.instance?.AddCoins(-_interestedShopPickup.GetPrice()) ?? false)
+            {
+                return;
+            }
+
+            _spawnedPickups?.Remove(_interestedShopPickup);
+            _interestedShopPickup?.AddToPlayer(_interestedPlayer);
         }
 
         private void OnDrawGizmos()

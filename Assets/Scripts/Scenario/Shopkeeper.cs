@@ -25,12 +25,12 @@ namespace Main.Scenario
             _noBranch = new Dialogue.TextBranch() { branchText = "no", branchDialogue = playerChangedItsMindDialog};
 
             _confirmationTextPrompt.branches = new Dialogue.TextBranch[] { _yesBranch, _noBranch };
+            _textPromptArray = new Dialogue.TextPrompt[] { _confirmationTextPrompt };
         }
 
         public void AskConfirmationDialog(string itemName, int price)
         {
-            _confirmationTextPrompt.text = "Are you sure you want to buy " + itemName + " for " + price + "?";
-            _textPromptArray = new Dialogue.TextPrompt[] { _confirmationTextPrompt };
+            _textPromptArray[0].text = "Are you sure you want to buy " + itemName + " for " + price + " coins?";
             StartDialogue(_textPromptArray);
         }
 

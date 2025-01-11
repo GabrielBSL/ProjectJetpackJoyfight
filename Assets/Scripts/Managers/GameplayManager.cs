@@ -31,10 +31,18 @@ namespace Main.Manager
             DontDestroyOnLoad(gameObject);
         }
 
-        public void AddCoins(int amount)
+        public bool AddCoins(int amount)
         {
+            if(_coinAmount + amount < 0)
+            {
+                Debug.LogWarning("Trying to spend more money than what the player have");
+                return false;
+            }
+
             _coinAmount += amount;
             CanvasManager.instance?.ReceiveCoinsUpdate(_coinAmount);
+
+            return true;
         }
 
         public int GetCoins()

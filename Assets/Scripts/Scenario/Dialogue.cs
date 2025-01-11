@@ -16,9 +16,9 @@ namespace Main.Scenario
         [System.Serializable]
         public struct TextPrompt
         {
-            public CustomEvent startTextEvent;
+            public ScrObjEvent startTextEvent;
             public string text;
-            public CustomEvent endTextEvent;
+            public ScrObjEvent endTextEvent;
             public TextBranch[] branches;
         }
 

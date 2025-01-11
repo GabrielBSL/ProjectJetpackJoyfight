@@ -42,7 +42,12 @@ namespace Main.Scenario.Shop
 
         public override void Interact(PlayerController player)
         {
-            _shopManager?.ReceiveIntentionToBuy(this);
+            _shopManager?.ReceiveIntentionToBuy(this, player);
+        }
+
+        public void AddToPlayer(PlayerController player)
+        {
+            InsertItemToPlayer(player);
         }
     }
 }
