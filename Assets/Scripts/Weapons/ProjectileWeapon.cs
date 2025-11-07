@@ -1,5 +1,7 @@
+using Main.Common;
 using Main.Data;
 using Main.Scenario;
+using System.Collections.Generic;
 using UnityEngine;
 using Utils.Objects;
 using Utils.Tween;
@@ -39,6 +41,7 @@ namespace Main.Weapons
             bulletToShot.Acceleration = bulletAcceleration;
             bulletToShot.TopSpeed = bulletTopSpeed;
             bulletToShot.SeekInfo = bulletSeekInfo;
+            bulletToShot.StatusToApply = _statusesToApply.ToArray();
             bulletToShot.gameObject.SetActive(true);
 
             bulletToShot.TryGetComponent(out Rigidbody2D bulletRigidbody);

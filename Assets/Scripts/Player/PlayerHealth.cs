@@ -1,3 +1,4 @@
+using Main.Common;
 using Main.Events;
 using Main.UI;
 using UnityEngine;
@@ -16,9 +17,9 @@ namespace Main.Player
             TryGetComponent(out _controller);
         }
 
-        public override bool ReceiveDamage(float damage, Vector2 contact)
+        public override bool ReceiveDamage(float damage, Status[] statusesToApply, Vector2 contact)
         {
-            if (!base.ReceiveDamage(damage, contact))
+            if (!base.ReceiveDamage(damage, statusesToApply, contact))
             {
                 return false;
             }

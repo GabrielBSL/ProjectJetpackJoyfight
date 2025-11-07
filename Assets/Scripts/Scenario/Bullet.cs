@@ -2,6 +2,7 @@ using Main.Common;
 using Main.Data;
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using Utils.Tween;
 
@@ -22,6 +23,8 @@ namespace Main.Scenario
         public float TopSpeed { get; set; } = 0;
         
         public BulletSeekInfo SeekInfo { get; set; }
+
+        public Status[] StatusToApply { get; set; }
 
         [SerializeField] private LayerMask enemyLayerMasks;
         [SerializeField] private LayerMask obstacleLayerMasks;
@@ -141,7 +144,7 @@ namespace Main.Scenario
             if (isEnemy)
             {
                 collision.TryGetComponent(out Health detectedHealth);
-                detectedHealth?.ReceiveDamage(Damage, transform.position);
+                detectedHealth?.ReceiveDamage(Damage, StatusToApply, transform.position);
 
                 if (Pierce <= 0)
                 {

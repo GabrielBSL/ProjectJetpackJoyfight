@@ -3,6 +3,7 @@ using Main.Modules;
 using Main.Player;
 using Main.Scenario;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace Main.Weapons
@@ -29,6 +30,17 @@ namespace Main.Weapons
         [SerializeField] protected float shootEnergy;
         [SerializeField] protected float shootDelay;
         [SerializeField] [Range(0, 180)] protected float shootSpreadDegree = 3;
+
+
+        [System.Serializable]
+        protected struct StatusChance
+        {
+            public Status status;
+            [Range(0, 1)] public float chance;
+        }
+
+        [Header("Status")]
+        [SerializeField] protected StatusChance[] statusChance;
 
         [Header("Points")]
         [SerializeField] protected Transform leftGrip;
@@ -61,6 +73,7 @@ namespace Main.Weapons
         protected int recoilTween;
         protected PlayerAttack _playerAttack;
         protected SpriteRenderer _weaponSpriteRenderer;
+        protected List<Status> _statusesToApply;
 
         private ItemType _pickupType = ItemType.weapon;
         private bool _repeatableItem;
@@ -165,6 +178,33 @@ namespace Main.Weapons
 
             currentEnergy -= shootEnergy;
             _playerAttack?.SetWeaponEnergyBar(IsReloading, maxEnergy, currentEnergy);
+
+            _statusesToApply = new List<Status>();
+            var playerStatusChance = _playerAttack.GetStatusChance();
+
+            foreach (Status playerStatus in playerStatusChance.Keys)
+            {
+                float chance = playerStatusChance[playerStatus];
+                for (int i = 0; i < statusChance.Length; i++)
+                {
+                    if (statusChance[i].status == playerStatus)
+                    {
+                        chance += statusChance[i].chance;
+                        break;
+                    }
+                }
+
+                if(chance == 0)
+                {
+                    continue;
+                }
+
+                float randomChance = Random.Range(0, 1);
+                if(chance > randomChance)
+                {
+                    _statusesToApply.Add(playerStatus);
+                }
+            }
 
             return true;
         }

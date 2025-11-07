@@ -121,7 +121,7 @@ namespace Main.Player
 
         private void OnTriggerEnter2D(Collider2D collision)
         {
-            if (collision.CompareTag(Tags.Tag(TagsEnum.Drop)))
+            if (collision.CompareTag(Tags.ToString(TagsEnum.Drop)))
             {
                 collision.TryGetComponent(out Drop drop);
 

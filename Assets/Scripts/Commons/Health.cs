@@ -1,3 +1,4 @@
+using Main.Common;
 using UnityEngine;
 
 namespace Main
@@ -15,7 +16,7 @@ namespace Main
             _currentHealth = maxHealth;
         }
 
-        public virtual bool ReceiveDamage(float damage, Vector2 contact)
+        public virtual bool ReceiveDamage(float damage, Status[] statusesToApply, Vector2 contact)
         {
             if (!CanTakeDamage)
             {

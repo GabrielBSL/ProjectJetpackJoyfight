@@ -15,7 +15,7 @@ namespace Main.Common
     {
         private static Dictionary<TagsEnum, string> _tagsDict = new Dictionary<TagsEnum, string>();
 
-        public static string Tag(TagsEnum tag)
+        public static string ToString(TagsEnum tag)
         {
             if (_tagsDict.ContainsKey(tag))
             {

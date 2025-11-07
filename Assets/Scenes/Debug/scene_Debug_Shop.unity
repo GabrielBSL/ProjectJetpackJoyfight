@@ -2558,6 +2558,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 8879342878220236348, guid: 253d0b4109b10d6489683a6459cd019e, type: 3}
+      propertyPath: statusChance.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8879342878220236348, guid: 253d0b4109b10d6489683a6459cd019e, type: 3}
+      propertyPath: statusChance.Array.data[0].chance
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8950217434643049162, guid: 253d0b4109b10d6489683a6459cd019e, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -2951,9 +2959,6 @@ MonoBehaviour:
   lowerBar: {fileID: 1862861937}
   screenButton: {fileID: 725324868}
   animationDuration: 1
-  _canvasGroup: {fileID: 0}
-  _upperBarInitialY: 0
-  _lowerBarInitialY: 0
 --- !u!1 &1485363631
 GameObject:
   m_ObjectHideFlags: 0

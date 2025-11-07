@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: scrObj_Dialogue_Shopkeeper_ConfirmationBuy
   m_EditorClassIdentifier: 
   textPromps:
-  - startTextEvent: {fileID: 0}
+  - startTextEvent: {fileID: 11400000, guid: 1d7766916ca834f4184f06f9714ae7dc, type: 2}
     text: Thank you a lot!
     endTextEvent: {fileID: 0}
     branches: []

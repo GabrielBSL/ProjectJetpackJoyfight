@@ -1,3 +1,4 @@
+using Main.Common;
 using UnityEngine;
 
 namespace Main.Enemy
@@ -11,21 +12,27 @@ namespace Main.Enemy
             TryGetComponent(out _controller);
         }
 
-        public override bool ReceiveDamage(float damage, Vector2 contact)
-        {
-            if (base.ReceiveDamage(damage, contact))
-            {
-                _controller.onDamageTaken?.Invoke(_currentHealth / maxHealth);
-                return true;
-            }
-
-            return false;
-        }
-
         protected override void StartDeathSequence()
         {
             base.StartDeathSequence();
             _controller.onDeath?.Invoke();
+        }
+
+        public override bool ReceiveDamage(float damage, Status[] statusesToApply, Vector2 contact)
+        {
+            if (!base.ReceiveDamage(damage, statusesToApply, contact))
+            {
+                return false;
+            }
+            _controller.onDamageTaken?.Invoke(_currentHealth / maxHealth);
+            _controller.ApplyStatuses(statusesToApply);
+
+            return true;
+        }
+
+        public void ReceiveStatus(Status[] statuses)
+        {
+
         }
     }
 }

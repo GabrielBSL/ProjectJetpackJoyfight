@@ -169,6 +169,9 @@ MonoBehaviour:
   shootEnergy: 15
   shootDelay: 0.5
   shootSpreadDegree: 2
+  statusChance:
+  - status: 0
+    chance: 0.5
   leftGrip: {fileID: 4605413284307062504}
   rightGrip: {fileID: 2480761372696374662}
   shootSpawnPoint: {fileID: 1762696796576695535}
@@ -177,6 +180,7 @@ MonoBehaviour:
   recoilAmount: 0.1
   recoilDuration: 0.05
   modules: []
+  moduleCapacity: 1
   reapplyModules: 0
   bullet: {fileID: 6286817542949759371, guid: 48fc4fb6eab97744796cd84da5b37416, type: 3}
   bulletLifetime: 3

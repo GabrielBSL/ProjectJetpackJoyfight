@@ -56,7 +56,7 @@ namespace Main.Weapons
                     break;
                 }
 
-                detectedHealth.ReceiveDamage(shootDamage, hit[i].point);
+                detectedHealth.ReceiveDamage(shootDamage, _statusesToApply.ToArray(), hit[i].point);
 
                 _currentPierce--;
                 if(_currentPierce <= 0)

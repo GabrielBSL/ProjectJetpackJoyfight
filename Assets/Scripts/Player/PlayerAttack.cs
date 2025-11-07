@@ -1,3 +1,4 @@
+using Main.Common;
 using Main.Events;
 using Main.Events.UI;
 using Main.UI;
@@ -49,6 +50,8 @@ namespace Main.Player
         [Header("Visual")]
         [SerializeField] private bool keepArmsConsistency = false;
 
+        private Dictionary<Status, float> _statusChance;
+
         private Vector2 _cameraFocusPointDestination;
         private Transform _closestEnemy;
         private float _lastFocusAngle;
@@ -75,6 +78,13 @@ namespace Main.Player
 
             crosshairFrame.gameObject.SetActive(false);
             weapons[0].gameObject.SetActive(true);
+
+            _statusChance = new Dictionary<Status, float>();
+
+            foreach (Status status in Enum.GetValues(typeof(Status)))
+            {
+                _statusChance[status] = .5f;
+            }
         }
 
         private void OnEnable()
@@ -248,6 +258,11 @@ namespace Main.Player
             crosshairIntern.sprite = currentWeapon.CrosshairIntern();
 
             CanvasManager.instance?.SetWeaponChangeIconSprite(currentWeapon.Icon());
+        }
+
+        public Dictionary<Status, float> GetStatusChance()
+        {
+            return _statusChance;
         }
 
         private void SendCameraFocusPoint(CinematicUIEvent eventData)
